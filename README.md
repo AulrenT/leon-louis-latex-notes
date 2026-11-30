@@ -22,6 +22,7 @@ LaTeX exam sheets for all Level 10 and Level 11 UoE Maths exams that I took (bar
 <li> <b> Classical Mechanics For Mathematicians </b> - <a href='exam-sheets/CMM/PDF/ClaudialMechanics.pdf'>click here!</a> <i>(Not original content, just a condensed version of another sheet)</i> </li>
 <li> <b> Statistical Methodology </b> - <a href='exam-sheets/StatsMeth/PDF/StatsMethExamSheet.pdf'>click here! </a> <i> WIP </i> </li>
 <li> <b> Numerical Linear Algebra </b> - <a href='exam-sheets/NLA/PDF/NLAExamSheet.pdf'>click here! </a> <i> WIP </i> </li>
+<li> <b> Fundamentals of Operational Research </b> - <a href='exam-sheets/FuOR/PDF/FuORExamSheet.pdf'>click here! </a> <i> WIP + Not as comprehensive as others </i> </li>
 
 
 
