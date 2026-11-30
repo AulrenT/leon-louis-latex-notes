@@ -1,0 +1,131 @@
+\documentclass[landscape, 8pt]{extarticle}
+
+\usepackage{../../Key-Files/preamble}
+\usepackage[separate]{../../Key-Files/thmboxes_v5}
+
+
+\begin{document}
+	
+%\fontsize{4pt}{5pt} \selectfont %Smallest legible font size when printing with UoE Main Library printers, however some resolution issues 	for extremely small charactes such as subscripts inside fractions. Only use if you *really* need the extra space
+\fontsize{5pt}{6pt} \selectfont
+	
+%Reduce horizontal padding in 'tabular' environment, make rows taller for legibility
+\setlength\tabcolsep{4.5pt}
+\setlength\extrarowheight{2pt}
+	
+\setlength{\abovedisplayskip}{0pt}
+\setlength{\belowdisplayskip}{0pt}
+\setlength{\abovedisplayshortskip}{0pt}
+\setlength{\belowdisplayshortskip}{0pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% END PREAMBLE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%	
+
+\begin{multicols*}{4}
+	\raggedcolumns 
+	%Original template by Leon, modified by Louis
+	\vspace{-5pt}
+	\subsection*{FuOR Exam Sheet 2026/27 - How To Drive A Car}
+	\vspace{-5pt}
+	
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DYNAMIC PROGRAMMING %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\footnotesize \textbf{\underline{Dynamic Programming}}}
+		
+		\begin{dfn}[Components Of A DPP]{dfn:componentsofadpp}{ }
+			A DPP is divided into \textbf{stages}, and each stage has a number of \textbf{states} associated to the beginning of it. The stage and state together give all information about the status of the problem. At each stage we must take a \textbf{policy decision}, which modifies the current state to one associated with the beginning of the next stage.
+			
+		\end{dfn}
+		
+		
+		\begin{mdfn}[Dynamic Programming]{mdfn:dynamicprogramming}{ }
+			Concept - create a recursive algorithm which calculates the optimal decision at a given stage+state, normally based on the optimal values of the predecessor/successor states (if using forward/backward DP respectively). Need some known optimal value to resolve - normally the end payoff(s) for the final state(s) are given. Essentially, solve the sub-problem, expand it by a stage, then repeat.\\
+			For \textbf{Backwards Dynamic Programming} usually seek \newline something like $f_{Start}^*$ - the best path to $Finish$ from $Start$.\\
+			For \textbf{Forwards Dynamic Programming} usually seek \newline something like $f_{Finish}^*$ - the best path from $Start$ to $Finish$
+			
+		\end{mdfn}
+		
+		
+		\begin{thm}[Principle Of Optimality]{thm:principleofoptimality}{ }
+			Given a state and stage, the optimal immediate decision depends only on the current state and is independent of previously taken decisions.
+			\begin{itemize}
+				\item The optimal policy for a problem must also be optimal for all sub-problems (new problems created by restricting to a section of the original).
+			\end{itemize}
+			
+		\end{thm}
+		
+		
+		\begin{mdfn}[Notation]{mdfn:notation}{ }
+			\begin{multicols*}{2}
+				\begin{itemize}
+					\item $N$: number of stages
+					\item $n = 1, \dots, N$: label for current stage
+					\item $s_n$: current state at stage $n$
+					\item $x_n$: decision variable for stage $n$
+					\item $x_n^*$: optimal value of $x_n$ given $s_n$
+				\end{itemize}
+				\newcolumn
+				\begin{itemize}
+					\item $f_n(s_n, x_n)$: contribution of stages $n+1, \dots, N$ to the objective func if decision $x_n$ is made at state $s_n$ in stage $n$, and optimal decisions are made thereafter.
+					\item $f_n^*(s_n) = f_n(s_n, x_n^*)$ is the value of the objective function when taking decision $x_n^*$.
+				\end{itemize}
+			\end{multicols*}
+			
+			
+		\end{mdfn}
+		
+		
+		\begin{xmp}[The Hiker Problem]{xmp:hiker}{ }
+			\sbsadaptr{
+			A hiker would like to walk from $\Circled{A}$ to $\Circled{F}$ in 3 days along the shortest path. We have $N=3$, $s_n$ given by the location at the start of day $n$ (so $s_1 = \Circled{A}$), $x_n$ the decision on which location to go to next, $f_n(i, x_n) = a_{ij} + f_{n+1}^*(j)$ when choosing to walk to $j$ from $i$ (ie $x_n = j$), where $a_{ij}$ is the length of the path between $i$ and $j$. We seek the shortest path so $f^*(s_n) = \min\{a_{ij} + f_{n+1}^*(j)\}_{(i, j)\in A}$. (Above describes BDP just reverse for FDP $\smiley$).
+			}
+			{
+			% https://q.uiver.app/#q=WzAsNixbMSwwLCJcXENpcmNsZWR7QX0iXSxbMiwxLCJcXENpcmNsZWR7Qn0iXSxbMCwxLCJcXENpcmNsZWR7Q30iXSxbMCwyLCJcXENpcmNsZWR7RX0iXSxbMiwyLCJcXENpcmNsZWR7RH0iXSxbMSwzLCJcXENpcmNsZWR7Rn0iXSxbMCwxLCIyIiwxXSxbMCwyLCI2IiwxXSxbMSwzLCI2IiwxLHsibGFiZWxfcG9zaXRpb24iOjIwfV0sWzIsNCwiNCIsMSx7ImxhYmVsX3Bvc2l0aW9uIjoyMH1dLFsxLDQsIjMiLDFdLFsyLDMsIjgiLDFdLFszLDUsIjMiLDFdLFs0LDUsIjgiLDFdXQ==
+			$$
+			\begin{tikzcd}[ampersand replacement=\&,cramped,sep=scriptsize, background color=yellow!5]
+				\& {\Circled{A}} \& \\
+				{\Circled{C}} \&\& {\Circled{B}} \\
+				{\Circled{E}} \&\& {\Circled{D}} \\
+				\& {\Circled{F}}
+				\arrow["6"{description}, from=1-2, to=2-1]
+				\arrow["2"{description}, from=1-2, to=2-3]
+				\arrow["8"{description}, from=2-1, to=3-1]
+				\arrow["4"{description, pos=0.2}, from=2-1, to=3-3]
+				\arrow["6"{description, pos=0.2}, from=2-3, to=3-1]
+				\arrow["3"{description}, from=2-3, to=3-3]
+				\arrow["3"{description}, from=3-1, to=4-2]
+				\arrow["8"{description}, from=3-3, to=4-2]
+			\end{tikzcd}
+			$$
+			}
+			\textbf{Backwards}: We seek $f_1^*(\Circled{A})$:
+			\begin{itemize}
+				\item $f_3^*(\Circled{E}) = 3, f_3^*(\Circled{D} = 8)$.
+				\item $f_2^*(\Circled{C}) = \min\{8 + f_3^*(\Circled{E}), 4 + f_3^*(\Circled{D})\} = \min\{11, 12\}$ so $x_2^*(\Circled{C}) = \Circled{E}$
+				\item $f_2^*(\Circled{B}) = \min\{6 + f_3^*(\Circled{E}), 3 + f_3^*(\Circled{D})\} = \min\{9, 11\}$ so $x_2^*(\Circled{B}) = \Circled{E}$
+				\item $f_1^*(\Circled{A}) = \min\{6 + f_2^*(\Circled{C}), 2 + f_2^*(\Circled{B})\} = \min\{17, 11\}$ so $x_1^*(\Circled{A}) = \Circled{B}$
+				\item So our \textbf{optimal policy} is $\Circled{A} \to \Circled{B} \to \Circled{E} \to \Circled{F}$ with a length of $11$.
+			\end{itemize}
+			\textbf{Forwards}: We seek $f_4^*(\Circled{F})$:
+			\begin{itemize}
+				\item $f_1^*$
+			\end{itemize}
+			
+		\end{xmp}
+		
+		
+		\begin{xmp}[When Dynamic Programming Can't Be Used]{xmp:whendpcantbeused}{ }
+			Recall notes example when trying to minimise the 'range' of the path in the hiker problem - we calculate the optimal policy for the whole problem, then restrict to a section of the graph and calculate the optimal policy for it only. If the two don't line up then we violate the principle of optimality
+			
+		\end{xmp}
+		
+		
+		
+		
+		
+\end{multicols*}	
+
+\end{document}

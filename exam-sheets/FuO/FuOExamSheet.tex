@@ -88,13 +88,13 @@
 				\item $(P)$ is a \textbf{linear programming problem} if all of $f, g_i, \ell_i, h_i$ are linear
 				\sbsadaptr{
 					LPPs can be rephrased as: \\
-					with $\mathbf{c} \in \mathbb{R}^n$ and $\mathbf{a}^{(i)} \in \mathbb{R}^n, b_i\in \mathbb{R}$ for all $i\in M_1 \cup M_2 \cup M_3$
+					with $\mathbf{c} \in \mathbb{R}^n$ and $\mathbf{a}^{i} \in \mathbb{R}^n, b_i\in \mathbb{R}$ for all $i\in M_1 \cup M_2 \cup M_3$
 				}{
 				$ \begin{array}{ccc}
 					(P) \;\;& \min & \mathbf{c}^T\mathbf{x}\\
-					&\text{s.t.} & (\mathbf{a}^{(i)})^T\mathbf{x} \ge b_i, \; i \in M_1\\
-					&&(\mathbf{a}^{(i)})^T\mathbf{x} \le b_i, \; i \in M_2\\
-					&&(\mathbf{a}^{(i)})^T\mathbf{x} = b_i, \; i \in M_3
+					&\text{s.t.} & (\mathbf{a}^{i})^T\mathbf{x} \ge b_i, \; i \in M_1\\
+					&&(\mathbf{a}^{i})^T\mathbf{x} \le b_i, \; i \in M_2\\
+					&&(\mathbf{a}^{i})^T\mathbf{x} = b_i, \; i \in M_3
 				\end{array} $
 				}
 				\item The feasible region of any LPP is a polyhedron
@@ -117,8 +117,8 @@
 		\begin{dfn}[Convex/Concave Functions]{dfn:convexfunctions}{ }
 			$f: \mathbb{R}^N \to \mathbb{R}$ is \textbf{convex} if $\forall \; \mathbf{x, y}\in \mathbb{R}^n$ and $\lambda\in [0, 1]$, $$f(\lambda \mathbf{x} + (1-\lambda)\mathbf{y}) \le \lambda f(\mathbf{x}) + (1-\lambda)f(\mathbf{y}).$$
 			\begin{itemize}
-				\item Any linear function is convex and concave
-				\item Intuition - convex if line between any two points on the graph of $f$ do not intersect the graph
+				\item Linear functions are convex and concave
+				\item Intuition - convex if the line between any two points on the graph does not intersect the graph
 				\item The \textbf{epigraph} of $f$, $\epi(f)$ is the region above the graph of $f$
 				\begin{itemize}
 					\item $f$ is a convex func iff $\epi(f)$ is a convex set
@@ -147,7 +147,6 @@
 			A \textbf{hyperplane} $\mathcal{H}$ is a level set of a linear function $f(\mathbf{x})$ for $\alpha\in \mathbb{R}$, can be written as $\mathcal{H} = \{\mathbf{x}\in \mathbb{R}^n : \mathbf{a}^T\mathbf{x} = \alpha\}$ where $f(\mathbf{x}) = \mathbf{a}^T \mathbf{x}$ for some $\mathbf{a}\in \mathbb{R}^n$.
 			\begin{itemize}
 				\item For linear $f:\mathbb{R}^n \to \mathbb{R}$, $\mathcal{L}_\alpha(f)$ is a hyplane with $n-1$ \textbf{degrees of freedom}
-				\item Every hyperplane is a convex set
 			\end{itemize}
 			
 		\end{dfn}
@@ -156,7 +155,6 @@
 		\begin{dfn}[Halfspaces]{dfn:halfspaces}{ }
 			A \textbf{halfspace} is a sublevel ($\mathcal{H}^-$) or superlevel ($\mathcal{H}^+$) set of a linear $f$
 			\begin{itemize}
-				\item Every halfspace is convex
 				\item $\mathcal{H}$ is the boundary of $\mathcal{H}^-$ and $\mathcal{H}^+$, and $\mathcal{H}^- \cap \mathcal{H}^+ = \mathcal{H}$
 				\item $\mathbf{a}\in \mathbb{R}$ is perpendicular to $\mathcal{H}$ ($\forall \mathbf{x}_1, \mathbf{x}_2\in \mathcal{H}$, $\mathbf{c}^T(\mathbf{x_1} - \mathbf{x}_2) = \alpha - \alpha = 0)$
 			\end{itemize}
@@ -165,7 +163,20 @@
 		
 		
 		\begin{dfn}[Polyhedra \& Polytopes]{dfn:polyhedranpolytopes}{ }
+			\sbsadaptr{
 			A set $\mathcal{P} \subseteq\mathbb{R}^n$ is a \textbf{polyhedron} if it is given by the intersection of a finite number of hyperplanes and halfspaces.
+			}
+			{
+			$\mathcal{P} = \left\{
+			\begin{array}{lcc}
+				& (\mathbf{a}^{i})^T \mathbf{x} \ge b_i, & i \in M_1\\
+				\mathbf{x} \in \mathbb{R}^n: & (\mathbf{a}^{i})^T \mathbf{x} \le b_i, & i \in M_2\\
+				& (\mathbf{a}^{i})^T \mathbf{x} = b_i, & i \in M_1\\
+			\end{array}
+			\right\}
+			$
+			}
+			With $M_1, M_2, M_3$ finite and $\mathbf{a}^{i}\in \mathbb{R}^n \backslash\{\mathbf{0}\} \forall i$
 			\begin{itemize}
 				\item All polyhedra are convex (they are the intersection of convex sets)
 				\item $\mathcal{S} \subseteq \mathbb{R}^n$ is \textbf{bounded} if $\exists K\in \mathbb{R}$ s.t. $K \ge \left|x_j\right|$ for all components $x_j$ of $\mathbf{x}\in \mathcal{S}$
@@ -177,7 +188,7 @@
 		
 		
 
-
+\newcolumn
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERTICES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -224,7 +235,7 @@
 		\end{mthm}
 		
 		
-		{\tiny\textbf{\underline{Characterising Vertices}}}
+	{\tiny\textbf{\underline{Characterising Vertices}}}
 		
 		
 		\begin{mdfn}[Active (aka Binding) Constraints]{dfn:activeconstraints}{ }
@@ -245,8 +256,8 @@
 			$\mathbf{\hat{x}}$ is a \textbf{basic feasible solution} if it is basic and feasible
 			
 			\begin{itemize}
-				\item Consider matrix $A(\mathbf{\hat{x}})$ with rows $(\mathbf{a}^{(i)})^T$ for $i\in I(\mathbf{\hat{x}})$. The no. of rows of $A$ is the number of active constraints at $\mathbf{\hat{x}}$, $\left|I(\mathbf{\hat{x}})\right|$. Thus $A$ has rank $n$ so the only vector in its null space is $\mathbf{0}\in \mathbb{R}^n$
-				\item Equivalently $(\mathbf{a}^{(i)})^T \mathbf{d} = \mathbf{0}$ for $i\in I(\mathbf{\hat{x}})$ iff $\mathbf{d} = \mathbf{0}\in \mathbb{R}^n$
+				\item For $\mathbf{\hat{x}}$ basic/b.f., the matrix $A(\mathbf{\hat{x}})$ with rows $(\mathbf{a}^{i})^T$, $i\in I(\mathbf{\hat{x}})$; $A$ has $\left|I(\mathbf{\hat{x}})\right|$ rows, and $A$ has rank $n$ so the only vector in its null space is $\mathbf{0}\in \mathbb{R}^n$
+				\item Equivalently $(\mathbf{a}^{i})^T \mathbf{d} = \mathbf{0}$ for $i\in I(\mathbf{\hat{x}})$ iff $\mathbf{d} = \mathbf{0}\in \mathbb{R}^n$
 			\end{itemize}
 			
 		\end{mdfn}
@@ -256,10 +267,10 @@
 			For polyhedron $\mathcal{P} \subseteq\mathbb{R}^n$, $\mathbf{\hat{x}}\in \mathcal{P}$ is a bas-feas soln of $\mathcal{P}$ iff it is a vertex of $\mathcal{P}$
 			\vspace{-7pt}
 			\begin{proof}
-				$\implies$: Need $\mathbf{a}\in \mathbb{R}^n\backslash \mathbf{0}$ and $\alpha\in \mathbb{R}$ s.t. $\mathbf{a}^T\mathbf{\hat{x}} = \alpha$ and $\mathbf{a}^T\mathbf{x} > \alpha$ for $\mathbf{x}\in \mathcal{P}\backslash\{\mathbf{\hat{x}}\}$. Take $I \subseteq I(\mathbf{\hat{x}})$ s.t. $\{\mathbf{a}^{(i)} : i\in I\}$ is a basis for $\mathbb{R}^n$. \\
-				If $\mathbf{a} = \sum_{i\in I \cap (M_1 \cup M_3)} \mathbf{a}^{(i)}  + \sum_{i\in I \cap M_2}-\mathbf{a}^{(i)}$ then $\mathbf{a} \ne \mathbf{0}$ and \\
-				$\alpha = \mathbf{a}^T\mathbf{\hat{x}} =  \sum_{i\in I \cap (M_1 \cup M_3)} (\mathbf{a}^{(i)})^T\mathbf{\hat{x}}  + \sum_{i\in I \cap M_2}-(\mathbf{a}^{(i)})^T\mathbf{\hat{x}} =  \sum_{i\in I \cap (M_1 \cup M_3)} b_i  + \sum_{i\in I \cap M_2}-b_i$. If $\mathcal{H} = \{x\in \mathbb{R}^n: \mathbf{a}^T\mathbf{x} = \alpha\}$ and $\mathcal{H}^+ = \{x\in \mathbb{R}^n : \mathbf{a}^T \mathbf{x} \ge \alpha\}$ then $\mathbf{\hat{x}}\in \mathcal{P} \cap \mathcal{H}$. For $\mathbf{x}\in \mathcal{P}$, $\mathbf{a}^T \mathbf{x} \ge \mathbf{a}^T\mathbf{\hat{x}} = \alpha$ by individual bounds of $b_i$ so $\mathcal{P} \subseteq \mathcal{H}^+$; and for any $\mathbf{x}\in \mathcal{P} \cap \mathcal{H}$, $(\mathbf{a}^{(i)})^T\mathbf{x} = b_i$ for $i\in I$, so $(\mathbf{a}^{(i)})^T(\mathbf{x} - \mathbf{\hat{x}}) = \mathbf{0}$ for $ i\in I$. Since $\{\mathbf{a}^{(i)} : i\in I\}$ is a basis, $\mathbf{x} - \mathbf{\hat{x}} = \mathbf{0} \implies \mathcal{P} \cap \mathcal{H} = \{\mathbf{\hat{x}}\}$. Thus $\mathbf{\hat{x}}$ is a vertex of $\mathcal{P}$.\\
-				$\impliedby$: Know $\exists$ $\mathbf{a}\in \mathbb{R}^n \backslash\mathbf{0}$, $\alpha\in \mathbb{R}$, $\mathcal{H} = \{x\in \mathbb{R}^n : \mathbf{a}^T\mathbf{x} = \alpha\}$ and corresponding $\mathcal{H}^+$ s.t. $P \subseteq \mathcal{H}^+$ and $P \cap \mathcal{H} = \{\mathbf{\hat{x}}\}$. Do by contradiction: $\mathbf{\hat{x}}$ is feasible so for non-b.f. cannot be basic. So $\{\mathbf{a}^i : i\in I(\mathbf{\hat{x}})\}$ doesn't have $n$ lin-ind vecs. Then $\exists \mathbf{d}\in \mathbb{R}^n \backslash\mathbf{0}$ s.t. $(\mathbf{a}^{(i)})^T\mathbf{d} = \mathbf{0}$ for all $i\in I(\mathbf{\hat{x}})$. Take $\epsilon > 0$ and $\mathbf{\hat{x}} \pm\epsilon\mathbf{d}$. $(\mathbf{a}^{(i)})^T\mathbf{d} = \mathbf{0}$ for $i\in I(\mathbf{\hat{x}})$ implies $(\mathbf{a}^{(i)})^T(\mathbf{x} \pm\epsilon\mathbf{d}) = b_i$ for $i\in I(\mathbf{\hat{x}})$. For $i\in M_1\backslash I(\mathbf{\hat{x}})$ ($\in M_2\backslash I(\mathbf{\hat{x}})$) must have $(\mathbf{a}^{(i)})^T\mathbf{x} > (<) b_i$ so $(\mathbf{a}^{(i)})^T(\mathbf{\hat{x}} +\epsilon\mathbf{d}) \ge (\le)$ for $\epsilon$ small enough. So can find $\epsilon^* > 0$ s.t. $\mathbf{\hat{x}} \pm \epsilon^*\mathbf{d}$ both $\in \mathcal{P}$, apply $x\in \mathcal{P} \implies \mathbf{a}^T \mathbf{x} \ge \alpha$ for $\mathbf{a}^T\mathbf{d} >0$ and $<0$ for contradiction.
+				$\implies$: Need $\mathbf{a}\in \mathbb{R}^n\backslash \mathbf{0}$ and $\alpha\in \mathbb{R}$ s.t. $\mathbf{a}^T\mathbf{\hat{x}} = \alpha$ and $\mathbf{a}^T\mathbf{x} > \alpha$ for $\mathbf{x}\in \mathcal{P}\backslash\{\mathbf{\hat{x}}\}$. Take $I \subseteq I(\mathbf{\hat{x}})$ s.t. $\{\mathbf{a}^{i} : i\in I\}$ is a basis for $\mathbb{R}^n$. \\
+				If $\mathbf{a} = \sum_{i\in I \cap (M_1 \cup M_3)} \mathbf{a}^{i}  + \sum_{i\in I \cap M_2}-\mathbf{a}^{i}$ then $\mathbf{a} \ne \mathbf{0}$ and \\
+				$\alpha = \mathbf{a}^T\mathbf{\hat{x}} =  \sum_{i\in I \cap (M_1 \cup M_3)} (\mathbf{a}^{i})^T\mathbf{\hat{x}}  + \sum_{i\in I \cap M_2}-(\mathbf{a}^{i})^T\mathbf{\hat{x}} =  \sum_{i\in I \cap (M_1 \cup M_3)} b_i  + \sum_{i\in I \cap M_2}-b_i$. If $\mathcal{H} = \{x\in \mathbb{R}^n: \mathbf{a}^T\mathbf{x} = \alpha\}$ and $\mathcal{H}^+ = \{x\in \mathbb{R}^n : \mathbf{a}^T \mathbf{x} \ge \alpha\}$ then $\mathbf{\hat{x}}\in \mathcal{P} \cap \mathcal{H}$. For $\mathbf{x}\in \mathcal{P}$, $\mathbf{a}^T \mathbf{x} \ge \mathbf{a}^T\mathbf{\hat{x}} = \alpha$ by individual bounds of $b_i$ so $\mathcal{P} \subseteq \mathcal{H}^+$; and for any $\mathbf{x}\in \mathcal{P} \cap \mathcal{H}$, $(\mathbf{a}^{i})^T\mathbf{x} = b_i$ for $i\in I$, so $(\mathbf{a}^{i})^T(\mathbf{x} - \mathbf{\hat{x}}) = \mathbf{0}$ for $ i\in I$. Since $\{\mathbf{a}^{i} : i\in I\}$ is a basis, $\mathbf{x} - \mathbf{\hat{x}} = \mathbf{0} \implies \mathcal{P} \cap \mathcal{H} = \{\mathbf{\hat{x}}\}$. Thus $\mathbf{\hat{x}}$ is a vertex of $\mathcal{P}$.\\
+				$\impliedby$: Know $\exists$ $\mathbf{a}\in \mathbb{R}^n \backslash\mathbf{0}$, $\alpha\in \mathbb{R}$, $\mathcal{H} = \{x\in \mathbb{R}^n : \mathbf{a}^T\mathbf{x} = \alpha\}$ and corresponding $\mathcal{H}^+$ s.t. $P \subseteq \mathcal{H}^+$ and $P \cap \mathcal{H} = \{\mathbf{\hat{x}}\}$. Do by contradiction: $\mathbf{\hat{x}}$ is feasible so for non-b.f. cannot be basic. So $\{\mathbf{a}^i : i\in I(\mathbf{\hat{x}})\}$ doesn't have $n$ lin-ind vecs. Then $\exists \mathbf{d}\in \mathbb{R}^n \backslash\mathbf{0}$ s.t. $(\mathbf{a}^{i})^T\mathbf{d} = \mathbf{0}$ for all $i\in I(\mathbf{\hat{x}})$. Take $\epsilon > 0$ and $\mathbf{\hat{x}} \pm\epsilon\mathbf{d}$. $(\mathbf{a}^{i})^T\mathbf{d} = \mathbf{0}$ for $i\in I(\mathbf{\hat{x}})$ implies $(\mathbf{a}^{i})^T(\mathbf{x} \pm\epsilon\mathbf{d}) = b_i$ for $i\in I(\mathbf{\hat{x}})$. For $i\in M_1\backslash I(\mathbf{\hat{x}})$ ($\in M_2\backslash I(\mathbf{\hat{x}})$) must have $(\mathbf{a}^{i})^T\mathbf{x} > (<) b_i$ so $(\mathbf{a}^{i})^T(\mathbf{\hat{x}} +\epsilon\mathbf{d}) \ge (\le)$ for $\epsilon$ small enough. So can find $\epsilon^* > 0$ s.t. $\mathbf{\hat{x}} \pm \epsilon^*\mathbf{d}$ both $\in \mathcal{P}$, apply $x\in \mathcal{P} \implies \mathbf{a}^T \mathbf{x} \ge \alpha$ for $\mathbf{a}^T\mathbf{d} >0$ and $<0$ for contradiction.
 			\end{proof}
 			
 		\end{thm}
@@ -277,31 +288,266 @@
 %%%% UNFINISHED !!!!!!!!!!!!! PROBS NOT WORTH PUTTING IN THO
 %				\vspace{-7pt}
 %				\begin{proof}
-%					$\implies$: By contrapositive, since $(\mathbf{a}^{(i)})^T \mathbf{\hat{x}}$ and $(\mathbf{a}^{(i)})^T (\mathbf{\hat{x}} + \lambda \mathbf{d})$ both satisfy constraints re $b_i$ we can get $(\mathbf{a}^{(i)})^T \mathbf{d} = \mathbf{0}$ for $i\in M_1 \cup M_2 \cup M_3$ so for all $\mathbf{x}\in \mathcal{P}$, $(\mathbf{a}^{(i)})^T\mathbf{d} = \mathbf{0}$ for $i\in I(\mathbf{x})$ so $\{a^{(i)} : i\in I(\mathbf{x})\}$ cannot have $n$ lin-ind vecs, so no $\mathbf{x}\in \mathcal{P}$ can be a vertex.\\
-%					$\impliedby$: By last part, if $\nexists$ a line, $\nexists \mathbf{d}$ sending all $(\mathbf{a}^{(i)})^T$ to $\mathbf{0}$. Want $\mathbf{\hat{x}}\in \mathcal{P}$ s.t. $\{\mathbf{a}^{(i)} : i\in I(\mathbf{\hat{arg}})\}$ has n lin-ind vecs. If it doesn't for some $\mathbf{\hat{x}}\in \mathcal{P}$, a $\mathbf{d}$ sending all $(\mathbf{a}^{(i)})^T$ exists. Go on the line $\mathbf{\hat{x}} + \lambda\mathbf{d}$ to $\mathbf{x}^*$ where a new constraint $i^*$ binds, $(\mathbf{a}^{(i^*)})^T \mathbf{d} \ne 0$ and $I(\mathbf{x}^*) \supseteq I(\mathbf{\hat{x}})$, $(\mathbf{a}^{(i^*)})^T$ not a lin-comb of $						
+%					$\implies$: By contrapositive, since $(\mathbf{a}^{i})^T \mathbf{\hat{x}}$ and $(\mathbf{a}^{i})^T (\mathbf{\hat{x}} + \lambda \mathbf{d})$ both satisfy constraints re $b_i$ we can get $(\mathbf{a}^{i})^T \mathbf{d} = \mathbf{0}$ for $i\in M_1 \cup M_2 \cup M_3$ so for all $\mathbf{x}\in \mathcal{P}$, $(\mathbf{a}^{i})^T\mathbf{d} = \mathbf{0}$ for $i\in I(\mathbf{x})$ so $\{a^{(i)} : i\in I(\mathbf{x})\}$ cannot have $n$ lin-ind vecs, so no $\mathbf{x}\in \mathcal{P}$ can be a vertex.\\
+%					$\impliedby$: By last part, if $\nexists$ a line, $\nexists \mathbf{d}$ sending all $(\mathbf{a}^{i})^T$ to $\mathbf{0}$. Want $\mathbf{\hat{x}}\in \mathcal{P}$ s.t. $\{\mathbf{a}^{i} : i\in I(\mathbf{\hat{arg}})\}$ has n lin-ind vecs. If it doesn't for some $\mathbf{\hat{x}}\in \mathcal{P}$, a $\mathbf{d}$ sending all $(\mathbf{a}^{i})^T$ exists. Go on the line $\mathbf{\hat{x}} + \lambda\mathbf{d}$ to $\mathbf{x}^*$ where a new constraint $i^*$ binds, $(\mathbf{a}^{(i^*)})^T \mathbf{d} \ne 0$ and $I(\mathbf{x}^*) \supseteq I(\mathbf{\hat{x}})$, $(\mathbf{a}^{(i^*)})^T$ not a lin-comb of $						
 %				\end{proof}
 				\item Nonempty polytopes have vertices (since they cannot contain lines)
-				\item Nonempty polyhedra have at most a finite number of vertices (if they have no lines, any $\mathbf{\hat{x}}\in \mathcal{P}$ has $I(\mathbf{\hat{x}}) \subseteq M_3 \cup J$ for $J \subseteq M_1 \cup M_2$, so finite number of sets of binding constraints. Only a subset of those have $n$ lin-ind $\mathbf{a}^{(i)}$, if $\mathbf{x}_1$ and $\mathbf{x}_2$ have same $I$ and $I$ gives $n$ lin-ind $\mathbf{a}^{(i)}$, then $(\mathbf{a}^{(i)})^T(\mathbf{x}_1 - \mathbf{x})_2 = \mathbf{0}$ for $i\in I$.)
+				\item Nonempty polyhedra have at most a finite number of vertices (if they have no lines, any $\mathbf{\hat{x}}\in \mathcal{P}$ has $I(\mathbf{\hat{x}}) \subseteq M_3 \cup J$ for $J \subseteq M_1 \cup M_2$, so finite number of sets of binding constraints. Only a subset of those have $n$ lin-ind $\mathbf{a}^{i}$, if $\mathbf{x}_1$ and $\mathbf{x}_2$ have same $I$ and $I$ gives $n$ lin-ind $\mathbf{a}^{i}$, then $(\mathbf{a}^{i})^T(\mathbf{x}_1 - \mathbf{x})_2 = \mathbf{0}$ for $i\in I$.)
 				\item General convex sets can have an infinite number of vertices (e.g. a circle)
 			\end{itemize}
 			
 		\end{dfn}
 		
 		
-		{\tiny\textbf{\underline{Graphical Solution Method}}}
+	{\tiny\textbf{\underline{Graphical Solution Method}}}
 		
 		
 		\begin{rem}[Graphical Solution Method]{rem:graphicalsolution}{ }
-			Only works in 1D and 2D really, if Miguel asks us to draw in 3D there will be tears. Just draw the feasible region and $-\mathbf{c}$ then go as far in the $-\mathbf{c}$ direction as possible. Remember that an optimal solution will always occur at some vertex if one exists! 
+			Only works in 1D and 2D really, if Miguel asks us to draw in 3D there will be tears. Just draw the feasible region and improving direction (normally $-\mathbf{c}$) then go as far in that direction as possible while staying feasible. Remember that an optimal solution will always occur at some vertex if one exists! Can also draw the contour lines of the objective function, the improving direction will be perpendicular to these lines.
 			
 		\end{rem}
 		
 		
 		
+	{\tiny\textbf{\underline{Vertices As Optima}}}
 		
-		UP TO PAGE 44 - START OF LECTURE 10
 		
-		
-\end{multicols*}	
+		\begin{thm}[Optimality of Vertices]{thm:optimalityofvertices}{ }
+			For $\mathcal{P}$ a nonempty polyhedron containing at least one vertex and $\mathbf{c}\in \mathbb{R}^n$, consider the LPP $\min \{\mathbf{c}^T\mathbf{x} : \mathbf{x}\in \mathcal{P}\}$. If $\mathcal{P}^*$ is nonempty it contains at least one vertex of $\mathcal{P}^*$.
+			\vspace{-7pt}
+			\begin{proof}
+				$\mathcal{P}^*$ is a polyhedron and has no lines so has a vertex $\mathbf{x}^*$. Need to show $\mathbf{x}^*$ is also a vertex of $\mathcal{P}$. If $\{\mathbf{a}^{i} : i\in I(\mathbf{x}^*)\}$ has $n$ lin-ind vecs we are done, else $\exists \mathbf{d}\in \mathbb{R}^n \backslash \{\mathbf{0}\}$ s.t. $(\mathbf{a}^{i})^T \mathbf{d} = \mathbf{0} \; \forall \; i\in I(\mathbf{x}^*)$. \\
+				Now same argument as proof of basic feasible $\iff$ vertex: find $\epsilon^*$, then since $\mathbf{x}^* \pm \epsilon^*\mathbf{d}$ both $\in \mathcal{P}$, we get $\mathbf{c}^T(\mathbf{x} \pm \epsilon^* \mathbf{d}) = z^* \pm \epsilon^*\mathbf{c}^T\mathbf{d} \ge z^*$ which implies $\mathbf{c}^T\mathbf{d} = 0$, but since $\mathbf{x}^*$ is a vertex of $\mathcal{P}^*$, $\{\mathbf{c}\} \cup \{a^i : i\in I(\mathbf{\hat{x}})\}$ has $n$ lin-ind vecs, so $\mathbf{d} = \mathbf{0}$ and we have a contradiction.
+			\end{proof}
+			
+		\end{thm}
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% VERTICES %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\footnotesize \textbf{\underline{Standard Form}}}
 	
+	
+	{\tiny\textbf{\underline{Intro To Standard Form}}}
+		
+		
+		
+		\begin{dfn}[Standard Form Of A Polyhedron]{dfn:standardform}{ }
+			A polyhedron $\mathcal{P} \subseteq \mathbb{R}^n$ is in \textbf{standard form} if 
+			$$
+			\mathcal{P} = \{\mathbf{x}\in \mathbb{R}^n : (\mathbf{a}^i)^T\mathbf{x} = b_i, \; i = 1, 2, \dots, m; \; x_j \ge 0, \; j = 1, 2, \dots, n\}
+			$$
+			\begin{itemize}
+				\item Special case of a polyhedron
+				\item A $\mathcal{P}$ in std. form has at least one vertex ($\mathcal{P} \subseteq \mathbb{R}_+^n$ which contains no lines).
+			\end{itemize}
+			An LPP is in \textbf{standard form} if it is given by 
+			$$ 
+			\begin{array}{cllc}
+				\text{(P)} \quad & \min \quad \quad & \mathbf{c}^T\mathbf{x} &\\
+				& s.t. & (\mathbf{a}^i)^T\mathbf{x} = b_i, \; &i = 1, 2, \dots, m\\
+				&& x_j \ge 0, &j = 1, 2, \dots, n
+			\end{array}
+			$$
+			\begin{itemize}
+				\item Any LPP can be made into an equivalent standard form LPP:
+				\begin{itemize}
+					\item If maximising $\mathbf{c}^T\mathbf{x}$ change to minimising $-\mathbf{c}^T\mathbf{x}$
+					\item For $(\mathbf{a}^i)^T\mathbf{x} \le b_i$ add \textbf{slack variable} $s_j \ge 0$ so $(\mathbf{a}^i)^T\mathbf{x} + s_j = b_i$
+					\item For $(\mathbf{a}^i)^T\mathbf{x} \ge b_i$ add \textbf{slack variable} $s_j \ge 0$ so $(\mathbf{a}^i)^T\mathbf{x} - s_j = b_i$
+					\item For $x_j$ with $x_j \le 0$, make $x_j' = -x_j \ge -0$ and replace $x_j$ by $-x_j'$
+					\item For unconstrained $x_j$ make $x_j^+, x_j^- \ge 0$ and replace $x_j$ by $x_j^+ - x_j^-$
+				\end{itemize}
+			\end{itemize}
+		\end{dfn}
+		
+		
+		\begin{mdfn}[Compacting Standard Form LPPs]{mdfn:compactstandardformlpps}{ }
+			A standard form LPP (P) can be written more compactly as\\
+			$\min \{\mathbf{c}^T\mathbf{x} : A\mathbf{x} = \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$
+			; $A = \left[\begin{array}{c}
+				(\mathbf{a}^1)^T\\
+				\dots \\
+				(\mathbf{a}^m)^T
+			\end{array}\right] \in \mathbb{R}^{m \times n}$, $\mathbf{b} = \left[\begin{array}{c} b_1 \\ \dots \\ b_m \end{array}\right]$, $\mathbf{x} = \left[\begin{array}{c} x_1 \\ \dots \\ x_n \end{array}\right]$
+			\begin{itemize}
+				\item Has a solution iff $\mathbf{b}$ is in the span of the columns of $A$.
+				\item If $r = \rank(A) \le \min \{m, n\}$ and $s = \rank(A|\mathbf{b}) \le \min \{m, n+1\}$ then:
+					\begin{itemize}
+						\item $r < s \iff A\mathbf{x} = \mathbf{b}$ has no solns, ie $\mathcal{L} = \emptyset$
+						\item $r = s \iff A\mathbf{x} = \mathbf{b}$ has at least one soln, ie $\mathcal{L} \ne \emptyset$
+						\item If $r=s < m$ we can remove redundant rows of $A$ with $\mathcal{L}$ unchanged
+					\end{itemize}
+					\item Then we can assume any std. form polyhedron has $A$ with full row rank
+					\item $\mathcal{L}$ is convex so the soln set of any LPP is convex
+					\item Assuming $A$ has full row rank, there are at most $\binom{n}{m}$ basic solns of a polyhedron in s.f. with $m$ constraints and $n$ variables
+			\end{itemize}
+			
+		\end{mdfn}
+		
+		
+	{\tiny\textbf{\underline{Basic and Nonbasic Stuff}}}
+		
+		
+		\begin{mdfn}[Basic and Nonbasic Variables]{mdfn:basicnonbasicvariables}{ }
+			Let $\mathcal{P}$ be a s.f. polyhedron. If $\mathbf{\hat{x}}$ is a basic soln. then $A\mathbf{\hat{x}} = \mathbf{b}$ and $\mathbf{\hat{x}} \ge \mathbf{0}$.\\ Label constraints $(\mathbf{a}^i)^T\mathbf{\hat{x}} = b_i$ by $i=1, \dots, m$ and constraints $\hat{x}_j \ge 0$, $j=1, \dots, n$, by $m+1, \dots, m+n$. Then $I(\mathbf{\hat{x}}) = \{1, \dots, m\} \cup \{m+j : \hat{x}_j \ge 0\}$.\\
+			$$\hat{B} = \{j\in \{1, \dots, n\} :\hat{x}_j \ne 0\} \text{ and } \hat{N} = \{j\in \{1, \dots, n\} :\hat{x}_j = 0\}$$
+			$A_{\hat{B}}\in \mathbb{R}^{m \times |\hat{B}|}$ is the submatrix of cols $A^j$ for $j\in \hat{B}$, def $A_{\hat{N}}$ similarly
+			\begin{itemize}
+				\item $\hat{B} \cup \hat{N} = I(\mathbf{\hat{x}})$ and $\hat{B} \cap \hat{N} = \emptyset$. Note $j\in \hat{N} \iff m+j \in I(\mathbf{\hat{x}})$.
+			\end{itemize}
+		\end{mdfn}
+		
+		
+		\begin{mthm}[The Index Sets $B$ and $N$]{mthm:bnandbasicbasicfeasible}{ }
+			Let $\mathcal{P} = \{x\in \mathbb{R}^n : A\mathbf{x} = \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$ be a s.f. polyhedron and $A$ have full row rank. 			$\mathbf{\hat{x}}\in \mathbb{R}^n$ is a basic soln of $\mathcal{P}$ iff $\exists$ index sets $B, N \subseteq \{1, \dots, n\}$ such that:
+			\begin{enumerate}[label=(\roman*)]
+				\item $B \cup N = \{1, \dots, n\}$, $|B| = m$ and $|N| = n-m$
+				\item $A_B\in \mathbb{R}^{m \times m}$ is invertible (i.e. nonsingular)
+				\item $\mathbf{\hat{x}}_B = (A_B)^{-1}\mathbf{b}$ and $\mathbf{\hat{x}}_N = \mathbf{0}$
+			\end{enumerate}
+			Such an $\mathbf{\hat{x}}$ is basic feasible (a vertex) iff it is $\ge \mathbf{0}$
+			\vspace{-7pt}
+			\begin{proof}
+				$\implies$: if $\mathbf{\hat{x}}\in \mathbb{R}^n$ is feasible then $A\mathbf{\hat{x}} = \mathbf{B}$ and $A_{\hat{B}}$ has full column rank, so $|\hat{B} | \le m$. If $|\hat{B}| = m$ then $A_{\hat{B}}$ is invertible, just take $B =\hat{B}$ and $N =\hat{N}$.\\
+				Else $|\hat{B}| < m$, then can find $m - |\hat{B}|$ cols in $A_{\hat{N}}$ lin-ind with each other and the cols of $A_{\hat{B}}$. Take $J \subseteq\hat{N}$ the indices of those cols, then set $B =\hat{B} \cup J$ and $N =\hat{N}\backslash J$.\\
+				$\impliedby$: If $\exists \mathbf{\hat{x}}$ s.t. such $B, N$ exist then $A\mathbf{\hat{x}} = A_B \mathbf{\hat{x}}_B + A_N \mathbf{\hat{x}}_N = A_B \mathbf{\hat{x}}_B = A_B(A_B)^{-1}\mathbf{b} = \mathbf{b}$ so is feasible. We have $\hat{B} \subseteq B$ and $N \subseteq\hat{N}$ and $A_{\hat{B}}$ has full col. rank by (ii) so $\mathbf{\hat{x}}$ is basic.
+			\end{proof}
+			
+		\end{mthm}
+		
+		
+		\begin{mdfn}[Basic \& Nonbasic Variables]{mdfn:basicnonbasicvars}{ }
+			For each $j\in B$, $x_j$ is a \textbf{basic variable} and $\mathbf{\hat{x}}$ b.f., $\hat{x}_j \ge 0$.\\
+			For each $j\in N$, $x_j$ is a \textbf{nonbasic variable}, and $\hat{x}_j = 0$ if $\mathbf{\hat{x}}$ is basic or b.f.\\
+			The invertible matrix $A_B\in \mathbb{R}^{m \times m}$ is called the \textbf{basis matrix}.
+			
+		\end{mdfn}
+		
+		
+	{\tiny\textbf{\underline{FTLP \& Optimality}}}
+		
+		
+		
+		
+		\begin{mthm}[FT of Linear Programming]{mthm:ftlp}{ }
+			For (P) an LPP in std. form, exactly one of the following is true:
+			\begin{itemize}
+				\item (P) is infeasible and $z^* = + \infty$
+				\item $z^*$ is finite and there is at least one vertex of $\mathcal{P}$ in $\mathcal{P}^*$
+				\item (P) is unbounded and $z^* = -\infty$
+			\end{itemize}
+			
+		\end{mthm}
+		
+		
+		\begin{thm}[Optimality Conditions]{thm:optimalityconditions}{ }
+			For $\mathbf{\overline{x}}\in \mathcal{P}$, $\mathbf{d}\in \mathbb{R}^n$ is a \textbf{feasible direction at $\mathbf{\overline{x}}$} if $\exists\lambda^*\in \mathbb{R}$ s.t. $\mathbf{\overline{x}} + \lambda*\mathbf{d}\in \mathcal{P}$.
+			\begin{itemize}
+				\item $\mathbf{\overline{x}}$ is an optimal solution of (P) iff $\mathbf{c}^T \mathbf{d} \ge 0 \; \forall$ feasible directions $\mathbf{d}\in \mathbb{R}^n$ at $\mathbf{\overline{x}}$
+				\item Note $\mathbf{d} = \mathbf{0}$ is a feasible direction for all feasible solns
+				\item For $\mathcal{P} \ne \emptyset$, the set of feasible directions at $\mathbf{\overline{x}}\in \mathcal{P}$ is $\ne \emptyset$ and convex
+			\end{itemize}
+			Given a vertex $\mathbf{\hat{x}}\in \mathcal{P}$ let $\mathcal{D} = \{\mathbf{d}\in \mathbb{R}^n : \mathbf{d}_N \ge \mathbf{0}, d_B = -(A_B)^{-1}A_N \mathbf{d}_N\}$ and $\hat{\mathcal{D}}$ be the set of feasible directions at $\mathbf{\hat{x}}$.
+			\begin{itemize}
+				\item $\mathbf{\hat{x}}\in \mathbb{R}^n$ a vertex of $\mathcal{P}$ and $\mathbf{c}^T \mathbf{d} \ge 0 \; \forall \; \mathbf{d}\in \mathcal{D}$ $\implies$ $\mathbf{\hat{x}}$ is an optimal soln of (P).
+			\end{itemize}
+			
+		\end{thm}
+		
+		
+		\begin{mdfn}[Reduced Costs]{mdfn:reducedcosts}{ }
+			For $\mathbf{\hat{x}}\in \mathbb{R}^n$ a vertex of $\mathcal{P}$ and $\mathbf{d}\in\mathcal{D}$; $\mathbf{d}_N \ge \mathbf{0}$ and $\mathbf{d}_B = -(A_B)^{-1}A_N \mathbf{d}_N$, so $\mathbf{c}^T\mathbf{d} = c_B^T\mathbf{d}_B + \mathbf{c}_N^T\mathbf{d}_N = \sum_{j\in N} (c_j - \mathbf{c}_B^T(A_B)^{-1}A^j)d_j$.\\
+			For $j\in N$, $\overline{c}_j = c_j - \mathbf{c}_B^T(A_B)^{-1}A^j$ is the \textbf{reduced cost} of $\hat{x}_j$
+			\begin{itemize}
+				\item If $\overline{c}_j \ge 0\; \forall \; j\in N$ then $ \mathbf{\hat{x}}$ is an optimal soln of (P). Converse not always!
+				\item The reduced cost of any basic variable is equal to $0$.
+				\item Think of the reduced costs of nonbasic variables as isolated points in the gradient space of the objective function - the minimum ratio test means we go in the direction of steepest decrease
+			\end{itemize}
+			
+		\end{mdfn}
+		
+		
+	{\tiny\textbf{\underline{Degeneracy}}}
+		
+		
+		\begin{dfn}[Degeneracy]{dfn:degeninpolyhedra}{ }
+			A basic solution $\mathbf{\hat{x}}\in \mathbb{R}^n$ of a general $\mathcal{P}$ is \textbf{degenerate} if $|I(\mathbf{\hat{x}})| > n$.\\
+			If $\mathcal{P}$ is in standard form, $\mathbf{\hat{x}}$ is \textbf{degenerate} if $|\hat{B}| < m$
+			
+		\end{dfn}
+		
+		
+		\begin{thm}[Bland's Rule]{thm:blandsrule}{ }
+			When you encounter a degenerate vertex when performing the simplex method use Bland's Rule to avoid \textit{cycling} through previously visited dictionaries:
+			If there is more than one nonbasic variable with a negative reduced cost, choose the variable with the smallest subscript as the entering variable. If there is more than one basic variable which achieves the minimum ratio, choose the variable with the smallest subscript as the leaving variable. This avoids revisiting dictionaries which have already been checked.
+			
+		\end{thm}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% THE SIMPLEX METHOD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\footnotesize \textbf{\underline{The Simplex Method}}}
+
+
+		\begin{rem}[Conceptual Overview]{rem:simplexconcept}{ }
+			DON'T TRUST - STILL MAKING
+			Begin by finding a vertex $\mathbf{\hat{x}}$ of the feasible polyhedron $\mathcal{P}$. This point can be expressed in terms of the binding constraints at $\mathbf{\hat{x}}$, where the basic variables provide the coefficients of the corresponding constraints (??? - def not true), which also provides the value of the objective function. The nonbasic variables have associated reduced costs, which can be thought of as the gradient in the direction of the vertex associated with making the nonbasic variable basic. Thus if any nonbasic variable has a negative reduced cost we will move to the vertex associated with the most negative change in the objective function by entering the corresponding nonbasic variable and leaving the necessary basic variable chosen by the minimum ratio test. Degeneracy is bad as it allows the same vertex to be expressed in terms of different bases, and some may give negative reduced costs for nonbasic variables even if the vertex is optimal - just need one basis with all positive reduced costs to verify optimality.
+		\end{rem}
+		
+		
+		\begin{mthm}[The Simplex Method]{mthm:simplexmethod}{ }
+			\begin{enumerate}
+				\item Given a generic LPP, convert to standard form. Find a vertex of the feasible polyhedron (see two-phase simplex) and the index sets $B, N$.
+				\item Calculate reduced costs $\overline{c}_j = c_j - \mathbf{c}_B^T(A_B)^{-1}A^j$ for all $j\in N$. 
+				\begin{enumerate}
+					\item If all $\overline{c}_j \ge 0$ the vertex is optimal. Stop.
+					\item If $\exists j^*\in N$ s.t. $\overline{c}_{j^*} < 0$, we cannot conclude about optimality of $\mathbf{\hat{x}}$. Choose $\mathbf{d}\in \mathbb{R}^n$ with $d_{j^*} = 1$, $d_j = 0$ for $j\in N\backslash\{j^*\}$, and $d_B = -(A_B)A_Nd_N\in \mathbb{R}^m$. Then $\mathbf{c}^T\mathbf{d} < 0$ so $\mathbf{d}$ is an improving direction.
+					\begin{enumerate}
+						\item If $d_B \ge \mathbf{0}$ termwise then stop. The problem is unbounded along direction $\mathbf{d}$
+						\item If $d_B < \mathbf{0}$ termwise then set $\lambda^* = \min_{j\in B: d_j < 0} -\hat{x}/d_j \ge 0$ and $k^*$ the associated $j\in B$. Set $\mathbf{\overline{x}} = \mathbf{\hat{x}} + \lambda^*\mathbf{d}$, $\hat{B} = (B\backslash \{k^*\}) \cup \{j^*\}$ and $ \overline{N} = (N \backslash\{j^*\}) \cup \{k^*\}$. Restart with $\mathbf{\overline{x}} = \mathbf{\hat{x}}, \overline{B} = B, \overline{N} = N$
+					\end{enumerate}
+				\end{enumerate}
+			\end{enumerate}
+			\begin{itemize}
+				\item How we choose $\lambda^*$ is called the \textbf{minimum ratio test}.
+				\item $x_{k^*}$ is the \textbf{entering variable} and $x_{j^*}$ is the \textbf{leaving variable}.
+			\end{itemize}
+			
+		\end{mthm}
+		
+		
+		\begin{thm}[Two-Phase Simplex]{thm:twophasesimplex}{ }
+			Motivation: We need to find a starting vertex to initialise the simplex method.\\
+			Assume the LPP is in standard form (so slack variables have been added), WLOG assume $\mathbf{b} \ge \mathbf{0}$ since if $b_i < 0$ we can multiply the $i^{th}$ constraint by $-1$ and assume $A$ has full row rank.\\
+			We add a vector $\mathbf{a}$ of \textbf{artificial variables} to the LHS so $A\mathbf{x} + \mathbf{a} = \mathbf{b}$ for $\mathbf{a, x} \ge 0$. Then we have two polyhedra: $\mathcal{P} = \{ \mathbf{x}\in \mathbb{R}^n : A\mathbf{x} = \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$ and $\tilde{\mathcal{P}} = \{(\mathbf{x, a})\in \mathbb{R}^n \times \mathbb{R}^m : A\mathbf{x} + \mathbf{a} = \mathbf{b}, \mathbf{x, a} \ge \mathbf{0}\}$.
+			\begin{itemize}
+				\item $\tilde{\mathcal{P}}$ is a nonempty polyhedron
+				\item $\mathcal{P}$ is a nonempty polyhedron iff $\exists (\mathbf{\overline{x}}, \mathbf{\overline{a}})\in \tilde{\mathcal{P}}$ s.t. $\mathbf{\overline{a}} = \mathbf{0}$
+			\end{itemize}
+			
+		\end{thm}
+		
+		
+		
+		UP TO PAGE  - START OF LECTURE 
+		
+		
+\end{multicols*}
+
 \end{document}
