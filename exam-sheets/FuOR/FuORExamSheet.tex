@@ -42,9 +42,18 @@
 		
 		
 		\begin{mdfn}[Dynamic Programming]{mdfn:dynamicprogramming}{ }
-			Concept - create a recursive algorithm which calculates the optimal decision at a given stage+state, normally based on the optimal values of the predecessor/successor states (if using forward/backward DP respectively). Need some known optimal value to resolve - normally the end payoff(s) for the final state(s) are given. Essentially, solve the sub-problem, expand it by a stage, then repeat.\\
-			For \textbf{Backwards Dynamic Programming} usually seek \newline something like $f_{Start}^*$ - the best path to $Finish$ from $Start$.\\
-			For \textbf{Forwards Dynamic Programming} usually seek \newline something like $f_{Finish}^*$ - the best path from $Start$ to $Finish$
+			Concept - create a recursive algorithm which calculates the optimal decision at a given stage+state, normally based on the optimal values of the predecessor/successor states (if using forward/backward DP respectively). Need some known optimal value to resolve - normally the end payoff(s) for the final state(s) are given. Essentially, solve the sub-problem, expand it by a stage, then repeat.
+			\begin{itemize}
+				\item For \textbf{Backwards Dynamic Programming} usually seek \newline something like $f_{Start}^*$ - the best path to $Finish$ from $Start$.
+				\begin{itemize}
+					\item In path analogy, start at the end. $f_n^*(i)$ is the best path from state $i$ in stage $n$ to the end.
+				\end{itemize}
+				\item For \textbf{Forwards Dynamic Programming} usually seek \newline something like $f_{Finish}^*$ - the best path from $Start$ to $Finish$
+				\begin{itemize}
+					\item In path analogy, start at the start. $f_n^*(i)$ is the best path from the start to state $i$ in stage $n$.
+				\end{itemize}
+				\item FDP/BDP solns should \textbf{ALWAYS} match, if they don't you've fucked it \smiley
+			\end{itemize}
 			
 		\end{mdfn}
 		
@@ -83,7 +92,13 @@
 			A hiker would like to walk from $\Circled{A}$ to $\Circled{F}$ in 3 days along the shortest path. We have $N=3$, $s_n$ given by the location at the start of day $n$ (so $s_1 = \Circled{A}$), $x_n$ the decision on which location to go to next, $f_n(i, x_n) = a_{ij} + f_{n+1}^*(j)$ when choosing to walk to $j$ from $i$ (ie $x_n = j$), where $a_{ij}$ is the length of the path between $i$ and $j$. We seek the shortest path so $f^*(s_n) = \min\{a_{ij} + f_{n+1}^*(j)\}_{(i, j)\in A}$. (Above describes BDP just reverse for FDP $\smiley$).
 			}
 			{
-			% https://q.uiver.app/#q=WzAsNixbMSwwLCJcXENpcmNsZWR7QX0iXSxbMiwxLCJcXENpcmNsZWR7Qn0iXSxbMCwxLCJcXENpcmNsZWR7Q30iXSxbMCwyLCJcXENpcmNsZWR7RX0iXSxbMiwyLCJcXENpcmNsZWR7RH0iXSxbMSwzLCJcXENpcmNsZWR7Rn0iXSxbMCwxLCIyIiwxXSxbMCwyLCI2IiwxXSxbMSwzLCI2IiwxLHsibGFiZWxfcG9zaXRpb24iOjIwfV0sWzIsNCwiNCIsMSx7ImxhYmVsX3Bvc2l0aW9uIjoyMH1dLFsxLDQsIjMiLDFdLFsyLDMsIjgiLDFdLFszLDUsIjMiLDFdLFs0LDUsIjgiLDFdXQ==
+%			$$
+%			\psmatrix[mnode=circle]
+%			&1&2\\
+%			&3&4
+%			\endpsmatrix
+%			$$
+%			% https://q.uiver.app/#q=WzAsNixbMSwwLCJcXENpcmNsZWR7QX0iXSxbMiwxLCJcXENpcmNsZWR7Qn0iXSxbMCwxLCJcXENpcmNsZWR7Q30iXSxbMCwyLCJcXENpcmNsZWR7RX0iXSxbMiwyLCJcXENpcmNsZWR7RH0iXSxbMSwzLCJcXENpcmNsZWR7Rn0iXSxbMCwxLCIyIiwxXSxbMCwyLCI2IiwxXSxbMSwzLCI2IiwxLHsibGFiZWxfcG9zaXRpb24iOjIwfV0sWzIsNCwiNCIsMSx7ImxhYmVsX3Bvc2l0aW9uIjoyMH1dLFsxLDQsIjMiLDFdLFsyLDMsIjgiLDFdLFszLDUsIjMiLDFdLFs0LDUsIjgiLDFdXQ==
 			$$
 			\begin{tikzcd}[ampersand replacement=\&,cramped,sep=scriptsize, background color=yellow!5]
 				\& {\Circled{A}} \& \\
@@ -103,7 +118,7 @@
 			}
 			\textbf{Backwards}: We seek $f_1^*(\Circled{A})$:
 			\begin{itemize}
-				\item $f_3^*(\Circled{E}) = 3, f_3^*(\Circled{D} = 8)$.
+				\item $f_3^*(\Circled{E}) = 3, f_3^*(\Circled{D} = 8)$ and both have $x^*_3 = \Circled{F}$.
 				\item $f_2^*(\Circled{C}) = \min\{8 + f_3^*(\Circled{E}), 4 + f_3^*(\Circled{D})\} = \min\{11, 12\}$ so $x_2^*(\Circled{C}) = \Circled{E}$
 				\item $f_2^*(\Circled{B}) = \min\{6 + f_3^*(\Circled{E}), 3 + f_3^*(\Circled{D})\} = \min\{9, 11\}$ so $x_2^*(\Circled{B}) = \Circled{E}$
 				\item $f_1^*(\Circled{A}) = \min\{6 + f_2^*(\Circled{C}), 2 + f_2^*(\Circled{B})\} = \min\{17, 11\}$ so $x_1^*(\Circled{A}) = \Circled{B}$
@@ -111,16 +126,467 @@
 			\end{itemize}
 			\textbf{Forwards}: We seek $f_4^*(\Circled{F})$:
 			\begin{itemize}
-				\item $f_1^*$
+				\item $f_2^*(\Circled{C}) = 6, f_2^*(\Circled{B}) = 2$
+				\item $f_3^*(\Circled{E}) = \min\{8 + f^*_2\Circled{C}, 6 + f_2^*(\Circled{B})\} = \min\{14, 8\}$ so $x_2^*(\Circled{E}) = \Circled{B}$
+				\item $f_3^*(\Circled{D}) = \min\{4 + f^*_2\Circled{C}, 3 + f_2^*(\Circled{B})\} = \min\{10, 5\}$ so $x_2^*(\Circled{D}) = \Circled{B}$
+				\item $f_4^*(\Circled{F}) = \min\{3 + f_3^*(\Circled{E}), 8 + f_3^*(\Circled{D})\} = \min\{11, 13\}$ so $x_3(\Circled{F}) = \Circled{E}$
+				\item So our \textbf{optimal policy} is $\Circled{F} \shortleftarrow \Circled{E} \shortleftarrow \Circled{B} \shortleftarrow \Circled{A}$ with a length of $11$.
 			\end{itemize}
 			
 		\end{xmp}
 		
 		
 		\begin{xmp}[When Dynamic Programming Can't Be Used]{xmp:whendpcantbeused}{ }
-			Recall notes example when trying to minimise the 'range' of the path in the hiker problem - we calculate the optimal policy for the whole problem, then restrict to a section of the graph and calculate the optimal policy for it only. If the two don't line up then we violate the principle of optimality
+			Recall notes example when trying to minimise the `range' of the path in the hiker problem - we calculate the optimal policy for the whole problem, then restrict to a section of the graph and calculate the optimal policy for it only. If the two don't line up then we violate the principle of optimality
 			
 		\end{xmp}
+		
+		
+	{\tiny\textbf{\underline{Critical Path Method}}}
+		
+		
+		
+		\begin{dfn}[Project Network]{dfn:projectnetwork}{ }
+			Used to represent a work project. Nodes and arcs represent activities/properties of the project. Three things are needed to create one:
+			\begin{itemize}
+				\item Activity details - the project must be discretised into individual activities
+				\item Precedence relationships - how the activities depend upon on each other
+				\item Activity durations - how long each activity is estimated to take
+			\end{itemize}
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Network Representations (AOA vs AON)]{dfn:networkrepresentations}{ }
+			There are two main ways to represent a project network:
+			\begin{itemize}
+				\item \textbf{Activity-On-Arc} (AOA): Each activity is represented by an arc, nodes are used to separate activities (outgoing arcs) from their immediate predecessors (incoming arcs)
+				\item \textbf{Activity-On-Node} (AON): Each activity is represented by a node, arcs are used to show precedence relationships (in particular each node has an incoming arc from each of its immediate predecessors).
+			\end{itemize}
+			AON is the more popular representation and the only one we study. To construct an AON network from a list of activities and their properties:
+			\begin{enumerate}[label=\arabic*.]
+				\item Draw a node for `$Start$',for `$Finish$', and for each activity
+				\item Draw an arc to each node from each of its immediate predecessors
+				\item For any node with no incoming arcs draw an arc to it from `$Start$'
+				\item For any node with no outgoing arcs draw an arc from it to `$Finish$'
+			\end{enumerate}
+			We always assume we are working in an AON network.
+		\end{dfn}
+		
+		
+		\begin{rem}[Notation For The CPM]{rem:cpmnotation}{ }
+		\vspace{-6pt}
+		\begin{multicols}{2}
+			\begin{itemize}
+				\item $i, j$: nodes in the network
+				\item $(i, j)$: arc from $i$ to $j$
+				\item $A$: the set of arcs
+			\end{itemize}
+			\newcolumn
+			\begin{itemize}
+				\item $LP(i, j)$: length of the longest path from $i$ to $j$
+				\item $d_j$: time taken to complete task $j$
+			\end{itemize}
+		\end{multicols}
+		
+		\end{rem}
+		
+		
+		\begin{dfn}[The Critical Path Method]{dfn:criticalpathmethod}{ }
+			The CPM is an optimisation technique used to analyse activity flow in a project. Organise the sequence of activities in a graph (reflecting dependencies etc), assign each task a required amount of time, and study the possible start/end times, slack, etc. Our key questions are:
+			\begin{itemize}
+				\item What is the total time needed for the project, assuming no delays?
+				\item What are the earliest and latest start/finish times for individual activities that allow that total time to be achieved?
+				\item Which are the critical activities that cannot be delayed without delaying the whole project?
+				\item For non-critical activities, how much can they be delayed by?
+			\end{itemize}
+			We use dynamic programming to find the shortest path, aka the \textbf{critical path}.  
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Earliest \& Latest Start \& Finish\text{,} Slack]{dfn:earliestlateststartfinishnslack}{ }
+			Used to infer properties of individual activities. Assume an AON network:
+			\begin{itemize}
+				\item Earliest finish $EF(j) = LP(Start, j)$ = $ES(j) + d_j$.
+				\item Earliest start $ES(j) = \max\{EF(i)\}_{(i, j)\in A}$
+				\item Latest start $LS(j) = LP(Start, Finish) - LP(i, Finish)$
+				\item Latest finish $LF(j) = LS(j) + d_j$
+				\item Slack $S(i) = LF(i) - EF(i)$
+			\end{itemize}	
+			
+		\end{dfn}
+		
+		
+		\begin{thm}[The Curse Of Dimensionality]{thm:curseofdimensionality}{ }
+			Assume a DPP in the following form: $T+1$ stages; $m$ states at all stages except for the first, which has $1$ state; every decision causes a stage transition; and there is exactly one transition for each pair of states on consecutive stages. Then:
+			\begin{itemize}
+				\item Dynamic programming takes $(2m-1)(m(T-1)+1) = \mathcal{O}(m^2T)$ operations ($m$ additions and $m-1$ comparisons per state, and $m(T-1)+1)$ states requiring such calculations).
+				\item Note total enumeration takes $m^TT + m^T -1 = \mathcal{O}(m^TT)$
+			\end{itemize}
+			If the state space at each stage is characterised by a vector $\mathbf{y} = (y_1, \dots, y_k)$ and each $y_i$ can take $r$ different values our state space is of dimension $r^k$ (equivalent to $m$ in the above). So the order dynamic programming is linear in the number of stages but exponential in the dimension of the state space.
+			
+		\end{thm}
+		
+		
+		\begin{dfn}[Probabilistic Dynamic Programming]{dfn:probabilisticdp}{ }
+			Now instead of the state at the next stage being fully determined by the current stage and policy decision, there is a probability distribution for the next stage which \textbf{is} fully determined by the current stage and policy decision. Assume stage $n+1$ has $S$ possible states; goes to state $i$ with probability $p_i$ given state $s_n$ and decision $x_n$ at stage $n$; and if the system goes to state $i$ the contribution of stage $n$ to the objective function is $C_i$. Then:
+			$$
+			f_n(s_n, x_n) = \sum_{i=1}^{S}p_i(C_i + f_{n+1}^*(i))
+			$$
+			with $f_{n+1}^*(i) = \min\{f_{n+1}(i, x_{n+1})\}_{x_{n+1}}$ across feasible $x_{n+1}$.
+			
+		\end{dfn}
+		
+		
+		
+		
+		
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% INTEGER PROGRAMMING %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\footnotesize \textbf{\underline{Integer Programming}}}
+	
+	
+	{\tiny\textbf{\underline{Intro}}}
+		
+		
+		\begin{rem}[Intro Remarks]{rem:ipintroremarks}{ }
+			\begin{itemize}
+				\item We study \textbf{Mixed Integer Programming} - problems where some variables are integers and some are continuous
+				\item We only create models a solver could use, we don't actually solve MIPPs.
+				\item Rounding SUCKS! Often makes you infeasible or far from optimal
+			\end{itemize}
+			
+		\end{rem}
+		
+		
+		\begin{dfn}[Ingredients of an IPP]{dfn:mipingredients}{ }
+			Similar to dynamic programming, IPPs have $3$ key ingredients:
+			\begin{enumerate}[label=\arabic*.]
+				\item \textbf{Decision variables}: variables to represent choices we can make (where/if we build, how much to buy, etc.)
+				\item \textbf{Objective function}: The thing we want to minimise/maximise
+				\item \textbf{Constraints}: restrictions on the values our decision variables can take (ensure to explicitly restrict binary variables/etc)!
+			\end{enumerate}
+			Very similar to an LPP from FuO.
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Set Covering/Partitioning Problems]{dfn:setcoveringpartitioningproblems}{ }
+			For $S_j$ the set of activities providing service $j$, our aim to be providing services at a minimum cost, and $x_i =1$ if we provide with the $i^{th}$ activity: A \textbf{set covering problem} is characterised by a constraint $\sum_{i\in S_j}x_i \ge 1$, and a \textbf{set partitioning problem} by a constraint $\sum_{i\in S_j}x_i =1$.
+			
+		\end{dfn}
+		
+		
+		{\tiny\textbf{\underline{Complex Constraints}}}
+		
+		
+		\begin{thm}[Modelling Setup Costs]{thm:modellingsetupcosts}{ }
+			To model setup costs like `producing 1 or more items incurs a fixed cost of production $k$', use an auxiliary binary variable $y$ such that $y=1$ if $x>0$, $y=0$ otherwise, then add $ky$ to the cost function.\\
+			To model $y$ in terms of constraints, use $x \le My$ where $M \ge \max\{x\}_x$.
+			\begin{itemize}
+				\item Ideally pick $M$ very close to this max to avoid numerical instability.
+				\item If $x>0$ the constraint forces $y=1$. If $x=0$, since we minimise costs and $k > 0$, we will set $y=0$.
+			\end{itemize} 
+			
+		\end{thm}
+		
+		
+		\begin{thm}[Basic Logical Constraints]{thm:basiclogicalconstraints}{ }
+			Think of jobs which need done as a nonexhaustive list of logical constraints. Given job $j$, define $x_j$ s.t. $x_j =1$ if job $j$ is done, and $=0$ otherwise.
+			\begin{itemize}
+				\item $\overline{x}_2 :=$ `do not do job 2': clearly $\overline{x}_2 = 1-x_2$
+				\item `Job 1 $\implies$ Job 2': model as $x_1 \le x_2$
+				\item `Job 1 $\implies$ not Job 2': model as $x_1 + x_2 \le 1 \equiv x_1 \le 1-x_2$
+			\end{itemize}
+			
+		\end{thm}
+		
+		
+		\begin{thm}[Either-Or Constraints]{thm:eitherorconstraints}{ }
+			Given decision vector $\mathbf{x} = (x_1, \dots, x_n)$ and constraints $\Circled{1}: f(\mathbf{x}) \le 0$ and $\Circled{2}: g(\mathbf{x}) \le 0$ such that at least one of the two holds, model by:
+			\begin{enumerate}[label=\arabic*.]
+				\item Introduce b.v. $y$ s.t. $y=0$ if \Circled{1} is forced true, $y=1$ if \Circled{2} forced true
+				\item Find $M$ s.t. $M \ge \max\{f(\mathbf{x})\}_{\mathbf{x}}$ and $M \ge \max\{g(\mathbf{x})\}_{\mathbf{x}}$
+				\item Add the constraints $f(\mathbf{x}) \le My$; $g(\mathbf{x}) \le M(1-y)$; and $y \in \{0, 1\}$
+			\end{enumerate}
+			Can also use $M_1 \ge \max\{f(\mathbf{x})\}_{\mathbf{x}}$ and $M_2 \ge \max\{g(\mathbf{x})\}_{\mathbf{x}}$, both are correct.\\
+			Extending: If we wish to model `at least $k$ of $m$ conditions are satisfied' where we are given conditions $f_i(\mathbf{x}) \le 0$ for $i=1, \dots, m$, do:
+			\begin{enumerate}[label=\arabic*.]
+				\item Introduce $m$ auxiliary binary variables $y_i, i = 1, \dots, m$
+				\item Find $M_is$ s.t. $M_i \ge \max\{f_i(\mathbf{x})\}_{\mathbf{x}}$
+				\item Add the constraints: $f_i(\mathbf{x}) \le M_i(1-y_i), i=1, \dots, m$; $y_1 + \cdots + y_m \ge k$; and $y_i\in \{0, 1\}$ for $i=1, \dots, m$.
+			\end{enumerate}
+			
+		\end{thm}
+		
+		
+		\begin{thm}[If-Then Constraints]{thm:ifthenconstraints}{ }
+			Given decision vector $\mathbf{x} = (x_1, \dots, x_n)$ and constraints $\Circled{1}: f(\mathbf{x}) > 0$ and $\Circled{2}: g(\mathbf{x}) \ge 0$ such that $\Circled{1}$ holding $\implies \Circled{2}$ holding, model by:
+			\begin{enumerate}[label=\arabic*.]
+				\item Introduce an auxiliary binary variable $y$
+				\item Find $M$ s.t. $M \ge \max\{f(\mathbf{x})\}_{\mathbf{x}}$ \& $M \ge \max\{-g(\mathbf{x})\}_{\mathbf{x}} = -\min\{g(\mathbf{x})\}_{\mathbf{x}}$
+				\item Add the constraints $f(\mathbf{x}) \le M(1-y)$; $-g(\mathbf{x}) \le My$; and $y \in \{0, 1\}$
+			\end{enumerate}
+			We can also do $M_1, M_2$ as with either-or.
+			
+		\end{thm}
+		
+		
+		{\tiny\textbf{\underline{Piecewise Linear Functions}}}
+		
+		
+		\begin{dfn}[Piecewise-Linear Function]{dfn:piecewiselinearfunc}{ }
+			A \textbf{piecewise-linear function} is one which is made up of multiple straight-line segments joined end-to-end with discontinuities at the \textbf{break points} $b_1, \dots, b_n$ where lines meet.\\
+			Piecewise-linear funcs are not linear but can be represented in linear form using binary variables: For any $\overline{x}$ in the domain of $f$, $\exists k\in \{1, \dots, n-1\}$ s.t. $b_k \le \overline{x} \le b_{k+1}$, and for some $\lambda_k\in [0, 1]$ we have $\overline{x} = \lambda_kb_k + (1-\lambda_k)b_{k+1}$. Since $f$ is linear in $[b_k, b_{k+1}]$ we can write $f(x) = c_k x + d_k$ and show that $f(\overline{x}) = \lambda_k f(b_k) + (1-\lambda_k)f(b_{k+1})$.\\
+			To add this to the objective function we do the following:
+			\begin{enumerate}[label=\arabic*.]
+				\item Replace $f(x)$ with $\lambda_1 f(b_1) + \lambda_2f(b_2) +\dots + \lambda_nf(b_n)$ everywhere. Note the $f(b_i)$ are known and the $\lambda_i$ are decision variables.
+				\item Add the following constraints to ensure that any $x$ is a convex combination of consecutive breakpoints:
+				\vspace{-12pt}
+				\begin{multicols*}{2}
+					\begin{itemize}
+						\item $b_1 \lambda_1 + \dots + b_n \lambda_n = x$
+						\item $\lambda_1 + \dots + \lambda_n = 1$
+						\item $\mu_1 + \dots + \mu_{n-1} = 1$
+						\item $\mu_i\in \{0, 1\} \; \forall \; i$
+						\item $\lambda_i \ge 0 \; \forall \; i$
+					\end{itemize}
+					\columnbreak
+					\begin{itemize}
+						\item $\lambda_1 \le \mu_1$
+						\item $\lambda_2 \le \mu_1 + \mu_2$
+						\item \dots
+						\item $\lambda_{n-1} \le \mu_{n-2} + \mu_{n-1}$
+						\item $\lambda_n \le \mu_{n-1}$
+					\end{itemize}
+				\end{multicols*}	
+			\end{enumerate}
+			
+		\end{dfn}
+		
+		
+		\begin{rem}[Graphical Solution Method]{rem:graphicalsolution}{ }
+			Only works in 1D and 2D really, if Sergio asks us to draw in 3D there will be tears. Just draw the feasible region and improving direction (normally $-\mathbf{c}$) then go as far in that direction as possible while staying feasible. Remember that an optimal solution will always occur at some vertex if one exists! Can also draw the contour lines of the objective function, the improving direction will be perpendicular to these lines.
+			
+		\end{rem}
+		
+		
+		{\tiny\textbf{\underline{Branching Out}}}
+		
+		
+		\begin{dfn}[Linear Relaxation]{dfn:linearrelaxation}{ }
+			The \textbf{linear relaxation} of an MIP is obtained by relaxing constraints which force decision variables to take integer values to constraints which merely force them to be nonnegative (ie are continuous). This allows for standard LPP solvers to be used (ie simplex method).
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Branch-And-Bound]{dfn:branchandbound}{ }
+			First consider purely-integer IPPs. Begin by solving the linear relaxation of the problem to obtain $\mathbf{\tilde{x}}$ and $z_{LP}$. Usually $\mathbf{\tilde{x}}$ will have fractional components. We know that $x_{LP} \ge z_{IP}$ since the feasible space of the MIP is a subset of the feasible space of the LPP. \\
+			Now choose some fractional component $\tilde{x}_j$ of $\mathbf{\tilde{x}}$ and \textbf{branch} on it, by forming two new subproblems, one with the additional constraint $x_j \le \left\lfloor \tilde{x}_j\right\rfloor$ and one with $x_j \ge \left\lceil \tilde{x}_j\right\rceil$.\\
+			Repeat until some subproblem has an integer solution $\mathbf{\overline{x}}$ with optimal value $\overline{z}$. This is now the \textbf{incumbent solution}. $\overline{z}$ is an upper bound on the true $z_{IP}$ so any branch with optimal value higher than $\overline{z}$ can be discarded.\\
+			Continue down each branch until it can be bound by $\overline{z}$ and discarded or until it produces an integer solution. If the new solution $\mathbf{\tilde{x}}$ gives an optimal value less than $\overline{z}$ then it becomes the new incumbent solution. Repeat this process until every branch is exhausted, then the final incumbent solution $\overline{z}$ is equal to $z_{IP}$. If a solution $\overline{z}$ is found which is equal to $z_{LP}$ we can also stop as we have found an optimum.
+			
+			\begin{itemize}
+				\item To extend to MIPs just do the same thing but don't branch on $x_j$s which don't have to be integers!
+				\item Conceptually - find any solution $\mathbf{\tilde{x}}$, cut out the `slice' between two integer values of some $x_j$ to eliminate some fractional $\mathbf{\tilde{x}}$ (note that since $x_j$ must be integer we do not remove any feasible solutions), repeat.
+			\end{itemize}
+			
+		\end{dfn}
+		
+		
+		
+		{\tiny\textbf{\underline{Cutting Back}}}
+		
+		
+		\begin{dfn}[Cuts For IPPs]{dfn:cutsforipps}{ }
+			The idea of a \textbf{cut} is to shrink the feasible region for the linear relaxation without removing any feasible solutions of the original IPP. This reduces the search space and increases our chances of finding an integer solution quickly. We do this by introducing inequalities which all integer solutions satisfy, but which eliminate some fractional solutions. 
+			
+		\end{dfn}
+		
+		
+		\begin{thm}[Coefficient Splitting]{thm:coefficientsplitting}{ }
+			Begin with constraints of form `$\le$'. Best illustrated with an example:\\
+			Assume we have $x_1, x_2, x_3\in \mathbb{Z}^+$ and a constraint $2x_1 + 6/5 x_2 - 3/5 x_3 \ge 19/5$. 
+			\begin{enumerate}[label=\arabic*.]
+				\item Rewrite as $2x_1 = (1 + 1/5)x_2 + (-1 + 2/5)x_3 \le 19/5$
+				\item Then $2x_1 + x_2 - x_3 \le 19/5 - x_2/5 - 2x_3/5 \le 19/5$ 
+				\item[-] Since all $x_i$ are integer and $\ge 0$, also a lin-comb of them is integer
+				\item Thus $2x_1 + x_2 - x_3 \le \left\lfloor 19/5\right\rfloor = 3$
+			\end{enumerate}
+			For `$\ge$' constraints, split off negative fractional parts and use $\left\lceil \right\rceil$, not $\left\lfloor \right\rfloor$.\\
+			Coefficient splitting may not always cut off $\mathbf{\tilde{x}}$ but is usually very easy.
+			
+		\end{thm}
+		
+		
+		\begin{dfn}[Gomory Cuts]{dfn:gomorycuts}{ }
+			There is always an optimal solution $\mathbf{\tilde{x}}$ to a linear relaxation which lies on the intersection of at least two constraints. Add slack variables (which must be $\in \mathbb{Z}$!) to make these $=$ constraints, then use that an $=$ constraint is equivalent to simultaneous $\le$ and $\ge$ constraints to apply coefficient splitting and form new cuts. Best seen with an example:\\
+			Given the IPP $\max -x_1 + 2x_2$ s.t.: $\Circled{1}$: $2x_1 + 2x_2 \ge 3$; $\Circled{2}$: $-x_1 + x_2 \le 1$; $\Circled{3}$: $2x_1 + x_2 \le 9$; $x_1, x_2\in \mathbb{Z}^+$, the optimal solution to the linear relaxation is $\mathbf{\tilde{x}} = (8/3, 11/3)$, which lies on the intersection of $\Circled{2}$ and $\Circled{3}$. Introduce slack variables $s_3, s_4$ so $-x_1 + x_2 + s_3 = 1$ and $2x_1 + x_2 + s_4 = 9$, then solve for $x_1 = 8/3 + s_3/3 - s_4/3$ and $x_2 = 11/3 - 2s_3/3 - s_4/3$.\\
+			We can now apply coefficient splitting to both inequalities in both cases to derive new cuts. For example take $x_1 - s_3/3 + s_4/4 \le 8/3$ to get $x_1 - s_3 \le \left\lfloor 8/3\right\rfloor = 2$, substitute $s_3$ to get $x_1 - 1 - x_1 + x-2 \le 2$ ie $x_2 \le 3$, which cuts off $\mathbf{\tilde{x}}$!
+			\begin{itemize}
+				\item Gomory cuts will not always reduce the feasible region (ie the new constraint may be redundant)
+			\end{itemize}
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Branch-And-Cut]{dfn:branchandcut}{ }
+			The branch-and-cut technique is a combination of branch-and-bound with making cuts. There are many ways to apply this (only cut on the inital unbranched problem (called cut-and-branch), branch by choosing which cut to make, etc., etc.). Cuts have the advantage that they do not increase the number of problems, however they do increase the size of the problem by adding constraints. Too many cuts can cause issues for solvers, and cutting typically has diminishing returns. 
+			
+		\end{dfn}
+		
+		
+		
+		
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% GAME THEORY %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\footnotesize \textbf{\underline{Game Theory}}}
+	
+		\begin{rem}[Setup]{rem:gametheorysetup}{ }
+			We only study 2-player zero-sum games. We assume that:
+			\begin{itemize}
+				\item Players are \textbf{rational} and \textbf{self-interested} - they seek only to maximise their own welfare
+				\item Players know their own available strategies, the available strategies of the other player, and the payoffs associated to each outcome.
+			\end{itemize}
+			
+		\end{rem}
+		
+		
+		\begin{dfn}[The Payoff Table]{dfn:payofftable}{ }
+			We use \textbf{payoff tables} to show the outcomes of each strategy. We only show Player 1's payoffs since the games are zero-sum (so P1's payoff + P2's payoff = 0).
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Value and Fairness]{dfn:valuenfairness}{ }
+			The \textbf{value} of a game is P1's payoff when both players play optimally. A \textbf{fair game} has value 0. 
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Dominated Strategies]{dfn:dominatedstrategies}{ }
+			Strategy A is \textbf{dominated} by Strategy B if in all situations the payoff associated to Strategy B is at least as good as that associated to Strategy A. Dominated strategies can be disregarded to simplify games. 
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[The MiniMax/MaxiMin Strategy]{dfn:minimaximin}{ }
+			A \textbf{minimax/maximin} strategy (which one depends on perspective and goals) is one in which a player aims to ensure the least-worst outcome. A player using this strategy will choose the strategy with the least-bad worst outcome for them.
+			\begin{itemize}
+				\item Assumes players are averse to risking larger losses than necessary
+				\item The \textbf{maximin criterion}: select a strategy which would be best if the chosen strategy was revealed to the opponent in advance of the game being played.
+				\item If the minimax and maximin strategies both give the same entry in the payoff table, that entry is called a \textbf{saddle point}.
+				\item Situations where neither player can improve by changing strategy are called \textbf{stable solutions} or \textbf{equilibria}.
+				\item Saddle points are equilibrium solutions.
+			\end{itemize} 
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Pure vs Mixed Strategies]{dfn:purevsmixedstrategies}{ }
+			Assume that Player 1 has $n$ actions available to them, and Player 2 has $m$.
+			A \textbf{mixed strategy} is one in which Player 1 assigns a fixed probability $x_i \ge 0$ to taking action $i$ for $i=1, \dots, n$; Player 2 assigns fixed probability $y_j$ to taking action $j$ for $j=1, \dots, m$, then each acts according to those probabilities. A \textbf{pure strategy} is a special case where a particular $p_i/y_j$ is played with probability $1$.
+			\begin{itemize}
+				\item We require $\sum_{i=1}^n x_i = \sum_{j=1}^m y_j = 1$
+			\end{itemize}
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Expected Value Of The Game]{dfn:expectedvalueofthegame}{ }
+			Given that both players are playing mixed strategies, the \textbf{expected value of the game} is the quantity $\sum_{i=1}^{n} \sum_{j=1}^{m} p_{ij} x_i y_j$, where $p_{ij}$ is the payoff for Player 1 associated to Player 1 playing action $i$ and Player 2 playing action $j$.
+			
+		\end{dfn}
+		
+		
+		\begin{mthm}[The Minimax Theorem]{mthm:minimaxthm}{ }
+			If mixed strategies are permitted, the pair of mixed strategies which is optimal according to the minimax criterion provides a stable solution with $\mathbf{\underline{v}} = \mathbf{\overline{v}} = \mathbf{v}$ the value of the game, so that neither player may improve by unilaterally altering their strategy.
+			
+		\end{mthm}
+		
+		
+		\begin{thm}[The Graphical Solution Procedure]{thm:graphicalsolnforgame}{ }
+			Consider any mixed-strategy game where after IEDS, one player only has two remaining pure strategies, WLOG assume it is P1. When mixing between only $x_1, x_2$ we know $x_2 = 1-x_1$. Plot the expected payoff as a function of $x_1$ for each of the pure strategies of P2, and note that the expected payoff for P1 is the sum of those expected payoffs weighted by $y_1, y_2, \dots$.\\
+			Since P2 wants to minimise P1's expected payoff, they will choose the pure strategy which corresponds to the lowest line for a given $x_1$. Since P1 wants to maximise this minimum expected payoff they will choose $x_1$ where the lowest line peaks. This will be at the intersection of at least two constraints, use those constraints to solve for $x_1$.\\
+			Given $x_1$ we can calculate the expected payoff and substitute in $y_1, y_2, \dots$. Using that $\sum_{i}y_i = 1$ we can eliminate all but 2 strategies, then repeat our argument from the perspective of P2 to obtain P2's optimal mixed strategy.
+			
+		\end{thm}
+		
+		
+		\begin{xmp}[Graphical Solution]{xmp:gamegraphicalsoln}{ }
+%			\sbsadaptr{
+%			We have the reduced payoff table
+%			}
+%			{
+%			\begin{tabular}{|c|c|ccc|}
+%					\hline
+%					\multicolumn{2}{|c|}{\multirow{2}{*}{Strategy}} & \multicolumn{3}{|c|}{Player 2} \\ \cline{3-5}
+%					\multicolumn{2}{|c|}{} & $1$ & $2$ & $3$ \\ \hline
+%					{\multirow{2}{*}{Player 1} & 1
+%					
+%					
+%					
+%					
+%					Text A                        &  Text B                       & Test C \\\hline
+%					\multicolumn{2}{|c|}{\multirow{2}{*}{Longer Text, etc. etc.}} & Test F \\\cline{3-3}
+%					\multicolumn{2}{|c|}{}                                        & Test G
+%				\end{tabular}
+%			}
+			
+		\end{xmp}
+		
+		
+		\begin{thm}[Connecting To Linear Programming]{thm:connectinggametheorytolinearprogramming}{ }
+			Recall that P1's expected payoff is $\sum_{i=1}^{m}\sum_{j=1}^{n}p_{ij}c_iy_j$. The optimal mixed strategies $(x_1, \dots, x_m)$ and $(y_1, \dots, y_n)$ can be found by solving
+			\sbsadapt
+			{
+			$$
+			\begin{array}{cc}
+				\max \quad x_{m+1}&  \\
+				s.t.: &\\
+				p_{11}x_1+ \dots + p_{m1}x_m - x_{m+1} &\ge 0\\
+				\vdots &\\
+				p_{1n}x_1 + \dots + p_{mn}x_m - x_{m+1} &\ge 0\\
+				x_1 + \dots + x_m &= 1\\
+				x_1, \dots, x_m &\ge 0
+			\end{array}
+			$$
+			}
+			{
+			$$
+			\begin{array}{ccc}
+				\min \quad y_{m+1} & \\
+				s.t.: & \\
+				p_{11}y_1+ \dots + p_{1n}y_n - y_{n+1} &\ge 0\\
+				\vdots &\\
+				p_{m1}y_1 + \dots + p_{mn}y_n - y_{n+1} &\ge 0\\
+				y_1 + \dots + y_n &= 1\\
+				y_1, \dots, y_n &\ge 0
+			\end{array}
+			$$
+			}
+			Although $x_{m+1}$ and $y_{n+1}$ are unrestricted, they take positive values in an optimal solution. Additionally, since the two problems are the primal/dual of each other, $x_{m+1} = y_{n+1}$ at an optimal solution.
+			
+		\end{thm}
+		
+		
+		
+		\begin{thm}[Representing Max Of A Min/Min Of A Max Linearly]{thm:maxofminorminofman}{ }
+			
+			
+		\end{thm}
+		
+		
+		
+		
+		
+		
 		
 		
 		
