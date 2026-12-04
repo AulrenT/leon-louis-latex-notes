@@ -571,14 +571,14 @@
 			\end{array}
 			$$
 			}
-			Although $x_{m+1}$ and $y_{n+1}$ are unrestricted, they take positive values in an optimal solution. Additionally, since the two problems are the primal/dual of each other, $x_{m+1} = y_{n+1}$ at an optimal solution.
+			Although $x_{m+1}$ and $y_{n+1}$ are unrestricted, since the two problems are the primal/dual of each other, $x_{m+1} = y_{n+1}$ at an optimal solution.
 			
 		\end{thm}
 		
 		
 		
 		\begin{thm}[Representing Max Of A Min/Min Of A Max Linearly]{thm:maxofminorminofman}{ }
-			
+			When maximising the minimum of some functions they can be modelled in LP by introducing an auxiliary variable corresponding to the expected win which becomes the objective function. This best expected win is bounded by the expected win of each pure strategies, so can add constraints $EV(x_1 =1) - x_{m+1} \ge 0$ etc to the LPP. This is exactly what we have done above. 
 			
 		\end{thm}
 		
