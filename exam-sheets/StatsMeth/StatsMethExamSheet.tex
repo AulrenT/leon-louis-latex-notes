@@ -31,6 +31,9 @@
 		\begin{rem}[Notation]{rem:notation}{ }
 			\begin{itemize}
 				\item Typically $X$ for discrete RV, $Y$ for continuous
+				\item $\theta_0$ is the true unknown value, $\theta$ is a variable. Often $H_0$ is $H_0: \theta = \theta_0$
+				\item I lowkey use $\ln$ and $\log$ for natural log interchangeably in this sheet $\smiley$
+				\item $z_\alpha \equiv z_{\alpha, 1} \equiv F^{-1}(1-\alpha)$ where $F^{-1}(x)$ is the inverse of the CDF of $\chi^2_1$. $z_{\alpha, p}$ is equivalent for $\chi_p^2$ 
 			\end{itemize}
 			
 		\end{rem}
@@ -46,18 +49,47 @@
 		\begin{rcl}[Basics]{rcl:basics}{ }
 			\begin{itemize}
 				\item \textbf{pmf} - discrete - $\mathbb{P}[X = x]$ - $f_X(x)$. $0 \le f_X(x) \le 1$, $\sum_{x\in \Omega} f_X(x) = 1$.
-				\item \textbf{pdf} - continuous - $\mathbb{P}[a \le Y \le b] = \int_{a}^{b}f_Y(y) \text{ dy}$. $\mathbb{P}[Y = y] = 0$, $f_Y(y) \ge 0$, $\int_{-\infty}^{\infty} f_Y(y) \text{ dy} = 1$.
+				\item \textbf{pdf} - cont. - $\mathbb{P}(Y \in [a, b]) = \int_{a}^{b}f_Y(y) \text{ dy}$. $\int_{-\infty}^{\infty} f_Y(y) \text{ dy} = 1$.
 				\item \textbf{CDF} - $\mathbb{P}[X \le x]$ - $F_X (x)$ = $\sum_{u \le x} f_X(u)$ or $\int_{-\infty}^{y} f_Y(u) \text{ du}$
 				\item \textbf{Quantile} - $q_p = F^{-1}_Y(p)$ for prob $p$ s.t. $\mathbb{P}[Y \le q_p] = F_Y(q_p) = p$
 				\item \textbf{Joint pmfs} - $f_{XY} (x, y) = \mathbb{P}[X = x \cap Y = y]$
 				\item \textbf{Joint pdfs} - $f_{XY} (x, y) = \mathbb{P}[(X, Y)\in T \subseteq \mathbb{R}^2] = \iint_{(x, y)\in T} f_{XY} (x, y) \text{ dxdy}$
 				\item \textbf{Marginal pmf/pdf} - $f_X(x) = \sum_{y} f_{XY} (x, y)$ or $\int_{-\infty}^{\infty}f_{XY} (x, y) \text{ dy}$
 				\item \textbf{Conditional pmf/pdf} - $F_{X|Y} (x | y) = \frac{f_{XY} (x, y)}{f_Y(y)}$
-				\item \textbf{Independence} - $\bm{X} = (X_1, \dots, X_n)$ ind. iff $F_{\bm{X}} (\bm{x}) = \prod_{i=1}^{n}f_{X_i} (x_i)$
+				\item \textbf{Independence} - $\mathbf{X} = (X_1, \dots, X_n)$ ind. iff $F_{\mathbf{X}} (\mathbf{x}) = \prod_{i=1}^{n}f_{X_i} (x_i)$
 				\item $X, Y$ ind. $\implies \Cor (X, Y) = 0$, $\Cor (X, Y) = 0 \nRightarrow X, Y$ ind.
 			\end{itemize}
 			
 		\end{rcl}
+		
+		
+		\begin{rem}[Hypothesis Testing]{rem:hypothesistesting}{ }
+			To test $H_0: \theta = \theta_0$ against $H_1: \theta \ne \theta_0$:
+			\begin{itemize} 
+				\item get a \textbf{test statistic} $T(\mathbf{Y})$ (like $T_{score}$!) with an asymptotic distribution $F_0$ and pick a significance level $\alpha$ (like \%5, \%1)
+				\item For one-sided test, reject if $|T(\theta; \mathbf{Y})| > |F_0^{-1}(1-\alpha/2)|$
+				\item For two-sided, reject if $T(\theta; \mathbf{Y}) > F_0^{-1}(1-\alpha)$	
+			\end{itemize}
+			The \textbf{critical value} $z_\alpha/z_{\alpha/2}$ is $F_0^{-1}(1-\alpha)/|F_0^{-1}(1-\alpha/2)|$
+			
+			\begin{itemize}
+				\item A \textbf{Type I} error is when we reject a true null hypothesis
+				\item a \textbf{Type II} error is when we fail to reject a false null hypothesis
+			\end{itemize}
+			
+		\end{rem}
+		
+		
+		\begin{dfn}[Confidence Intervals]{dfn:confidenceintervals}{ }
+			A $(100-\alpha)\%$ \textbf{confidence interval (CI)} is the set of values of $\theta$ for which $H_0:\theta = \theta_0$ is not rejected at significance level $\alpha$. \textbf{If the data is generated under $H_0$} there is a probability $1-\alpha$ for the true $\theta_0$ to lie in the CI.\\
+			For our standard test statistics (can also replace $\mathcal{I}(\theta)$ with an unbiased estimator):
+			\begin{itemize}
+				\item Score-based: $\{\theta: U^2(\theta)/\mathcal{I}(\theta) < z_\alpha\}$
+				\item Wald-based: $\{\theta: (\hat\theta - \theta)^2\mathcal{I}(\theta) < z_\alpha\}$
+				\item Log-lik-based: $\{\theta: 2(\ell(\hat\theta) - \ell(\theta)) < z_\alpha\}$
+			\end{itemize}
+			
+		\end{dfn}
 		
 		
 		\begin{thm}[Laws Of Large Numbers]{thm:llns}{ }
@@ -80,10 +112,8 @@
 		
 		\begin{dfn}[Expectation]{dfn:expect}{ }
 			$\mathbb{E}[X] := \sum_x x f_X(x)$; $\mathbb{E}[Y] := \int_{-\infty}^{\infty} y f_Y(y) \text{ dy}$.\\
-			$\mathbb{E}[g(X)] = \sum_x g(x) f_X(x)$; $\mathbb{E}[g(Y)] = int_{-\infty}^{\infty}g(y) f_Y(y) \text{ dy}$
+			$\mathbb{E}[g(X)] = \sum_x g(x) f_X(x)$; $\mathbb{E}[g(Y)] = \int_{-\infty}^{\infty}g(y) f_Y(y) \text{ dy}$
 			\begin{itemize}
-				\item Expectation is linear ($\mathbb{E}[aX + b] = a\mathbb{E}[X] + b$ for $a, b\in \mathbb{R}$).
-				\item Expectation of sum is sum of expectation: $\mathbb{E}[X + Y] = \mathbb{E}[X] + \mathbb{E}[Y]$.
 				\item If $X, Y$ \textbf{ind.} then $\mathbb{E}[XY] = \mathbb{E}[X] \cdot  \mathbb{E}[Y]$
 			\end{itemize}
 			
@@ -121,20 +151,20 @@
 	{\tiny\textbf{\underline{The Likelihood Function}}}
 		
 		\begin{mdfn}[Likelihood And Log-Likelihood Function]{mdfn:likfunc}{ }
-			Consider a random sample $\bm{Y} = (Y_1, \dots, Y_n)$ from a distribution with pdf $f_{\bm{Y}} (\cdot , \theta)$ with $\theta\in \Theta$ unknown. Given a vector $\bm{y}$, a realisation of $\bm{Y}$, the \textbf{likelihood function} is $L(\theta; \bm{y}) = f_{\bm{Y}}(\bm{y}; \theta)$, ie the evaluation of the pdf/pmf at $\bm{y}$.\\
-			The \textbf{log-likelihood function} $\ell (\theta; \bm{y})$ is the natural logarithm of the likelihood function.
+			Consider a random sample $\mathbf{Y} = (Y_1, \dots, Y_n)$ from a distribution with pdf $f_{\mathbf{Y}} (\cdot , \theta)$ with $\theta\in \Theta$ unknown. Given a vector $\mathbf{y}$, a realisation of $\mathbf{Y}$, the \textbf{likelihood function} is $L(\theta; \mathbf{y}) = f_{\mathbf{Y}}(\mathbf{y}; \theta)$, ie the evaluation of the pdf/pmf at $\mathbf{y}$.\\
+			The \textbf{log-likelihood function} $\ell (\theta; \mathbf{y})$ is the natural logarithm of the likelihood function.
 			\begin{itemize}
 				\item Note the likelihood function is \textbf{not} a pdf/pmf
-				\item If $Y_1, \dots, Y_n \overset{iid}{\sim} f_Y(y; \theta)$ then $L(\theta; \bm{y}) = \prod_{i=1}^{n} f_Y(y_i; \theta)$ and $\ell(\theta; \bm{y}) = \sum^{n}_{i=1}\ln f_Y(y_i; \theta)$.
+				\item If $Y_1, \dots, Y_n \overset{iid}{\sim} f_Y(y; \theta)$ then $L(\theta; \mathbf{y}) = \prod_{i=1}^{n} f_Y(y_i; \theta)$ and $\ell(\theta; \mathbf{y}) = \sum^{n}_{i=1}\ln f_Y(y_i; \theta)$.
 			\end{itemize}
 			
 		\end{mdfn}
 		
 		
 		\begin{mdfn}[Maximum Likelihood Estimator (MLE)]{mdfn:mle}{ }
-			For a parameter $\theta$, the MLE of $\theta$ is $\hat \theta := \arg \max_{\theta\in \Theta} L(\theta; \bm{y}) = \arg \max_{\theta\in \Theta} \ell(\theta; \bm{y})$
+			For a parameter $\theta$, the MLE of $\theta$ is $\hat \theta := \arg \max_{\theta\in \Theta} L(\theta; \mathbf{y}) = \arg \max_{\theta\in \Theta} \ell(\theta; \mathbf{y})$
 			\begin{itemize}
-				\item In the univariate case, if $L/\ell$ are diffable w.r.t. $\theta$, then $\hat\theta$ is the solution to $ \left. \frac{\partial \ell(\theta; \bm{y})}{\partial \theta} \right|_{\theta = \hat \theta} = 0$. Ensure $\hat \theta$ corresponds to a maximum! (Check $\ell''(\hat \theta; \bm{y})) < 0$.
+				\item In the univariate case, if $L/\ell$ are diffable w.r.t. $\theta$, then $\hat\theta$ is the solution to $ \left. \frac{\partial \ell(\theta; \mathbf{y})}{\partial \theta} \right|_{\theta = \hat \theta} = 0$. Ensure $\hat \theta$ corresponds to a maximum! (Check $\ell''(\hat \theta; \mathbf{y})) < 0$.
 				\item If the MLE is not unique for all values of $\theta$ the model is non-identifiable
 			\end{itemize}
 			
@@ -156,8 +186,8 @@
 		
 		
 		\begin{thm}[Likelihood Principles]{thm:likprincs}{ }
-			\textbf{Weak:} For a model $f(\cdot; \theta)$; two separate realisations $\bm{x}, \bm{y}$ of rv $Y$ s.t. $L(\theta; \bm{x}) \propto L(\theta; \bm{y})$ must lead to the same inferential conclusions (ie same MLE).\\
-			\textbf{Strong:} Generalises to case where likelihoods are associated to different models - given $\bm{x}$ observed from model $f(\cdot ; \theta)$ and $\bm{z}$ from model $g(\cdot ; \theta)$ s.t. $L_f(\theta; \bm{x}) \propto L_g(\theta; \bm{z})$, they must lead to the same inferential conclusions (same MLE).
+			\textbf{Weak:} For a model $f(\cdot; \theta)$; two separate realisations $\mathbf{x}, \mathbf{y}$ of rv $Y$ s.t. $L(\theta; \mathbf{x}) \propto L(\theta; \mathbf{y})$ must lead to the same inferential conclusions (ie same MLE).\\
+			\textbf{Strong:} Generalisation to where likelihoods are associated to different models - given observation $\mathbf{x}$ from model $f(\cdot ; \theta)$ and observation $\mathbf{z}$ from model $g(\cdot ; \theta)$ s.t. $L_f(\theta; \mathbf{x}) \propto L_g(\theta; \mathbf{z})$, they must lead to the same inferential conclusions (same MLE).
 			
 		\end{thm}
 		
@@ -165,19 +195,118 @@
 	{\tiny\textbf{\underline{Properties Of The Likelihood And MLE}}}
 		
 		\begin{dfn}[The Random Perspective]{dfn:randpersp}{ }
-			We may treat the lik func, MLE, and their derivatives such as the score function, as random variables dependent on the rv $\bm{Y}$. We replace $\bm{y}$ with $\bm{Y}$ in the definitions, and our new random variables have distributions dependent on the distribution of $\bm{Y}$.
+			We may treat the lik func, MLE, and their derivatives such as the score function, as random variables dependent on the rv $\mathbf{Y}$. We replace $\mathbf{y}$ with $\mathbf{Y}$ in the definitions, and our new random variables have distributions dependent on the distribution of $\mathbf{Y}$.
 			
 		\end{dfn}
 		
 		\begin{mdfn}[The Score Function]{mdfn:scorefunc}{ }
-			The \textbf{score function} is $U(\theta; \bm{y}) := \frac{d\ell(\theta; \bm{y})}{d\theta}$, parametrised by the observations $\bm{y}$.
+			The \textbf{score function} is $U(\theta; \mathbf{y}) := \frac{d\ell(\theta; \mathbf{y})}{d\theta}$. If $\mathbf{Y} = (Y_1, \dots, Y_n)$, $U(\theta; \mathbf{Y}) = \sum_{i=1}^{n}\frac{d}{d \theta}\log(f(Y_i; \theta))$, so $U$ is an RV and we can apply the CLT to it!
 			\begin{itemize}
-				\item $\hat\theta$ can be found by solving $U(\hat\theta; \bm{y}) = \left. \frac{d\ell(\theta; \bm{y})}{d\theta}\right| _{\theta = \hat\theta} = 0$
-				\item $\mathbb{E}[U(\theta; Y)] = 0$ for well-behaved pdfs
-				\item 
+				\item $\hat\theta$ can be found by solving $U(\hat\theta; \mathbf{y}) = \left. \frac{d\ell(\theta; \mathbf{y})}{d\theta}\right| _{\theta = \hat\theta} = 0$
+				\item $\mathbb{E}[U(\theta; Y)] = 0$ for all pdfs we study, then $\Var(U) = \mathbb{E}[U^2]$
 			\end{itemize}
 			
 		\end{mdfn}
+		
+		
+		\begin{mdfn}[The Fisher Information]{mdfn:fisherinformation}{ }
+			The \textbf{Fisher information} is $\mathcal{I}(\theta) := -\mathbb{E}[\frac{d}{d \theta}U(\theta; \mathbf{Y})] = -\mathbb{E}[\frac{d^2}{d \theta^2} \ell(\theta; \mathbf{Y})] = \Var(U(\theta; \mathbf{Y}))$. Intuition - how much information $\mathbf{Y}$ gives about $\theta$. If $\mathcal{I}(\theta)$ is sharply peaked around $\theta$ then $\mathbf{Y}$ gives lots of info, if it is nearly flat $\mathbf{Y}$ gives not much info.
+			\begin{itemize}
+				\item The \textbf{observed information} is $J(\theta; \mathbf{y}) = \frac{d}{d \theta} - U(\theta; \mathbf{y})$
+				\item The \textbf{unit Fisher information} is $i(\theta) = -\mathbb{E}[\frac{d^2}{d\theta^2} \log(f(Y; \theta))]$, so $\mathcal{I}(\theta) = ni(\theta)$
+				\item If $\mathbf{Y} = (Y_1, \dots, Y_n) \overset{iid}{\sim} f(\mathbf{Y}; \theta_0)$ and $\theta_0\in \Theta$; as $n \to \infty, U(\theta_0; \mathbf{Y}) \sim \mathcal{N}(0, \mathcal{I}(\theta_0))$
+			\end{itemize}
+			
+		\end{mdfn}
+		
+		
+		\begin{mthm}[The Score Test]{mthm:scoretest}{ }
+			The \textbf{score statistic} $\mathbf{T}_{score}(\mathbf{Y}) := U(\theta_0)/\sqrt{\mathcal{I}(\theta_0)}$. By the CLT, as $n \to \infty$, $T_{score} \sim \mathcal{N}(0, 1)$, and $T^2_{score}(\mathbf{Y}) = U(\theta_0)^2/\mathcal{I}(\theta_0) \sim \chi_1^2$. This allows us to test our estimation $\hat{\theta}$ (which has $U(\hat{\theta}) = 0$). If $\theta_0$ is far from $\hat{\theta}$ then the score test statistic will be large and the p-value will be small.\\
+			We can replace $\mathcal{I}(\theta_0)$ with any consistent estimator of it without affecting the asymptotic normality of $T_{score}(\mathbf{Y})$. That is, all of
+			\begin{displaymath}
+				U(\theta_0)/\sqrt{\mathcal{I}(\hat{\theta})} \quad U(\theta_0)/\sqrt{J(\theta_0)} \quad U(\theta_0)/\sqrt{J(\hat{ \theta})}
+			\end{displaymath}
+			are asymptotically distributed on $\mathcal{N}(0, 1)$ (under $H_0$).
+			\begin{itemize}
+				\item In multiparam, $T_{score}^2(\mathbf{Y}) = \mathbf{U}(\bm{\theta_0}, \mathbf{Y})^T\bm{\mathcal{I}}^{-1}(\bm{\theta_0}) \mathbf{U}(\bm{\theta_0}, \mathbf{Y}) \sim \chi_p^2$
+					\begin{itemize}
+						\item Can replace $\bm{\mathcal{I}}(\bm{\theta})$ like in single-param
+					\end{itemize}
+			\end{itemize}
+			
+		\end{mthm}
+		
+		
+		\begin{thm}[Asymptotic Behaviour Of The MLE]{thm:asymptoticmlebehaviour}{ }
+			For a model $f(\mathbf{Y}; \theta_0)$, given $n$ observations, $\hat{\theta}$ solves $U(\hat{\theta}) = 0$. Assume $\mathcal{I}(\theta_0) < \infty$. Then as $n \to \infty$, $\hat{\theta} \sim \mathcal{N}(\theta_0, \mathcal{I}^{-1}(\theta_0))$\\
+			The asymptotic variance of $\hat{\theta}$ is $\Var(\hat{\theta}) \approx \mathcal{I}^{-1}(\theta_0)$ for large $n$. The \textbf{approximate asymptotic variance} of the MLE is $\hat{\Var}(\hat{\theta}) \approx \mathcal{I}^{-1}(\hat{\theta})$, and the \textbf{estimated standard error} is $\ESE(\hat{\theta}) \approx\sqrt{\mathcal{I}^{-1}(\hat{\theta})}$
+			
+		\end{thm}
+		
+		
+		\begin{dfn}[The Wald Test]{dfn:thewaldtest}{ }
+			The \textbf{Wald statistic} is $T_{Wald}(\mathbf{Y}) := \sqrt{\mathcal{I}(\theta_0)}(\hat{\theta}-\theta_0)$. We can test $H_0:\theta = \theta_0$ by testing $T_{Wald}(\mathbf{Y})$ against $\mathcal{N}(0, 1)$ or $T_{Wald}^2(\mathbf{Y})$ against $\chi_1^2$
+			\begin{itemize}
+				\item The Wald test is asymptotically equivalent to the score test.
+				\item As with the score test we can approximate with any of $\mathcal{I}(\hat{\theta}), J(\theta_0), J(\hat{\theta})$ in place of $\mathcal{I}(\theta_0)$ and maintain asymptotic distribution on $\mathcal{N}(0, 1)$.
+				\item Analogous for multi-param, just use $p-$dim vecs/mats and $\chi_p^2$
+					\begin{itemize}
+						\item Can replace $\bm{\mathcal{I}}(\bm{\theta})$ with unbiased estimators like in single-param
+					\end{itemize}
+			\end{itemize}
+			
+		\end{dfn}
+		
+		
+		\begin{thm}[The Likelihood Ratio Test]{thm:likelihoodratiotest}{ }
+			The \textbf{likelihood ratio (LR) statistic} is $T_{LR}(\mathbf{Y}) = 2(\ell(\hat{\theta}) - \ell(\theta_0)) \approx (\theta_0-\hat\theta)^2 J(\hat\theta)$. As $n \to \infty$, $T_{LR} \sim \chi_1^2$. 
+			
+			\begin{itemize} 
+				\item Asymptotically equal to $T_{score}$ and $T_{Wald}$/
+			\end{itemize}
+			
+		\end{thm}
+	
+	
+	{\tiny\textbf{\underline{Numerical Methods}}}
+	
+	
+		\begin{dfn}[Newton-Raphson and Fisher Methods]{dfn:newtonraphsonnfisher}{ }
+			\textbf{Newton-Raphson}: Begin with $\theta^{(0)}$ and at iteration $r$ perform the recursion:
+			\begin{displaymath}
+				\theta^{(r+1)} = \theta^{(r)}-U(\theta^{(r)})/J(\theta^{(r)}), \; \; r=0, 1, \dots
+			\end{displaymath}
+			\textbf{Fisher's Method}: Newton-Raphson, but use $\mathcal{I}(\theta^{(r)})$ not $J(\theta^{(r)})$ 
+			\begin{itemize}
+				\item Both methods require an initial guess $\theta^{(0)}$
+				\item If $J(\theta)$ does not depend on $\mathbf{y}$ they are the same. Usually N-R converges faster near the optimum and Fisher converges for a wider range of $\theta^{(0)}$s
+				\item The \textbf{stopping rule} tells us when to stop iterating. Pick a  \textbf{stopping value} $\epsilon > 0$ and a rule like |$U(\theta^{(r)})| \le \epsilon$ or $|\theta^{(r)} - \theta^{(r-1)} \le \epsilon$
+			\end{itemize}
+			
+		\end{dfn}
+	
+	
+	{\tiny\textbf{\underline{Multi-Parameter Likelihood and MLE}}}
+	
+	
+		\begin{rem}[Extending]{rem:extendingmletomultiparam}{ }
+			\begin{itemize}
+				\item $\theta$ becomes $\bm{\theta}\in \Theta \subseteq\mathbb{R}^p, \; p>1$. The pdf for $\mathbf{Y}$ becomes $f(\mathbf{y}; \bm{\theta})$
+				\item A multivariate model is \textbf{identifiable} iff $\bm{\mathcal{I}}(\bm{\theta})$ is full rank
+				\item Likelihood and log-lik are analogous\\
+				\item $\mathbf{U}(\bm{\theta})\in \mathbb{R}^p$ has $j-$th element $\frac{\partial \ell(\bm{\theta} \mathbf{y})}{\partial \theta_j}$ with $\mathbb{E}[\mathbf{U}(\bm{\theta}; \mathbf{y})] = \mathbf{0}\in \mathbb{R}^p$
+				\begin{itemize}
+					\item Variance-covariance matrix $\Var(\mathbf{U}(\bm{\theta}; \mathbf{y})) = \mathbf{\mathcal{I}}(\bm{\theta})$ (symmetric!)
+					\item Apply CLT for: as $n \to \infty$, under $H_0$, $\mathbf{U}(\bm{\theta_0}, \mathbf{Y}) \sim \mathcal{N}_p(\mathbf{0}, \bm{\mathcal{I}}(\bm{\theta}))$
+				\end{itemize}
+				\item $J(\theta; \mathbf{y})$ becomes $\mathbf{J}(\bm{\theta}; \mathbf{y})\in \mathbb{R}^{p \times p}$ with $(j, k)-$th element $-\frac{\partial ^2 \ell(\bm{\theta; \mathbf{y}})}{\partial \theta_j \partial \theta_k}$.
+				\item $\mathcal{I}(\theta)$ becomes $\bm{\mathcal{I}}(\bm{\theta})\in \mathbb{R}^{p \times p} = -\mathbb{E}[\mathbf{J}(\bm{\theta}; \mathbf{y})]$ (do expectation element-wise)
+			\end{itemize}
+			The MLE is now the solution to the system of $p$ equations $\left.\frac{d \ell(\mathbf{\theta}; \mathbf{y})}{d \theta_j}\right|_{\bm{\theta} = \bm{\theta}_0} = 0$. Thus $\mathbf{U}(\hat{\bm{\theta}}) = \mathbf{0}$.\\
+			By the CLT, if $\bm{\mathcal{I}(\theta_0)} < \infty$, as $n\to\infty$, $ \bm{\hat{\theta}} \sim \mathcal{N}_p(\bm{\theta}_0, \bm{\mathcal{I}}^{-1}(\bm{\theta}_0)$
+			
+		\end{rem}
+
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -72,7 +72,7 @@
 \usepackage{stmaryrd}
 % Underscore compatability
 \usepackage{underscore}
-% bold math
+% bold math (needed for bold lowercase greek letters)
 \usepackage{bm}
 % More colours
 \usepackage[dvipsnames]{xcolor}
@@ -88,9 +88,13 @@
 % │                 Custom Math Operators                    │
 % ╰──────────────────────────────────────────────────────────╯
 
+%Stats/Probability
 \DeclareMathOperator{\Var}{Var}
 \DeclareMathOperator{\Cor}{Cor}
 \DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\ESE}{ESE}
+
+%Honours Algebra (lol)
 \DeclareMathOperator{\Mat}{Mat}
 \DeclareMathOperator{\id}{id}
 \DeclareMathOperator{\diag}{diag}
@@ -101,6 +105,8 @@
 \DeclareMathOperator{\Hom}{Hom}
 \DeclareMathOperator{\proj}{proj}
 \DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sign}{sign}
+
 
 % ╭──────────────────────────────────────────────────────────╮
 % │                   Import Environments                    │
