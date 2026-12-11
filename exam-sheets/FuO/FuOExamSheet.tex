@@ -579,7 +579,7 @@
 			{
 				$\begin{array}{cccc}
 					z &= 0 &+3x_1 &- 2x_2 \\
-					x_3 &=6 & 3x_1 &- 3x_2  \\
+					x_3 &=6 & +3x_1 &- 3x_2  \\
 					x_4& =2 &+ 4x_1&-2x_2\\
 					x_5 &=2 &-x_1&+2x_2
 				\end{array}$
@@ -762,6 +762,9 @@
 		\end{thm}
 		
 		
+	{\tiny\textbf{\underline{Dual Simplex}}}
+		
+		
 		\begin{dfn}[Primal Simplex In The Dual]{dfn:primalsimplexindual}{ }
 			Recall the simplex in the dual is given by $z = \mathbf{c}_B^T(A_B)^{-1}\mathbf{b} + \sum_{j\in \mathbb{N}} \overline{c}_j x_j$ and $\mathbf{x}_B = (A_B)^{-1}\mathbf{b} + \sum_{j\in \mathbb{N}}(-(A_B)^{-1}A^j)x_j$\\
 			Set $\mathbf{\hat{y}} = ((A_B)^{-1})^T\mathbf{c}_B\in \mathbb{R}^m$. The dual constraints are $c_j - (A^j)^T\mathbf{y}$. So at $\mathbf{\hat{y}}$:
@@ -791,7 +794,7 @@
 		
 		\begin{xmp}[Solving With Dual Simplex]{xmp:dualsimplex}{ }
 			\sbsadaptr{
-			We solve the standard-form LPP shown (note we subtract 'surplus variables' to put the problem into standard form)
+			We solve the standard-form LPP shown (note we subtract 'surplus variables' to put the problem into standard form). $m=2$, $n=4$. Since $|\hat{B}| = m = 2$ and $A_{\hat{B}}$ is invertible, $\mathbf{\hat{x}}$ is an infeasible basic soln.
 			}
 			{
 				$\begin{array}{ccccccc}
@@ -801,9 +804,110 @@
 					&x_1, &x_2,&x_3,&x_4&\ge 0
 				\end{array}$
 			}
+			\hrule
+			\sbsadaptr{
+				We see from the first dictionary that $\mathbf{\hat{x}} \not\ge 0$ so the dictionary is primal infeasible. Since $\mathbf{\overline{c}}^T \ge \mathbf{0}$ the dictionary is dual feasible. $x_3$ has the most negative value so is the \textbf{leaving variable}. We choose the \textbf{entering variable} by the minimum ratio test - in the row for the leaving variable, consider only nonbasic variables with a positive coeff in the RHS, and take the one which achieves the minimum ratio of (reduced cost)/(coeff). In this case that is $x_2$
+			}
+			{
+				$\begin{array}{cccc}
+					z &= 0 &+x_1 & + x_2 \\
+					x_3 &=-2 &+ x_1 & + 2x_2  \\
+					x_4& =-1 &+ x_1&
+				\end{array}$
+			}
+			\hrule
+			\sbsadaptr{
+				This produces the updated dictionary. It is still primal infeasible but we have moved one step closer. We simply repeat the process until we have reached a primal feasible solution (which must be optimal)
+			}
+			{
+				$\begin{array}{cccc}
+					z &= 1 &+x_1/2 &+ x_3/2 \\
+					x_2 &=1 & -x_1/2 &+ x_3/2 \\
+					x_4& =-1 &+ x_1&
+				\end{array}$
+			}
 			
 		\end{xmp}
 		
+		
+	{\tiny\textbf{\underline{Sensitivity Analysis \& Reoptimisation}}}
+	
+	
+		\begin{rem}[Setup]{rem:sensitivityanalysissetup}{ }
+			Motivation - we want to understand how the optimal value and solutions to $(P)$ and $(D)$ change as we alter $A, \mathbf{b}, \mathbf{c}$. Assume $A$ has full row rank and that we have already calculated optimal solutions $\mathbf{x}^*$ and $\mathbf{y}^*$ to $(P)$ and $(D)$. There are two main points of interest:
+			\begin{itemize}
+				\item \textbf{Sensitivity Analysis} - under what changes in the parameters would the dictionary corresponding to $B$ and $N$ still remain optimal for the modified primal-dual?
+				\item \textbf{Reoptimisation:} If the dictionary is no longer optimal, how do we reoptimise effectively
+			\end{itemize}
+			
+		\end{rem}
+		
+		
+		\begin{thm}[Changes in $\mathbf{b}$ and $\mathbf{c}$]{thm:changesinbnc}{ }
+			Changes in $\mathbf{b}$ affect the feasible region of $(P)$ but not its objective function; and affect the objective function of $(D)$ but not its feasible region. Changes in $\mathbf{c}$ affect exactly the opposite. Suppose the optional dictionary is given by:
+			\begin{itemize}
+				\item $z = \mathbf{c}_B^T(A_B)^{-1}\mathbf{b} + \sum_{j\in N} \overline{c}_j x_j$
+				\item $\mathbf{x}_B = (A_B)^{-1}\mathbf{b} + \sum_{j\in N}(-(A_B)^{-1}A^j)x_j$
+			\end{itemize}
+			If $\mathbf{b}$ is replaced by $\mathbf{b} + \delta\mathbf{b}'$ for $\delta\in \mathbb{R}$ and $\mathbf{b}'\in \mathbb{R}^m$. The current dictionary remains optimal iff:
+			\begin{displaymath}
+				(A_B)^{-1}(\mathbf{b} + \delta \mathbf{b}') = \mathbf{x}_B^* + \delta (A_B)^{-1}\mathbf{b}' \ge 0 \iff \delta (A_B)^{-1}\mathbf{b}' \ge -\mathbf{x}_B^*
+			\end{displaymath}
+			If we choose $\lambda^*\in \mathbb{R}$ such that these $m$ inequalities are not simultaneously satisfied, we reoptimise with dual simplex since the updated dictionary is primal infeasible but dual feasible.
+			\vspace{2pt}
+			\hrule
+			There are two cases for changes in $\mathbf{c}$: one for changes in the coeff of a basic variable, and one for changes in the coeff of a nonbasic variable:
+			\begin{itemize}
+				\item If $j\in N$ and $c_j$ is replaced by $c_j + \delta$, only the reduced cost $\overline{c}_j$ is affected, so the current dictionary remains optimal iff $\delta \ge -\overline{c}_j$
+				\item If $j\in B$ and $c_j$ is replaced by $c_j + \delta$, and $x_j$ is the basic variable in Row $\ell$ of the dictionary, the current dictionary remains optimal iff $\delta(e^\ell)^T(A_B)^{-1}A^k \le \overline{c}_j$ for all $k\in N$. The new objective function value is given by $z^*(\delta) = z^* + \delta(e^\ell)^T(A_B)^{-1}\mathbf{b}$
+			\end{itemize}
+			In either case, if we pick a $\delta^*\in \mathbb{R}$ which does not satisfy the given equalities, we reoptimise with primal simplex since the updated dictionary is primal feasible but dual infeasible.\\
+			However, if we simultaneously pick $\mathbf{b}'\in \mathbb{R}^m$, $\mathbf{c}'\in \mathbb{R}^n$, and $\delta^*\in \mathbb{R}$ s.t. replacing $\mathbf{b}/\mathbf{c}$ by $\mathbf{b}+\delta^*\mathbf{b}'/\mathbf{c} + \delta^*\mathbf{c}'$ simultaneously means we lose primal and dual feasibility simultaneously, we may have to reoptimise from scratch.
+			
+		\end{thm}
+		
+		
+		\begin{thm}[Changes in $A$]{thm:changesina}{ }
+			Changes in $A$ affect primal and dual feasibility simultaneously. We consider two cases:
+			\begin{itemize}
+				\item Changes in $A^j$ for $j\in N$: If $A^j$ is replaced by $A^j + \delta e^i$, only the reduced cost of $x_j$ and its coeffs on the RHS of the constraint rows are affected. We remain optimal iff $c_j - \mathbf{c}_B^T(A_B)^{-1}(A^j + \delta e^i) \ge 0 \iff \delta \mathbf{c}_B^T(A_B)^{-1}e^i \le \overline{c}_j$. In this case the primal-dual optimal solns and optimal value are unchanged. If the inequality is violated, we lose dual feasibility, so update the dictionary and reoptimise with primal simplex.
+				\item Changes in $A^j$ for $j\in B$: Such a change affects $A_B$, and thus the whole matrix. The updated matrix may not be invertible. Even if it is we may lose primal and dual feasibility simultaneously. Reoptimise from scratch!
+			\end{itemize}
+			
+		\end{thm}
+		
+		
+		\begin{thm}[Adding A New Variable]{thm:newvariable}{ }
+			If we want to add a new variable $x_{n+1}\in \mathbb{R}$ with cost coeff $c_{n+1}\in \mathbb{R}$ and column $A^{n+1}\in \mathbb{R}^m$ in the coeff matrix. Setting $\tilde{x}_{n+1}=0$ means our old solution is a b.f. soln of the new primal. The new dual may or may not remain feasible with the new constraint. Simply continue with primal simplex after updating the dictionary. We remain optimal iff $\overline{c}_{n+1} = c_{n+1} = \mathbf{c}_B^T(A_B)^{-1}A^{n+1} \ge 0$.
+			
+		\end{thm}
+		
+		
+		\begin{thm}[Adding New Constraints]{thm:newconstraints}{ }
+			We divide into two cases: a new equality constraint and a new inequality constraint:
+			\begin{itemize}
+				\item Add an equality constraint $(a^{m+1})^T\mathbf{x} = b_{m+1}$. If $\mathbf{x}^*$ remains feasible we remain optimal. If not, the modified problem may not even be feasible. We also need to add a new basic variable, and the new $\tilde{A}$ may not even have full row rank. We also cannot maintain dual b.f. so need to reoptimise from scratch
+				\item Add an inequality constraint $(a^{m+1})^T\mathbf{x} \le b_{m+1}$: If $x^*$ remains feasible we remain optimal. If not, convert to standard form with a slack variable $x_{n+1}$. Set $\mathbf{\hat{x}}\in \mathbb{R}^{n+1} = \mathbf{x}^*$ with $\mathbf{\hat{x}}_{n+1} = b_{m+1} - (a^{m+1})^T\mathbf{x}^*$. Define $\tilde{A} = \begin{psmallmatrix*}[cc]
+					A & \mathbf{0}\\
+					(a^{m+1})^T & 1
+				\end{psmallmatrix*}$, $\mathbf{\tilde{b}} = \binom{\mathbf{b}}{b_{m+1}}$, $\mathbf{\tilde{c}} = \binom{\mathbf{c}}{0}$. Then:
+				\begin{itemize}
+					\item $\tilde{A}$ has full row rank
+					\item $\mathbf{\hat{x}}$ is a basic soln to the modified primal
+				\end{itemize}
+				If one of primal or dual feasibility is maintained we can efficiently reoptimise. If not we must go from scratch.
+			\end{itemize}
+			
+		\end{thm}
+		
+		
+		\begin{lma}[The Farkas Lemma]{lma:farkas}{ }
+			Consider a polyhedron in standard form $\mathcal{P}$. $\mathcal{P} \ne \emptyset$ if and only if there does not exist $\mathbf{\hat{y}}\in \mathbb{R}^m$ such that $A^T\mathbf{\hat{y}} \le \mathbf{0}$ and $\mathbf{b}^T\mathbf{\hat{y}} > 0$.\\
+			To prove, use $(P) \min\{\mathbf{0}^T \mathbf{x} : A\mathbf{x} = \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$ and $(D) \max\{\mathbf{b}^T\mathbf{y} : A^T\mathbf{y} \le \mathbf{0}\}$. Then we always have dual feasibility with $\mathbf{\overline{y}} = \mathbf{0}$ and $z^*_D = 0$, so the primal is either feasible (with $z^* = 0$)or infeasible.\\
+			To prove $\implies$, use contradiction: If $\mathcal{P} \ne \emptyset$ it would have $z^* = 0$ and every feasible soln would be optimal, so $z_D^* = 0$. If such a $\mathbf{\hat{y}}$ existed it would be feasible for $(D)$, but by weak duality we would get that $0 < \mathbf{b}^T\mathbf{\hat{y}} \le z^* = 0$!\\
+			To prove $\impliedby$: If no such $\mathbf{\hat{y}}$ exists, $z_D^* = 0$ since $\mathbf{\overline{y}} = \mathbf{0}$ is feasible for $(D)$ so $z^*_D \ge 0$. Then if $\mathcal{P} = \emptyset$, ie $(P)$ is infeasible, we violate the duality relations since if $(P)$ is infeasible $(D)$ must be infeasible or unbounded.
+			
+		\end{lma}
 		
 		
 \end{multicols*}
