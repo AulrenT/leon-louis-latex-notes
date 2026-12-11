@@ -227,12 +227,6 @@
 				U(\theta_0)/\sqrt{\mathcal{I}(\hat{\theta})} \quad U(\theta_0)/\sqrt{J(\theta_0)} \quad U(\theta_0)/\sqrt{J(\hat{ \theta})}
 			\end{displaymath}
 			are asymptotically distributed on $\mathcal{N}(0, 1)$ (under $H_0$).
-			\begin{itemize}
-				\item In multiparam, $T_{score}^2(\mathbf{Y}) = \mathbf{U}(\bm{\theta_0}, \mathbf{Y})^T\bm{\mathcal{I}}^{-1}(\bm{\theta_0}) \mathbf{U}(\bm{\theta_0}, \mathbf{Y}) \sim \chi_p^2$
-					\begin{itemize}
-						\item Can replace $\bm{\mathcal{I}}(\bm{\theta})$ like in single-param
-					\end{itemize}
-			\end{itemize}
 			
 		\end{mthm}
 		
@@ -249,10 +243,6 @@
 			\begin{itemize}
 				\item The Wald test is asymptotically equivalent to the score test.
 				\item As with the score test we can approximate with any of $\mathcal{I}(\hat{\theta}), J(\theta_0), J(\hat{\theta})$ in place of $\mathcal{I}(\theta_0)$ and maintain asymptotic distribution on $\mathcal{N}(0, 1)$.
-				\item Analogous for multi-param, just use $p-$dim vecs/mats and $\chi_p^2$
-					\begin{itemize}
-						\item Can replace $\bm{\mathcal{I}}(\bm{\theta})$ with unbiased estimators like in single-param
-					\end{itemize}
 			\end{itemize}
 			
 		\end{dfn}
@@ -260,35 +250,16 @@
 		
 		\begin{thm}[The Likelihood Ratio Test]{thm:likelihoodratiotest}{ }
 			The \textbf{likelihood ratio (LR) statistic} is $T_{LR}(\mathbf{Y}) = 2(\ell(\hat{\theta}) - \ell(\theta_0)) \approx (\theta_0-\hat\theta)^2 J(\hat\theta)$. As $n \to \infty$, $T_{LR} \sim \chi_1^2$. 
-			
 			\begin{itemize} 
 				\item Asymptotically equal to $T_{score}$ and $T_{Wald}$/
 			\end{itemize}
 			
 		\end{thm}
-	
-	
-	{\tiny\textbf{\underline{Numerical Methods}}}
-	
-	
-		\begin{dfn}[Newton-Raphson and Fisher Methods]{dfn:newtonraphsonnfisher}{ }
-			\textbf{Newton-Raphson}: Begin with $\theta^{(0)}$ and at iteration $r$ perform the recursion:
-			\begin{displaymath}
-				\theta^{(r+1)} = \theta^{(r)}-U(\theta^{(r)})/J(\theta^{(r)}), \; \; r=0, 1, \dots
-			\end{displaymath}
-			\textbf{Fisher's Method}: Newton-Raphson, but use $\mathcal{I}(\theta^{(r)})$ not $J(\theta^{(r)})$ 
-			\begin{itemize}
-				\item Both methods require an initial guess $\theta^{(0)}$
-				\item If $J(\theta)$ does not depend on $\mathbf{y}$ they are the same. Usually N-R converges faster near the optimum and Fisher converges for a wider range of $\theta^{(0)}$s
-				\item The \textbf{stopping rule} tells us when to stop iterating. Pick a  \textbf{stopping value} $\epsilon > 0$ and a rule like |$U(\theta^{(r)})| \le \epsilon$ or $|\theta^{(r)} - \theta^{(r-1)} \le \epsilon$
-			\end{itemize}
-			
-		\end{dfn}
-	
-	
+		
+		
 	{\tiny\textbf{\underline{Multi-Parameter Likelihood and MLE}}}
-	
-	
+		
+		
 		\begin{rem}[Extending]{rem:extendingmletomultiparam}{ }
 			\begin{itemize}
 				\item $\theta$ becomes $\bm{\theta}\in \Theta \subseteq\mathbb{R}^p, \; p>1$. The pdf for $\mathbf{Y}$ becomes $f(\mathbf{y}; \bm{\theta})$
@@ -306,6 +277,76 @@
 			By the CLT, if $\bm{\mathcal{I}(\theta_0)} < \infty$, as $n\to\infty$, $ \bm{\hat{\theta}} \sim \mathcal{N}_p(\bm{\theta}_0, \bm{\mathcal{I}}^{-1}(\bm{\theta}_0)$
 			
 		\end{rem}
+		
+		
+	{\tiny\textbf{\underline{Multi-Parameter Tests \& CIs}}}
+		
+		\begin{dfn}[Multi-Param Hypothesis Tests]{dfn:multiparamhypothesistests}{ }
+			Testing the simple null $H_0: \bm{\theta} = \bm{\theta_0}$ can be done by taking p-values and rejecting $H_0$ at the $100(1-\alpha)$ significance level using:
+			\begin{itemize}
+				\item Score test: $\mathbf{U}(\bm{\theta_0})^T\bm{\mathcal{I}}^{-1}(\bm{\theta_0})\mathbf{U}(\bm{\theta}_0) > z_{\alpha, p}$\\
+				\item Wald test: $(\bm{\hat{\theta}} -\bm{\theta}_0)^T \bm{\mathcal{I}}^{-1}(\bm{\theta_0}) (\bm{\hat{\theta}} -\bm{\theta}_0) > z_{\alpha, p}$
+				\item Likelihood ratio test: $2(\ell(\bm{\hat{\theta}}) - \ell(\bm{\theta}_0)) > z_{\alpha, p}$
+			\end{itemize}
+			In the score/Wald tests we can replace $\bm{\mathcal{I}}(\bm{\theta}_0)$ by $\bm{\mathcal{I}}(\bm{\hat{\theta}})$, $\mathbf{J}(\bm{\theta}_0)$, or $\mathbf{J}(\bm{\hat{ \theta}})$ and maintain the asymptotic result. 
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Confidence Regions]{dfn:confidenceregions}{ }
+			Generalisation of the confidence interval to $p>1$. The $p-$dimensional CRs are obtained from the set of values of $\bm{\theta}$ not rejected by the corresponding test at a given $\alpha$. For Wald and score we can use $\bm{\mathcal{I}}(\bm{\hat{ \theta}})$ instead of $\bm{\mathcal{I}}(\bm{\theta})$. The marginal of the multivariate normal distribution $ \bm{\hat{\theta}} \sim \mathcal{N}_p(\bm{\theta}_0, \mathcal{I}^{-1}(\bm{\theta}_0))$ is $\hat{\theta}_j \sim \mathcal{N}(\theta_j, \sigma_j^2(\bm{\hat{ \theta}}))$, where $\sigma_j^2(\bm{\theta}_0) = \Sigma_{jj}(\bm{\theta}_0) = (\bm{\mathcal{I}}(\bm{\theta}_0)^{-1})_{jj}$. We can use this to construct marginal CIs for each dimension.
+			
+		\end{dfn}
+		
+		
+		\begin{thm}[The Generalised Likelihood Ratio Test]{thm:theglrtest}{ }
+			Motivation - we want to test hypotheses about a parameter without specifying all of the others. This is called a \textbf{composite hypothesis test}. Let $\Theta$ denote the whole parameter space, ie $\Theta = \mathbb{R}^p$ if $\bm{\theta}$ is p-dim and its components have unrestricted range. The composite hypothesis test is
+			\begin{displaymath}
+				H_0: \bm{\theta}\in \mathcal{A} \subset \Theta \quad \text{vs} \quad H_1: \bm{\theta} \notin \mathcal{A}
+			\end{displaymath}
+			The \textbf{generalised likelihood ratio test} compares the maximum likelihood attainable when $\bm{\theta}$ is restricted to $\mathcal{A}$ with the maximum attainable under the unrestricted \textit{full model}. The \textbf{generalised likelihood ratio} is 
+			\begin{displaymath}
+				LR := (\max_{\bm{\theta}\in \mathcal{A}}L(\bm{\theta}))/(\max_{\bm{\theta}\in \Theta}L(\bm{\theta})) = L(\bm{\hat{\theta}}_\mathcal{A})/L(\bm{\hat{\theta}})
+			\end{displaymath}
+			The \textbf{test statistic} in the composite hypothesis for multi-param is $T_{GLR}(\mathbf{Y}) = -2 \log(LR) = 2(\ell(\bm{\hat{\theta}}) - \ell(\bm{\hat{\theta}}_\mathcal{A}))$. If $\dim(\mathcal{A}) = r$ then as $n \to \infty$, $T_{GLR} \sim \chi_{p-r}^2$ under $H_0$.
+			
+		\end{thm}
+		
+		
+		
+	{\tiny\textbf{\underline{Numerical Methods}}}
+		
+		
+		\begin{dfn}[Newton-Raphson and Fisher Methods]{dfn:newtonraphsonnfisher}{ }
+			\textbf{Newton-Raphson}: Begin with $\theta^{(0)}$ and at iteration $r$ perform the recursion:
+			\begin{displaymath}
+				\theta^{(r+1)} = \theta^{(r)}-U(\theta^{(r)})/J(\theta^{(r)}), \; \; r=0, 1, \dots
+			\end{displaymath}
+			\textbf{Fisher's Method}: Newton-Raphson, but use $\mathcal{I}(\theta^{(r)})$ not $J(\theta^{(r)})$ 
+			\begin{itemize}
+				\item Both methods require an initial guess $\theta^{(0)}$
+				\item If $J(\theta)$ does not depend on $\mathbf{y}$ they are the same. Usually N-R converges faster near the optimum and Fisher converges for a wider range of $\theta^{(0)}$s
+				\item The \textbf{stopping rule} tells us when to stop iterating. Pick a  \textbf{stopping value} $\epsilon > 0$ and a rule like |$U(\theta^{(r)})| \le \epsilon$ or $|\theta^{(r)} - \theta^{(r-1)} \le \epsilon$
+			\end{itemize}
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Multi-Parameter Numerical Methods]{dfn:numericalmultiparam}{ }
+			To check that some $\mathbf{U}(\bm{\hat{ \theta}}) = \mathbf{0}$ is a maximum of the score, we use the \textbf{Hessian matrix} $-\mathbf{H}(\bm{\theta}) = -\mathbf{J}(\bm{\theta})$. For $\bm{\hat{\theta}}$ to be a max of the log-lik, we need $\mathbf{J}(\bm{\hat{\theta}}) = -\mathbf{H}(\bm{\theta})|_{\bm{\theta} = \bm{\hat{\theta}}}$ must be positive definite (all eigvals real and positive)
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Multi-Param Newton-Raphson \& Fisher]{dfn:multiparamnewtonraphsonfisher}{ }
+			We follow a similar line to single-param, Taylor expanding around $\bm{\theta}^{(0)}$ on each $U_j(\bm{\theta})$, then finding $\bm{\theta}^{(1)}$ by solving $\bm{0} = \mathbf{U}(\bm{\theta}^{(0)}) - \mathbf{J}(\bm{\theta}^{(0)})(\bm{\theta}^{(1)} - \bm{\theta}^{(0)})$. Writing $\delta_{\bm{\theta}} = \bm{\theta}^{(1)} - \bm{\theta^{(0)}}$, we iterate by finding $\delta_{\bm{\theta}} = \mathbf{J}^{-1}(\bm{\theta}^{(0)}\mathbf{U}(\bm{\theta}^{(0)})$ and updating $\bm{\theta}^{(1)} = \bm{\theta}^{(0)} + \delta_{\bm{\theta}}$\\
+			We define Newton-Raphson similarly to single-param: for any iteration $ \ge 1$:
+			\begin{displaymath}
+				\bm{\theta}^{(r+1)} = \bm{\theta}^{(r)} - \mathbf{H}^{-1}(\bm{\theta}^{(r)})\mathbf{U}(\bm{\theta}^{(r)})
+			\end{displaymath}
+			This usually converges quickly, but it is more convenient and often faster to replace $\mathbf{J}(\bm{\theta})$ by $\bm{\mathcal{I}}(\bm{\theta})$ since $\bm{\mathcal{I}}(\bm{\theta})$ is often constant or easier to recalculate per iteration. This gives Fisher's method just like single-param.
+			
+		\end{dfn}
 
 
 
@@ -315,10 +356,123 @@
 
 {\footnotesize \textbf{\underline{Bayesian Inference}}}
 
-	{\tiny\textbf{\underline{}}}
+
+		\begin{rem}[Motivation]{rem:bayesianmotivation}{ }
+			We want to combine new data with our prior knowledge to understand the present and predict the future. The \textbf{Bayesian} approach considers the unknown parameter $\theta$ to be an rv and uses probabilities to represent the degree of belief about $\theta$. We characterise all we know about $\theta$ by its probability distribution, and incorporate our prior knowledge.
+			
+		\end{rem}
 		
 		
+		\begin{mdfn}[Basic Bayesian Definitions]{mdfn:basicbayesian}{ }
+			We observe data $\mathbf{y}$ which we consider as a realisation of the rv $\mathbf{Y}$, which has distribution $p(\mathbf{y|\bm{\theta}})$. We define the \textbf{prior} distribution $p(\bm{\theta})$, which reflects our beliefs before observing any data. Note that $p(\bm{\theta}) = p(\bm{\theta}; \bm{\gamma}_{prior})$ where $\bm{\gamma}_{prior}$ are hyperparameters which are assumed known. We use Bayes' Theorem to obtain the \textbf{posterior distribution}:
+			\begin{displaymath}
+				p(\bm{\theta}|\mathbf{y}) = (f(\mathbf{y}|\bm{\theta})p(\bm{\theta}))/m(\mathbf{y})
+			\end{displaymath}
+			Where $f(\mathbf{y}|m\bm{\theta})$ is the likelihood function of the $\bm{\theta}$ parameters, ie the evaluation of $\mathbf{y}$ at the pdf $p(\mathbf{y}|\bm{\theta})$; $p(\bm{\theta})$ is the prior; and $m(\mathbf{y}) = \int_{\bm{\theta}\in \Theta}p(\mathbf{y}|\bm{\theta})p(\bm{\theta})d\bm{\theta}$ is the normalising constant (aka marginal likelihood or model evidence)
+			\begin{itemize}
+				\item Bayes' rule can be seen as an update operation which uses $\mathbf{y}$ to transform $\bm{\gamma}_{prior}$ to $\bm{\gamma}_{post}$ which both parametrise the same distribution.
+			\end{itemize}
+			
+		\end{mdfn}
 		
+		
+		\begin{dfn}[Quantities Describing The Posterior]{dfn:quantitiesdescribingtheposterior}{ }
+			We extract some relevant quantities of the posterior to help us understand our prediction. For ease of notation assume single-param
+			\begin{itemize}
+				\item The \textbf{maximum a posteriori} (\textbf{MAP}) estimate for $\theta$ is the value $\hat{\theta}_{MAP} = \arg \max_\theta p(\theta|\mathbf{y})$ (akin to likelihood can maximise the log etc.)
+				\item The \textbf{posterior mean}, sometimes called the \textbf{Bayesian minimum mean squared error }(\textbf{MMSE}), is $\hat{\theta}_{MMSE} = \mathbb{E}[\theta|\mathbf{y}] = \int \theta p(\theta|\mathbf{y}) d \theta$
+				\item When $\theta$ is a scalar with a continuous distribution, the \textbf{posterior median} $\hat{\theta}_{median}$ satisfies $1/2 = \int_{-\infty}^{\hat{\theta}_{median}} p(\theta|\mathbf{y}) d \theta = \int_{\hat{\theta}_{median}}^{\infty}p(\theta|\mathbf{y}) d \theta$
+				\item The \textbf{posterior variance} is $\Var(\theta|\mathbf{y}) = \int (\theta - \mathbb{E}[\theta|\mathbf{y}])^2 p(\theta|\mathbf{y}) d \theta$
+				\item The $(1-\alpha)100\%$ \textbf{Bayesian credible intervals} are $C_\alpha = [a, b]$ s.t. $\mathbb{P}(a \le \theta \le b) = \int_{a}^{b} p(\theta|\mathbf{y}) d \theta = 1-\alpha$. Since in general there are infinitely many $(a, b)$ for this, we often use the \textbf{equitailed credible intervals} with $ \mathbb{P}(\theta < a | \mathbf{y}) = \mathbb{P}(\theta > b |\mathbf{y}) = 1/2$
+			\end{itemize}
+			These all require exact computation of the posterior, which is rarely possible for interesting models.
+			
+		\end{dfn}
+		
+		
+		\begin{rem}[Summary Of The Bayesian Approach]{rem:bayesianapproach}{ }
+			\begin{enumerate}[label=\arabic*.]
+				\item Build a probabilistic model for future data: $\mathbf{Y}|\theta \sim f(\mathbf{Y}|\theta), \theta\in \Theta$
+				\item Choose a prior distribution for $\theta$, $p(\theta)$ on $\Theta$
+				\item Observe data $\mathbf{y}$, a realisation of $\mathbf{Y}$
+				\item Obtain the posterior $p(\theta|\mathbf{y})$
+				\item Suppose we need to make a decision $\hat{\theta}(\mathbf{y})$ based on the observed data (eg: estimate $\theta$, test a hypothesis about it, find a confidence interval):
+				\begin{itemize}
+					\item Choose a loss function $Q(\hat{\theta}, \theta)$
+					\item Find the decision that minimises the posterior expected loss function, which is $\hat{\theta}_Q(\mathbf{y}) = \arg \min_{\hat{\theta}} \mathbb{E}[Q(\hat{\theta}, \theta)|\mathbf{y}] =\int Q(\hat{\theta}, \theta)p(\theta|\mathbf{y}) d \theta$
+				\end{itemize}
+				\item Check the sensitivity of the inference to the choice of prior $p(\theta)$
+			\end{enumerate}
+			
+		\end{rem}
+		
+	
+	
+	{\tiny\textbf{\underline{Conjugate Priors}}}
+	
+	
+		\begin{dfn}[Conjugate Prior]{dfn:conjugateprior}{ }
+			A prior $p(\bm{\theta})$ on some parameters $\bm{\theta}$ is called a \textbf{conjugate prior for the likelihood} function $f(\mathbf{y}|\bm{\theta})$ if by applying Bayes' Rule they yield to a posterior $p(\bm{\theta}|\mathbf{y})$ which is in the same family as the prior. The examples kinda imply a family is something like the Beta distribution which is an overarching distribution that can be tweaked into ones like the binomial - notes are tragically unclear about this though $\smiley$
+			
+			
+		\end{dfn}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BAYESIAN INFERENCE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\footnotesize \textbf{\underline{Linear Regression}}}
+
+
+	{\tiny\textbf{\underline{Introduction}}}
+		
+		
+		\begin{rem}[Key Questions]{rem:linregkeyquestions}{ }
+			Given a large amount of data which is given by some unknown parameter $\beta$, we want to infer:
+			\begin{enumerate}[label=(\roman*)]
+				\item \textbf{Estimation:} What value of $\beta$ is most compatible with the data?
+				\item \textbf{Confidence Intervals} - what range of values for $\beta$ is compatible with the data?
+				\item \textbf{Hypothesis Testing} - are some particular values of $\beta$ compatible with the data?
+				\item \textbf{Prediction Intervals} - Can we reliable predict the outcome $y_{new}$ for a new observation $x_{new}$
+			\end{enumerate}
+			
+		\end{rem}
+		
+		
+		\begin{dfn}[A Simple Linear Model]{dfn:simplelinearmodel}{ }
+			A simple \textbf{linear model} with one predictor is $Y_i = \mu_i + \epsilon_i$, with $\mu_i = \beta x_i$ for $i=1, \dots, n$. Here $\beta$ is an unknown parameter and the $\epsilon_i$ are mutually independent zero mean rvs with common known variance $\sigma^2$
+			\begin{itemize}
+				\item We call $Y_i$ a \textbf{response variable} and $x_i$ a \textbf{predictor variable}
+			\end{itemize}
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Simple Least Squares Estimation]{dfn:simplelsq}{ }
+			This approach chooses $\beta$ to minimise the \textbf{residual sum of squares} $\mathcal{S}(\beta) = \sum_{i=1}^{n}(y_i - \mu_i)^2 = \sum_{i=1}^{n}(y_i - x_i\beta)^2$. The estimate obtained this way is $\hat{\beta} = \arg \min_\beta \mathcal{S}(\beta)$. By taking the deriv and setting $=0$ we get $\hat{\beta} = (\sum_{i=1}^{n}x_i y_i)/(\sum_{i=1}^{n}x_i^2)$. We can also treat $\hat{\beta}$ as an RV by replacing $y_i$ with $Y_i$ here.
+			\begin{itemize}
+				\item $\mathbb{E}[\hat{\beta}] = \beta$ - $\beta$ is \textbf{unbiased}
+				\item $\hat{\epsilon}_i = y_i -\hat{\mu}_i$ are the \textbf{residuals}, where $\hat{\mu}_i = \mathbb{E}[y_i]$ are the \textbf{fitted values}.
+				\item An unbiased estimator of $\sigma^2$ for this model is $\hat{ \sigma}^2 = 1/(n-1) \sum_{i=1}^{n}(y_i - x_i\hat{\beta})^2$
+				\item $\Var(\beta) = \sigma_{\hat{\beta}}^2 = (\sum_{i=1}^{n}x_i^2)^{-1} \sigma^2$
+				\item $\hat{\sigma}_{\hat{\beta}}^2 =\hat{\Var(\hat{\beta})} (\sum_{i=1}^{n}x_i^2)^{-1} \cdot  1/(n-1) \sum_{i=1}^{n} (y_i - x_i\hat{\beta})^2$
+				\item If we assume that $\epsilon_i \overset{iid}{\sim}  \mathcal{N}(0, \sigma^2)$, equivalently $Y_i \overset{iid}{\sim} \mathcal{N}(x_i \beta, \sigma^2)$, then we get that $\hat{\beta} \sim \mathcal{N}(\beta, \sigma^2_{\hat{\beta}})$
+			\end{itemize}
+			Make sure to distinguish between $\hat{\beta}_{obs} =\hat{\beta}(\mathbf{y})$ which is a value depending on the observations; and $\hat{\beta} =\hat{\beta}(\mathbf{Y})$ which is an rv
+			
+		\end{dfn}
+		
+		
+		\begin{thm}[Testing Hypotheses About $\beta$]{thm:testinghypothesesaboutbeta}{ }
+			We often want to test $H_0 : \beta = \beta_0$ vs $H_1: \beta \ne \beta_0$ for some $\beta_0$. How we test depends on what we know:
+			\begin{itemize}
+				\item \textbf{With known} $\sigma^2$: We can define $T(\mathbf{Y}) = (\hat{\beta} = \beta_0)/(\sigma_{\hat{\beta}}) \sim \mathcal{N}(0, 1)$ and test this with the normal CDF to get our p-value $\mathbb{P}(|T(\mathbf{Y}) > |t| = | T(\mathbf{y})|)$
+				\item \textbf{With unknown} $\sigma^2$: Use $\hat{\sigma}$, but account for the extra uncertainty this introduces. Here $T(\mathbf{Y}) = (\hat{\beta} - \beta_0)/\hat{\sigma}_{\hat{ \beta}} \sim t_{n-1}$ and test with the t-distribution
+				\item With either of the above we can generate a CI using the test statistic/parameters
+			\end{itemize}
+			
+		\end{thm}
 		
 		
 		
