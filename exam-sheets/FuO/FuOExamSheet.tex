@@ -27,7 +27,7 @@
 	\raggedcolumns 
 	%Original template by Leon, modified by Louis
 	\vspace{-5pt}
-	\subsection*{FuO Exam Sheet 2026/7 - }
+	\subsection*{FuO Exam Sheet 2026/7 - The Minimum Grade}
 	\vspace{-5pt}
 	
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -258,9 +258,16 @@
 			\begin{itemize}
 				\item For $\mathbf{\hat{x}}$ basic/b.f., the matrix $A(\mathbf{\hat{x}})$ with rows $(\mathbf{a}^{i})^T$, $i\in I(\mathbf{\hat{x}})$; $A$ has $\left|I(\mathbf{\hat{x}})\right|$ rows, and $A$ has rank $n$ so the only vector in its null space is $\mathbf{0}\in \mathbb{R}^n$
 				\item Equivalently $(\mathbf{a}^{i})^T \mathbf{d} = \mathbf{0}$ for $i\in I(\mathbf{\hat{x}})$ iff $\mathbf{d} = \mathbf{0}\in \mathbb{R}^n$
+				\item Under full-row-rank of $A$ assumption, the number of basic solns of a polyhedron in standard form with m eqns, n vars, is $ \le \binom{n}{m}$
 			\end{itemize}
 			
 		\end{mdfn}
+		
+		
+		\begin{thm}[Easily Identifying Basic Feasible Solution]{thm:easilyidentifyingbfsolns}{ }
+			If an LPP is in form $\min\{\mathbf{c}^T\mathbf{x} : A\mathbf{x} \le \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$ with $b\ge 0$, we can define a vector $\mathbf{x}^s$ of slack variables, one per constraint, and convert the above into the standard form LPP $\min\{\mathbf{c}^T\mathbf{x} : A\mathbf{x} + \mathbf{x}^s = \mathbf{b}, \mathbf{x}, \mathbf{x}^s \ge \mathbf{0}$.. Then setting $\mathbf{\hat{x}} = \mathbf{0}$ and $\mathbf{x}^s = b$ gives an initial b.f. soln.
+			
+		\end{thm}
 		
 		
 		\begin{thm}[Basic Feasible iff A Vertex]{thm:basicfeasibleiffvertex}{ }
@@ -386,6 +393,7 @@
 					\item Then we can assume any std. form polyhedron has $A$ with full row rank
 					\item $\mathcal{L}$ is convex so the soln set of any LPP is convex
 					\item Assuming $A$ has full row rank, there are at most $\binom{n}{m}$ basic solns of a polyhedron in s.f. with $m$ constraints and $n$ variables
+					\item Can assume $\mathbf{b} \ge 0$ WLOG - if $b_i < 0$, multiply $b_i$ \& $i^{th}$ constraint by $-1$.
 			\end{itemize}
 			
 		\end{mdfn}
@@ -423,7 +431,7 @@
 		
 		
 		\begin{mdfn}[Basic \& Nonbasic Variables]{mdfn:basicnonbasicvars}{ }
-			For each $j\in B$, $x_j$ is a \textbf{basic variable} and $\mathbf{\hat{x}}$ b.f., $\hat{x}_j \ge 0$.\\
+			For each $j\in B$, $x_j$ is a \textbf{basic variable}. If $\mathbf{\hat{x}}$ b.f., $\hat{x}_j \ge 0$.\\
 			For each $j\in N$, $x_j$ is a \textbf{nonbasic variable}, and $\hat{x}_j = 0$ if $\mathbf{\hat{x}}$ is basic or b.f.\\
 			The invertible matrix $A_B\in \mathbb{R}^{m \times m}$ is called the \textbf{basis matrix}.
 			
@@ -479,6 +487,9 @@
 		\begin{dfn}[Degeneracy]{dfn:degeninpolyhedra}{ }
 			A basic solution $\mathbf{\hat{x}}\in \mathbb{R}^n$ of a general $\mathcal{P}$ is \textbf{degenerate} if $|I(\mathbf{\hat{x}})| > n$.\\
 			If $\mathcal{P}$ is in standard form, $\mathbf{\hat{x}}$ is \textbf{degenerate} if $|\hat{B}| < m$
+			\begin{itemize}
+				\item $\mathbf{\hat{x}}$ is a nondegen b.f. soln iff $\mathbf{\hat{x}}_B > \mathbf{0}$ termwise
+			\end{itemize}
 			
 		\end{dfn}
 		
@@ -506,8 +517,7 @@
 
 
 		\begin{rem}[Conceptual Overview]{rem:simplexconcept}{ }
-			DON'T TRUST - STILL MAKING
-			Begin by finding a vertex $\mathbf{\hat{x}}$ of the feasible polyhedron $\mathcal{P}$. This point can be expressed in terms of the binding constraints at $\mathbf{\hat{x}}$, where the basic variables provide the coefficients of the corresponding constraints (??? - def not true), which also provides the value of the objective function. The nonbasic variables have associated reduced costs, which can be thought of as the gradient in the direction of the vertex associated with making the nonbasic variable basic. Thus if any nonbasic variable has a negative reduced cost we will move to the vertex associated with the most negative change in the objective function by entering the corresponding nonbasic variable and leaving the necessary basic variable chosen by the minimum ratio test. Degeneracy is bad as it allows the same vertex to be expressed in terms of different bases, and some may give negative reduced costs for nonbasic variables even if the vertex is optimal - just need one basis with all positive reduced costs to verify optimality.
+			Start at a vertex. Look around to see all the adjacent vertices, slide to the one which gives the biggest improvement in the objective function (degeneracy makes this weird but same idea), repeat. Slide around the vertices of the polygon until we can either go to infinity and beyond, or we can't improve by changing vertex.
 		\end{rem}
 		
 		
@@ -531,21 +541,269 @@
 			
 		\end{mthm}
 		
+	{\tiny\textbf{\underline{Dictionaries}}}
 		
-		\begin{thm}[Two-Phase Simplex]{thm:twophasesimplex}{ }
-			Motivation: We need to find a starting vertex to initialise the simplex method.\\
-			Assume the LPP is in standard form (so slack variables have been added), WLOG assume $\mathbf{b} \ge \mathbf{0}$ since if $b_i < 0$ we can multiply the $i^{th}$ constraint by $-1$ and assume $A$ has full row rank.\\
-			We add a vector $\mathbf{a}$ of \textbf{artificial variables} to the LHS so $A\mathbf{x} + \mathbf{a} = \mathbf{b}$ for $\mathbf{a, x} \ge 0$. Then we have two polyhedra: $\mathcal{P} = \{ \mathbf{x}\in \mathbb{R}^n : A\mathbf{x} = \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$ and $\tilde{\mathcal{P}} = \{(\mathbf{x, a})\in \mathbb{R}^n \times \mathbb{R}^m : A\mathbf{x} + \mathbf{a} = \mathbf{b}, \mathbf{x, a} \ge \mathbf{0}\}$.
+		
+		\begin{mdfn}[Dictionary Simplex]{mdfn:dictionarysimplex}{ }
+			Begin at a vertex.
 			\begin{itemize}
-				\item $\tilde{\mathcal{P}}$ is a nonempty polyhedron
-				\item $\mathcal{P}$ is a nonempty polyhedron iff $\exists (\mathbf{\overline{x}}, \mathbf{\overline{a}})\in \tilde{\mathcal{P}}$ s.t. $\mathbf{\overline{a}} = \mathbf{0}$
+				\item Define a new variable $z$ to represent the objective function, $z= f(\mathbf{x})$
+				\item Use the constraints to write the basic variables (the ones which are $\ne 0$ at the current vertex!) in terms of the nonbasic ones.
+				\item Decrease $z$ by increasing a nonbasic variable $\mathbf{x}_n$ with a negative coefficient. Increase $\mathbf{x}_n$ while keeping other nonbasic vars $=0$, the eqns for the basic variables bound how much this can be done.
+				\item Find the constraint $\mathbf{x}_b$ that binds the increase in $\mathbf{x}_n$ lowest - this is the \textbf{minimum ratio test}.
+				\item $\mathbf{x}_n$ is the \textbf{entering variable}, $\mathbf{x}_b$ is the \textbf{leaving}
+				\item Rearrange the binding constraint for $\mathbf{x}_n$ and substitute this eqn everywhere.
+			\end{itemize}  
+			
+		\end{mdfn}
+		
+		
+		\begin{xmp}[Solving A Simplex Dictionary]{xmp:simplexdictionary}{ }
+			\sbsadaptr{
+				Start with an LPP in standard form. Note that $m=3, n=5$, we can also read off $A, \mathbf{b}, \mathbf{c}, \mathbf{x}$. To use simplex we need a starting vertex. Choose $\mathbf{\hat{x}} = [0, 0, 6, 2, 2]^T$. Then $|\hat{B}| = m = 3$, $A_{\hat{B}} = I_3$ so $\mathbf{\hat{x}}$ is a vertex. Then $x_3, x_4, x_5$ are the basic variables and $x_1, x_2$ the nonbasic, and $\hat{z} = 0$
+			}
+			{
+				$\begin{array}{ccccccc}
+					\min & 3x_1 &- 2x_2 &&&& \\
+					\text{s.t.} & - 3x_1 &+ 3x_2 &+x_3 &&&=6  \\
+					&-4x_1&+2x_2&&+x_4&&=2\\
+					&x_1&-2x_2&&&+x_5&=2\\
+					&x_1, &x_2,&x_3,&x_4,&x_5&\ge 0
+				\end{array}$
+			}
+			\hrule
+			\sbsadaptr{
+				Now create the \textbf{dictionary}. Looking at Row 0, we see that we can reduce $z$ by increasing $x_2$. We must also keep $x_1 = 0$ when doing so. By Rows 1, 2, 3, this will affect the values of $x_3, x_4, x_5$. We must keep these positive, so Row 1 $\implies x_2 \le 2$, Row 2 $\implies x_2 \le 5$, Row 3 allows $x_2$ to be increased indefinitely.\\
+				Row 2 gives the smallest bound, $x_4 = 0 \iff x_2 = 1$, so $x_2$ becomes the new basic variable (the \textbf{entering variable}) and $x_4$ becomes the new nonbasic variable (the \textbf{leaving variable}).
+			}
+			{
+				$\begin{array}{cccc}
+					z &= 0 &+3x_1 &- 2x_2 \\
+					x_3 &=6 & 3x_1 &- 3x_2  \\
+					x_4& =2 &+ 4x_1&-2x_2\\
+					x_5 &=2 &-x_1&+2x_2
+				\end{array}$
+			}
+			\hrule
+			\sbsadaptr{
+				Rearranging and substituting gives us the updated dictionary. We repeat this process until we reach a point where the objective function is increasing in every nonbasic variable. We may need to apply Bland's rule to prevent cycling at degenerate vertices.
+			}
+			{
+				$\begin{array}{cccc}
+					z &= -2 &-x_1 &+ x_4 \\
+					x_3 &=3 & -3x_1 &+ (3/2)x_4  \\
+					x_2& =1 &+ 2x_1&-(1/2)x_4\\
+					x_5 &=4 &-+3x_1&-x_4
+				\end{array}$
+			}
+			
+		\end{xmp}
+		
+		
+		\begin{thm}[Relating The Dictionary To Simplex]{thm:relatingdictionaryandsimplex}{ }
+			Take an LPP in standard form and a vertex $\mathbf{\hat{x}}\in \mathcal{P}$. Since $A\mathbf{x} = \mathbf{b}$, $A_B\mathbf{x}_B + A_N\mathbf{x}_N = b$. Left multiply both sides by $(A_B)^{-1}$, rearrange for $x_B$, and substitute this into $z = \mathbf{c}^T\mathbf{x} = \mathbf{c}_B^T\mathbf{x}_B + \mathbf{c}_N^T\mathbf{x}_N$ to get that:
+			\begin{itemize}
+				\item $z = \mathbf{c}_B^T(A_B)^{-1}\mathbf{b} + \sum_{j\in N} \overline{c}_j x_j$
+				\item $\mathbf{x}_B = (A_B)^{-1}\mathbf{b} + \sum_{j\in N}(-(A_B)^{-1}A^j)x_j$
+			\end{itemize}
+			Using that $\mathbf{\hat{x}}_N = \mathbf{0}$ and $\mathbf{\hat{x}}_B = (A_B)^{-1}\mathbf{b}$ gives $\hat{z} = \mathbf{c}_B^T(A_B)^{-1}\mathbf{b}$
+			Therefore:
+			\begin{itemize}
+				\item $\mathbf{c}^T_B(A_B)^{-1}\mathbf{b}$ gives the value of the objective function at $\mathbf{\hat{x}}$
+				\item $(A_B)^{-1}\mathbf{b}$ gives the values of the basic variables at $\mathbf{\hat{x}}$
+				\item The coeffs of the nonbasic vars on the RHS of Row 0 are their reduced costs
+				\item If $\overline{c}_{j^*} < 0$ the column $-(A_B)^{-1}A^{j^*}$ yields $d_B$, by setting $d_{j^*} = 1$ and $d_i = 0$ for $i\in N\backslash\{j^*\}$
 			\end{itemize}
 			
 		\end{thm}
 		
 		
+		\begin{rem}[Degeneracy]{rem:dictionarydegeneracy}{ }
+			At degenerate vertices the dictionary may cycle. Apply Bland's Rule to prevent this. At a degenerate vertex an iteration of simplex may change the index sets $B$ and $N$ without actually changing the vertex. We detect degeneracy by checking the values of the nonbasic variables (the first term in the RHS of rows $\ge 1$) - if any $=0$ the vertex is degenerate.
+			
+		\end{rem}
 		
-		UP TO PAGE  - START OF LECTURE 
+		
+	{\tiny\textbf{\underline{Two-Phase}}}
+		
+		
+		\begin{dfn}[Two-Phase Simplex]{dfn:twophasesimplex}{ }
+			Idea - find a starting vertex to initialise the simplex method.\\
+			Assume the LPP is in standard form, $\mathbf{b} \ge \mathbf{0}$, and $A$ has frr.\\
+			Add a vector $\mathbf{a}\in \mathbb{R}^m$ of \textbf{artificial variables} to the LHS of each equality constraint, so $A\mathbf{x} + \mathbf{a} = \mathbf{b}$ for $\mathbf{a, x} \ge 0$. Then we have two polyhedra: $\mathcal{P} = \{ \mathbf{x}\in \mathbb{R}^n : A\mathbf{x} = \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$ and $\tilde{\mathcal{P}} = \{(\mathbf{x, a})\in \mathbb{R}^n \times \mathbb{R}^m : A\mathbf{x} + \mathbf{a} = \mathbf{b}, \mathbf{x, a} \ge \mathbf{0}\}$.
+			\begin{itemize}
+				\item $\tilde{\mathcal{P}}$ is a nonempty polyhedron
+				\item $\mathcal{P}$ is a nonempty polyhedron iff $\exists (\mathbf{\overline{x}}, \mathbf{\overline{a}})\in \tilde{\mathcal{P}}$ s.t. $\mathbf{\overline{a}} = \mathbf{0}$
+				\item If $(\mathbf{\hat{x}, \mathbf{0}})$ is a vertex of $\tilde{\mathcal{P}}$, $\mathbf{\hat{x}}$ is a vertex of $\mathcal{P}$
+			\end{itemize}
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[The Phase 1 Problem]{dfn:phaseoneproblem}{ }
+			The Phase 1 problem is the \textbf{auxiliary LPP} $(AUX) \; \min\{\sum_{i=1}^{m}a_i : A\mathbf{x} + \mathbf{a} = \mathbf{b}, \mathbf{x}, \mathbf{a} \ge \mathbf{0}\}$.
+			\begin{itemize}
+				\item By the previous box $(AUX)$ has a nonempty feasible region if $\mathbf{b} \ge \mathbf{0}$
+				\item Setting $\mathbf{\hat{x}} = \mathbf{0}$ and $\mathbf{\hat{a}} = \mathbf{b}$ gives a starting vertex for simplex.
+				\item If the optimal value of $(AUX)$ is positive, the original problem is infeasible
+				\item If the optimal value of $(AUX)$ is zero, any vertex associated to that value is feasible for the original LPP so can be used to initialise the simplex method for it
+			\end{itemize}
+			
+		\end{dfn}
+		
+		
+		\begin{thm}[Solving Phase 1 Via Dictionary]{thm:phaseonewithdictionary}{ }
+			\begin{itemize}
+				\item Get a starting vertex by the above box and write out the dictionary
+				\item  Make sure to put the initial dictionary in proper form!! The artificial variables are all basic in the initial dictionary, so cannot appear in the objective function - substitute them for their RHS expressions.
+				\item If $(AUX)$ has positive optimal value the initial problem is infeasible
+				\item If $(AUX)$ has optimal value $0$ then make sure to drive all artificial variables from the basis. Then:
+				\begin{itemize}
+					\item Remove the Phase 1 Row 0, replace with original objective function
+					\item Ensure this new dictionary is in proper form (no basic variables in Row 0!)
+				\end{itemize}
+			\end{itemize}
+			
+			
+		\end{thm}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DUALITY %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\footnotesize \textbf{\underline{Duality}}}
+
+
+		\begin{dfn}[Relaxations]{dfn:relaxation}{ }
+			Motivation - get a lower bound on $z^*$ for an LPP. Consider a general problem $(P) \min\{f(x) : x\in \mathcal{S}\}$. Two options for replacing $(P)$ with a simpler related problem, can do both together:
+			\begin{itemize}
+				\item Replace $\mathcal{S}$ by $\mathcal{S}_R \subseteq \mathbb{R}^n$ s.t. $\mathcal{S} \subseteq\mathcal{S}_R$
+				\item Replace $f:\mathbb{R}^n \to \mathbb{R}$ by $f_R:\mathbb{R}^n \to \mathbb{R}$ s.t. $f_R(\mathbf{x}) \le f(\mathbf{x})$ for all $x\in \mathcal{S}$
+			\end{itemize}
+			$(R) \min\{f_R(\mathbf{x}) : \mathbf{x}\in \mathcal{S}_R\}$ is a \textbf{relaxation} of $(P)$ if the above bullets hold. Then $z_R^* \le z^*$
+			
+		\end{dfn}
+		
+		
+		\begin{thm}[Relating To Linear Programming]{thm:relatingrelaxingtolpps}{ }
+			Consider a standard form LPP $\{\min \mathbf{c}^T\mathbf{x} : A\mathbf{x} = \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$. Note that $A\mathbf{x} = \mathbf{b} \iff b_i - (\mathbf{a}_i)^T\mathbf{x} = 0$ for all $i$, so the value of $b_i - (\mathbf{a}_i)^T\mathbf{x}$ is the violation of the $i$-th equality constraint for any $i$. \\
+			The idea is to allow the violation of equality constraints, but assign a unit price $y_i$ to the violation of each $i-$th constraint. Then the total violation cost is $\sum_{i=1}^{m}y_i(b_i - (\mathbf{a}_i)^T\mathbf{x}) = \mathbf{y}^T(\mathbf{b} - A\mathbf{x})$.\\
+			The \textbf{Lagrangian relaxation} $(D(y))$ is obtained by removing the equality constraints $A\mathbf{x} = \mathbf{y}$ from $(P)$ and adding $\mathbf{y}^T(\mathbf{b} - A\mathbf{x})$ to the objective function.\\
+			Then $(D(y)) \min\{\mathbf{c}^T\mathbf{y} + \mathbf{y}^T(\mathbf{b} - A\mathbf{x}) : \mathbf{x} \ge 0\}$ is an LPP, any for any $\mathbf{y}\in \mathbb{R}^n$, $(D(y))$ is a relaxation of $(P)$, so $z^*(y) \le z^*$. Additionally, $z^*(y) = \mathbf{b}^T\mathbf{y}$ if $\mathbf{c} - A^T\mathbf{y} \ge \mathbf{0}$, and $= \infty$ otherwise.
+			
+		\end{thm}
+		
+		
+		\begin{mdfn}[The Dual Problem]{mdfn:dualproblem}{ }
+			Stems from the above - we look for the best (ie largest) lower bound on $z^*$. Finding this is the \textbf{dual problem}
+			\begin{displaymath}
+				(D) \; \; \max\{\mathbf{b}^T\mathbf{y}: \mathbf{c} - A^T\mathbf{y} \ge 0\} = \min\{\mathbf{b}^T\mathbf{y}: A^T\mathbf{y} \le \mathbf{c}\}
+			\end{displaymath}
+			\begin{itemize}
+				\item We call $\mathbf{x}\in \mathbb{R}^n$ and $\mathbf{y}\in \mathbb{R}^m$ \textbf{primal} and \textbf{dual} variables, resp.
+				\item $(D)$ is an LPP
+				\item \textbf{Primal-Dual Symmetry}: The dual of the dual is the primal. To prove, convert $(D)$ into std. form and take its dual.
+			\end{itemize}
+			
+		\end{mdfn}
+		
+		
+		\begin{mthm}[The Weak Duality Theorem]{mthm:weakdualitytheorem}{ }
+			Let $\mathbf{\overline{x}}\in \mathbb{R}^n$ and $\mathbf{\overline{y}}\in \mathbb{R}^m$ be feasible solns of $(P)$ and $(D)$, resp. Then:
+			\begin{enumerate}[label=(\roman*)]
+				\item $\mathbf{b}^T\mathbf{\overline{y}} \le \mathbf{c}^T\mathbf{\overline{x}}$ since $\mathbf{b}^T\mathbf{\overline{y}} \le z^* \le \mathbf{c}^T\mathbf{\overline{x}}$ 
+				\item If $\mathbf{b}^T\mathbf{\overline{y}} = \mathbf{c}^T\mathbf{\overline{x}}$ then $\mathbf{\overline{x}}$ and $\mathbf{\overline{y}}$ are optimal solns of $(P)$ and $(D)$
+			\end{enumerate}
+			
+		\end{mthm}
+		
+		
+		\begin{mthm}[The Strong Duality Theorem]{mthm:strongdualitytheorem}{ }
+			Let $A$ have full row rank. If at least one of the LPPS $(P)$ and $(D)$ have a finite optimal value, then the other one also does, and the two optimal values are the same, that is $z_D^* = z^*$
+			
+		\end{mthm}
+		
+		
+		\begin{rem}[Primal-Dual Relations]{rem:primaldualrelations}{ }
+			\begin{itemize}
+				\item By Strong Duality and symmetry, if $(P)/(D)$ has finite optimal value so does the other
+				\item By Weak Duality and symmetry, if $(P)/(D)$ is unbounded the other is infeasible
+				\item It is possible for both to be infeasible 
+			\end{itemize}
+			
+		\end{rem}
+		
+		
+	{\tiny\textbf{\underline{Complementary Slackness}}}
+		
+		
+		\begin{thm}[Complementary Slackness]{thm:complementaryslackness}{ }
+			Recall that $A$ can be expressed as its rows $(a^1)^T, \dots, (a^m)^T$ stacked on top of each other, or as its columns like $A = [A^1 \dots A^n]$.
+			\begin{itemize}
+				\item $\mathbf{x}\in \mathbb{R}^n$ is feasible for $(P)$ iff $b_i - (a^I)^T\mathbf{x} = 0$ for all $i$ and $\mathbf{x} \ge \mathbf{0}$
+				\item $\mathbf{y}\in \mathbb{R}^m$ is feasible for $(D)$ iff $c_j - (A^j)^T\mathbf{y} \ge 0$ for all $j$
+			\end{itemize}
+			Therefore, if $\mathbf{\overline{x}}$ and $\mathbf{\overline{y}}$ are feasible solns of $(P)$ and $(D)$, \textbf{they are optimal if and only if:}
+			\begin{itemize}
+				\item $\overline{x}_j(c_j - (A^j)^T\mathbf{\overline{y}}) = 0$ for all $j$
+				\item $\overline{y}_i(b_i - (a^i)^T\mathbf{\overline{x}}) = 0$ for all $i$
+			\end{itemize}
+			Intuitively, this allows us to derive the best 'prices' $y_i$ for violating our constraints.\\
+			$\implies$ proved by using strong duality for $\mathbf{c}^T\mathbf{\overline{x}} - \mathbf{b}^T\mathbf{\overline{y}}$, using $A\mathbf{\overline{x}} = \mathbf{b}$ for $\mathbf{\overline{x}}^T(c-A^T\mathbf{\overline{y}}) = 0$, which gives that $\overline{x}_j(c_j - (A^j)^T\mathbf{\overline{y}}) = 0$ for all $j$. Since $A\mathbf{\overline{x}} = \mathbf{b}$, $b_i - (a^i)^T\mathbf{\overline{x}} = 0$ for all $i$.\\
+			$\impliedby$ proved by using that if $\overline{x}_j(c_j - (A^j)^T\mathbf{\overline{y}}) = 0$, $\mathbf{c}^T\mathbf{\overline{x}} = \mathbf{\overline{x}}^TA^T\mathbf{\overline{y}}$m so $\mathbf{c}^T\mathbf{\overline{x}} = \mathbf{b}^T\mathbf{\overline{y}}$, then apply Weak Duality.
+			
+		\end{thm}
+		
+		
+		\begin{thm}[Economic Interpretation Of The Dual]{thm:economicdual}{ }
+			Diet example - person wants the cheapest diet that satisfies their nutritional values. An entrepreneur wants to sell supplements. The 'fair prices' - where the entrepreneur maximises revenue and the customer is incentivised to buy from the entrepreneur rather than get food, are given by the solutions to the dual (where the primal is the customer buying the cheapest diet which meets their needs). By comparing the prices for each supplement to the price of obtaining those nutrients from each foodstuff, we see exactly the complementary slackness conditions.
+			
+		\end{thm}
+		
+		
+		\begin{dfn}[Primal Simplex In The Dual]{dfn:primalsimplexindual}{ }
+			Recall the simplex in the dual is given by $z = \mathbf{c}_B^T(A_B)^{-1}\mathbf{b} + \sum_{j\in \mathbb{N}} \overline{c}_j x_j$ and $\mathbf{x}_B = (A_B)^{-1}\mathbf{b} + \sum_{j\in \mathbb{N}}(-(A_B)^{-1}A^j)x_j$\\
+			Set $\mathbf{\hat{y}} = ((A_B)^{-1})^T\mathbf{c}_B\in \mathbb{R}^m$. The dual constraints are $c_j - (A^j)^T\mathbf{y}$. So at $\mathbf{\hat{y}}$:
+			\begin{displaymath}
+				c_j - (A^j)^T\mathbf{\hat{y}} = c_j-\mathbf{c}_B^T(A_B)^{-1}A^j = \overline{c}_j \ge 0 \text{ for } j\in N, =0 \text{ for } j\in B
+			\end{displaymath}
+			So if $\mathbf{\hat{x}}$ is optimal for $(P)$, by complementary slackness the defined-above $\mathbf{\hat{y}}$ is optimal for $(D)$\\
+			If we are at an arbitrary simplex iteration, ie at a non-optimal vertex, then $\exists j^*\in N$ with $\overline{c}_{j^*} <0$, again defining $\mathbf{\hat{y}}$ as above we get that $\overline{c}_{j^*} = c_{j^*} - \mathbf{c}_B^T(A_B)^{-1}A^{j^*} = c_{j^*} - (A^{j^*})^T\mathbf{\hat{y}} < 0$ so we violate a constraint. We also get that for all $j\in B$, the $j$-th dual constraint is active at $\mathbf{\hat{y}}$, but since $A_B$ is invertible we have a basic solution. Therefore $\mathbf{\hat{y}}$ is a basic but infeasible solution to the dual.
+			\begin{itemize}
+				\item Essentially, the simplex method maintains primal feasibility and works towards dual feasibility
+			\end{itemize}
+		\end{dfn}
+		
+		
+		\begin{thm}[The Dual Simplex Method]{thm:dualsimplex}{ }
+			Intuitively, the mirror of standard simplex. We maintain dual feasibility and work towards primal feasibility. We maintain nonnegativity of all coefficients in the objective function and work towards making the basic variables nonnegative:\\
+			Given a dictionary $z =\hat{z} + \sum_{j\in N}\overline{c}_j x_j$ with $x_i =\hat{x}_i + \sum_{j\in N} \overline{a}_{ij}x_j, \; i\in B$, do the following:
+			\begin{enumerate}[label=(\arabic*)]
+				\item Choose $p\in B$ such that the \textbf{leaving variable} $\hat{x}_p < 0$ has the most negative value
+				\item Choose $q\in N$ which minimises $\overline{c}_q/\overline{a}_{pq}$ (the minimum ratio test), so $\mathbf{x}_q$ is the \textbf{entering variable}
+				\item Move $x_q$ to the LHS and $x_p$ to the RHS of the row for which $x_p$ is the basic variable. Substitute this expression for $x_q$ everywhere
+				\item Repeat until all basic variables are nonnegative
+			\end{enumerate}
+			
+		\end{thm}
+		
+		
+		\begin{xmp}[Solving With Dual Simplex]{xmp:dualsimplex}{ }
+			\sbsadaptr{
+			We solve the standard-form LPP shown (note we subtract 'surplus variables' to put the problem into standard form)
+			}
+			{
+				$\begin{array}{ccccccc}
+					\min & x_1 &+ x_2 &&& \\
+					\text{s.t.} & x_1 &+ 2x_2 &-x_3 &&=2  \\
+					&x_1&&&-x_4&=1\\
+					&x_1, &x_2,&x_3,&x_4&\ge 0
+				\end{array}$
+			}
+			
+		\end{xmp}
+		
 		
 		
 \end{multicols*}
