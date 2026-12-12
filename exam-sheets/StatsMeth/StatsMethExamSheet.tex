@@ -385,7 +385,7 @@
 				\item The \textbf{posterior variance} is $\Var(\theta|\mathbf{y}) = \int (\theta - \mathbb{E}[\theta|\mathbf{y}])^2 p(\theta|\mathbf{y}) d \theta$
 				\item The $(1-\alpha)100\%$ \textbf{Bayesian credible intervals} are $C_\alpha = [a, b]$ s.t. $\mathbb{P}(a \le \theta \le b) = \int_{a}^{b} p(\theta|\mathbf{y}) d \theta = 1-\alpha$. Since in general there are infinitely many $(a, b)$ for this, we often use the \textbf{equitailed credible intervals} with $ \mathbb{P}(\theta < a | \mathbf{y}) = \mathbb{P}(\theta > b |\mathbf{y}) = 1/2$
 			\end{itemize}
-			These all require exact computation of the posterior, which is rarely possible for interesting models.
+			These all require exact computation of the posterior
 			
 		\end{dfn}
 		
@@ -425,55 +425,177 @@
 {\footnotesize \textbf{\underline{Linear Regression}}}
 
 
-	{\tiny\textbf{\underline{Introduction}}}
-		
-		
-		\begin{rem}[Key Questions]{rem:linregkeyquestions}{ }
-			Given a large amount of data which is given by some unknown parameter $\beta$, we want to infer:
-			\begin{enumerate}[label=(\roman*)]
-				\item \textbf{Estimation:} What value of $\beta$ is most compatible with the data?
-				\item \textbf{Confidence Intervals} - what range of values for $\beta$ is compatible with the data?
-				\item \textbf{Hypothesis Testing} - are some particular values of $\beta$ compatible with the data?
-				\item \textbf{Prediction Intervals} - Can we reliable predict the outcome $y_{new}$ for a new observation $x_{new}$
-			\end{enumerate}
-			
-		\end{rem}
-		
-		
-		\begin{dfn}[A Simple Linear Model]{dfn:simplelinearmodel}{ }
-			A simple \textbf{linear model} with one predictor is $Y_i = \mu_i + \epsilon_i$, with $\mu_i = \beta x_i$ for $i=1, \dots, n$. Here $\beta$ is an unknown parameter and the $\epsilon_i$ are mutually independent zero mean rvs with common known variance $\sigma^2$
+		\begin{dfn}[General Linear Model]{dfn:generallinearmodel}{ }
+			A generic linear model can be written as $\mathbf{y} = \mathbf{X}\bm{\beta} + \bm{\epsilon}$ where:
 			\begin{itemize}
-				\item We call $Y_i$ a \textbf{response variable} and $x_i$ a \textbf{predictor variable}
+				\item $\mathbf{y}\in \mathbb{R}^n$ is the \textbf{response variable} (random!) vector with $\Var(\bm{y}) = \sigma^2 \mathbf{I}_n$
+				\item The \textbf{expected value} vector is $\bm{\mu} = \mathbb{E}[\mathbf{y}] = \mathbf{X}\bm{\beta}$
+				\item $\mathbf{X}\in \mathbb{R}^{n \times p}$ is the \textbf{model} or \textbf{design matrix} containing the $p$ predictors and covariates (columns) for each data point (rows)
+				\item $\bm{\beta}\in \mathbb{R}^p$ is the \textbf{parameter} or \textbf{coefficient vector}
+				\item $\bm{\epsilon}\in \mathbb{R}^n$ is the additive \textbf{noise} or \textbf{residual vector}. Normally assume $\bm{\epsilon} iid$ with $\mathbb{E}[\bm{\epsilon}] = 0, \Var(\bm{\epsilon}) = \sigma^2$
+			\end{itemize}
+			Once our model is estimated we obtain the following quantities:
+			\begin{itemize}
+				\item $\bm{\hat{\beta}}$ is the \textbf{parameter estimates} (or \textbf{estimator} (an rv), context depending)
+				\item $ \bm{\hat{\mu}} = \mathbf{X} \bm{\hat{\beta}}$ is the \textbf{estimated} or \textbf{fitted value mean}
+				\item $\bm{\hat{\epsilon}} = \mathbf{y} - \bm{\hat{\mu}}$ is the \textbf{estimated} or \textbf{fitted residual}
 			\end{itemize}
 			
 		\end{dfn}
 		
 		
-		\begin{dfn}[Simple Least Squares Estimation]{dfn:simplelsq}{ }
-			This approach chooses $\beta$ to minimise the \textbf{residual sum of squares} $\mathcal{S}(\beta) = \sum_{i=1}^{n}(y_i - \mu_i)^2 = \sum_{i=1}^{n}(y_i - x_i\beta)^2$. The estimate obtained this way is $\hat{\beta} = \arg \min_\beta \mathcal{S}(\beta)$. By taking the deriv and setting $=0$ we get $\hat{\beta} = (\sum_{i=1}^{n}x_i y_i)/(\sum_{i=1}^{n}x_i^2)$. We can also treat $\hat{\beta}$ as an RV by replacing $y_i$ with $Y_i$ here.
+		\begin{dfn}[The Predictor Matrix $\mathbf{X}$]{dfn:thepredictormatrix}{ }
+		$\mathbf{X}$ contains two types of predictors: \textbf{metric} and \textbf{factor}.
+		\begin{itemize}
+			\item \textbf{Metric:} Values which represent measured/observed quantities (like size/distance vs price). Typically continuous. Think $price_i = \beta_0 + \beta_1 distance_i + \beta_2 size_i + \epsilon_i$ - the first column of $\mathbf{X}$ is ones to reflect the intercept, the others are $distance_i$ and $size_i$, so $\mathbf{X}$ has rows like $[1 \; d_i \; s_i]$.
+			\item \textbf{Factor}: Used to separate data into groups, for when we have models like $\mu_i = \beta_j$ if observation $i$ is in group $j$ - think drug trial with different levels of dose (this allows for testing things like $H_0: \beta_1 = \beta_2$ - 'is a half dose as good as a full?'). Typically binary.
+		\end{itemize}
+		
+		\end{dfn}
+		
+		
+		\begin{lma}[Expectation/Variance In Multi-Param]{lma:expectationvariancemultiparam}{ }
+			Given a random vector $\bm{V}$ with $\mathbb{E}[\mathbf{V}] = \bm{\mu}$ and variance-covariance matrix $\Var(\mathbf{V}) = \bm{\Sigma}$:
 			\begin{itemize}
-				\item $\mathbb{E}[\hat{\beta}] = \beta$ - $\beta$ is \textbf{unbiased}
+				\item $\mathbb{E}[\mathbf{AV} + \mathbf{b}] = \mathbf{A}\bm{\mu} + \mathbf{\mu}$
+				\item $\Var(\mathbf{AV} + \mathbf{b}) = \mathbf{A}\bm{\Sigma}\mathbf{A}^T$
+				\item If $V \sim \mathcal{N}_n(\bm{\mu}, \bm{\Sigma})$ and $\mathbf{A}\in \mathbb{R}^{m \times n}$ then $\mathbf{AV} + \mathbf{b} \sim \mathcal{N}_m(\mathbf{A}\bm{\mu} + \mathbf{b}, \mathbf{A}\bm{\Sigma}\mathbf{A}^T)$
+			\end{itemize}
+			
+		\end{lma}
+		
+		
+	{\tiny\textbf{\underline{Linear Model Theory}}}
+		
+		
+		\begin{dfn}[Least Squares Estimation]{dfn:simplelsq}{ }
+			Aim - choose $\bm{ \beta}$ to minimise the \textbf{residual sum of squares} $\mathcal{S}(\bm{\beta}) = \sum_{i=1}^{n}(y_i - \mu_i(\mathbf{\beta}))^2 = \sum_{i=1}^{n}\epsilon_i^2(\bm{\beta})$. Then $\bm{\hat{\beta}} = \arg \min_{\bm{\beta}} \mathcal{S}(\bm{\beta})$. We can also treat $\bm{\hat{\beta}}$ as an RV by replacing $y_i$ with $Y_i$ here.\\
+			1-parameter analysis:
+			\begin{itemize}
+				\item $\hat{\beta} = (\sum_{i=1}^{n}x_i y_i)/(\sum_{i=1}^{n}x_i^2)$ has $\mathbb{E}[\hat{\beta}] = \beta$ - $\beta$ so is \textbf{unbiased}
 				\item $\hat{\epsilon}_i = y_i -\hat{\mu}_i$ are the \textbf{residuals}, where $\hat{\mu}_i = \mathbb{E}[y_i]$ are the \textbf{fitted values}.
-				\item An unbiased estimator of $\sigma^2$ for this model is $\hat{ \sigma}^2 = 1/(n-1) \sum_{i=1}^{n}(y_i - x_i\hat{\beta})^2$
+				\item $\hat{ \sigma}^2 = 1/(n-1) \sum_{i=1}^{n}(y_i - x_i\hat{\beta})^2$ is an unbiased estimator of $\sigma^2$ here
 				\item $\Var(\beta) = \sigma_{\hat{\beta}}^2 = (\sum_{i=1}^{n}x_i^2)^{-1} \sigma^2$
-				\item $\hat{\sigma}_{\hat{\beta}}^2 =\hat{\Var(\hat{\beta})} (\sum_{i=1}^{n}x_i^2)^{-1} \cdot  1/(n-1) \sum_{i=1}^{n} (y_i - x_i\hat{\beta})^2$
-				\item If we assume that $\epsilon_i \overset{iid}{\sim}  \mathcal{N}(0, \sigma^2)$, equivalently $Y_i \overset{iid}{\sim} \mathcal{N}(x_i \beta, \sigma^2)$, then we get that $\hat{\beta} \sim \mathcal{N}(\beta, \sigma^2_{\hat{\beta}})$
+				\item $\hat{\sigma}_{\hat{\beta}}^2 =\widehat{\Var(\hat{\beta})} = (\sum_{i=1}^{n}x_i^2)^{-1} \cdot  1/(n-1) \sum_{i=1}^{n} (y_i - x_i\hat{\beta})^2$
+				\item Assume that $\epsilon_i \overset{iid}{\sim}  \mathcal{N}(0, \sigma^2), \equiv Y_i \overset{iid}{\sim} \mathcal{N}(x_i \beta, \sigma^2)$, then $\hat{\beta} \sim \mathcal{N}(\beta, \sigma^2_{\hat{\beta}})$
 			\end{itemize}
 			Make sure to distinguish between $\hat{\beta}_{obs} =\hat{\beta}(\mathbf{y})$ which is a value depending on the observations; and $\hat{\beta} =\hat{\beta}(\mathbf{Y})$ which is an rv
 			
 		\end{dfn}
 		
 		
-		\begin{thm}[Testing Hypotheses About $\beta$]{thm:testinghypothesesaboutbeta}{ }
-			We often want to test $H_0 : \beta = \beta_0$ vs $H_1: \beta \ne \beta_0$ for some $\beta_0$. How we test depends on what we know:
+		\begin{thm}[1-parameter $\beta$ Hypothesis Tests]{thm:testinghypothesesaboutbeta}{ }
+			We often want to test $H_0 : \beta = \beta_0$ vs $H_1: \beta \ne \beta_0$ for some $\beta_0$.
 			\begin{itemize}
 				\item \textbf{With known} $\sigma^2$: We can define $T(\mathbf{Y}) = (\hat{\beta} = \beta_0)/(\sigma_{\hat{\beta}}) \sim \mathcal{N}(0, 1)$ and test this with the normal CDF to get our p-value $\mathbb{P}(|T(\mathbf{Y}) > |t| = | T(\mathbf{y})|)$
-				\item \textbf{With unknown} $\sigma^2$: Use $\hat{\sigma}$, but account for the extra uncertainty this introduces. Here $T(\mathbf{Y}) = (\hat{\beta} - \beta_0)/\hat{\sigma}_{\hat{ \beta}} \sim t_{n-1}$ and test with the t-distribution
-				\item With either of the above we can generate a CI using the test statistic/parameters
+				\item \textbf{With unknown} $\sigma^2$: Use $\hat{\sigma}$, but account for the extra uncertainty. Here $T(\mathbf{Y}) = (\hat{\beta} - \beta_0)/\hat{\sigma}_{\hat{ \beta}} \sim t_{n-1}$ and test with the t-distribution
+				\item With either we can generate a CI using the test statistic/parameters
 			\end{itemize}
 			
 		\end{thm}
 		
+		
+		\begin{dfn}[The Influence Matrix $P$ and $\mathbf{X}^{\dagger}$]{dfn:influencematrix}{ }
+			\begin{displaymath}
+				P := \mathbf{X}(\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\in \mathbb{R}^{n \times n}
+			\end{displaymath}
+			\begin{itemize}
+				\item $P$ has rank $p$; is symmetric; and is idempotent $(P^2 = P)$
+				\item $(\mathbf{I}_n - P)$ is also symmetric and idempotent
+				\item We can view $P$ as a projection onto the column space of $\mathbf{X}$. Particularly, $P\mathbf{X} = \mathbf{X}$
+			\end{itemize}
+			The \textbf{Moore-Penrose pseudo-inverse} is $\mathbf{X}^{\dagger} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}$
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[LSQ In Matrix Form]{dfn:lsqinmatrix}{ }
+			Observe that $\mathcal{S}(\bm{\beta}) = \lVert \mathbf{y} - \bm{\mu}\rVert^2$. Like in NLA! Writing $\mathbf{y} = P\mathbf{y} + (\mathbf{I}_n - P)\mathbf{y}$ and $\mathbf{X}\beta = P\mathbf{X} \beta + (\mathbf{I}_n - P)\mathbf{X} \beta$ yields $\mathcal{S}(\bm{\beta}) = \lVert P\mathbf{y} - \mathbf{X}\beta \rVert^2 + (\mathbf{I}_n - P)\mathbf{y}\rVert^2$. Then $\mathcal{S}(\bm{\beta})$ is minimised w.r.t $\bm{\beta}$ when:
+			\begin{displaymath}
+				\mathbf{X} \bm{\hat{\beta}} = P\mathbf{y} \iff \bm{\hat{\beta}} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}
+			\end{displaymath}
+			\begin{itemize}
+				\item When viewing $ \bm{\hat{\beta}}$ as a random vector depending only on $\mathbf{y}$ (so only on $\bm{\epsilon}$):
+				\begin{itemize}
+					\item $\mathbb{E}[ \bm{ \hat{ \beta}}] = \bm{ \beta}$ (since $\mathbb{E}[\bm{\epsilon}] = 0$)
+					\item $\Var(\bm{ \hat{\beta}} = \mathbf{X}^{\dagger} \Var(\mathbf{y})(\mathbf{X}^\dagger)^T = \sigma^2(\mathbf{X}^T\mathbf{X})^{-1}$
+				\end{itemize}
+				\item The \textbf{fitted values} $\bm{ \hat{\mu}} = P\mathbf{y} = \mathbf{X}\bm{\hat{\beta}}$ are an unbiased-est for $\mu$ with $\Var(\bm{\hat{\mu}}) = \sigma^2P$. Since $P$ is noninvertible this is a degenerate distribution (?)
+				\item \textbf{Fitted residuals} $\bm{\hat{\epsilon}} = \mathbf{y} - \bm{\hat{\mu}} = (\bm{I}_n - P)\mathbf{y}$: $\mathbb{E}(\bm{\hat{\epsilon}}) = 0$,  $\Var(\bm{\hat{\epsilon}}) = (\mathbf{I}_n - P)\sigma^2$
+				\item Note also $\mathbb{E}(\lVert \bm{\hat{\epsilon}}\rVert^2) = \mathbb{E}(\bm{\hat{\epsilon}}^T \bm{\hat{\epsilon}}) = \mathbb{E}(\Trace(\bm{\hat{\epsilon}} \bm{\hat{\epsilon}}^T)) = \Trace(\mathbb{E}(\bm{\hat{\epsilon}} \bm{\hat{\epsilon}}^T)) = \Trace((\mathbf{I}_n - P)\sigma^2) = (n-p)\sigma^2$. This is since $\Trace(P) = \Trace(\mathbf{X}(\mathbf{X}^T\mathbf{X})^{-1} \mathbf{X}^T) = \Trace(\mathbf{X}^T\mathbf{X}(\mathbf{X}^T\mathbf{X})^{-1}) = \Trace(\mathbf{I}_p) = p$
+				\item This motivates $\hat{\sigma}^2 = 1/(n-p) \lVert (\mathbf{I}_n -P)\mathbf{y} \rVert^2$ as an unbiased estimator of $\sigma^2$
+			\end{itemize}
+			
+		\end{dfn}
+		
+		
+	{\tiny\textbf{\underline{Model Checking/Testing/Intervals}}}
+	
+	
+		\begin{rem}[Gaussian Errors]{rem:linmodelsgaussianerrors}{ }
+			Throughout this section we assume that $\bm{\epsilon} \sim \mathcal{N}_n(\mathbf{0}, \mathbf{I}_n\sigma^2)$, ie that $\epsilon_i \overset{iid}{\sim}  \mathcal{N}(0, \sigma^2)$. This gives:
+			\begin{itemize}
+				\item $\mathbf{y } \sim \mathcal{N}_n(\mathbf{X}\bm{\beta}, \sigma^2 \mathbf{I}_n)$
+				\item $\bm{ \hat{\beta}} \sim \mathcal{N}_p (\bm{\beta}, \sigma^2(\mathbf{X}^T\mathbf{x})^{-1})$
+			\end{itemize}
+			Then the likelihood is $L(\bm{\beta}, \sigma^2; \mathbf{X}, \mathbf{y}) = f_{\mathbf{Y}}(\mathbf{y}; \bm{\beta}, \sigma^2) \newline = 1/(2 \pi \sigma^2)^{n/2} \cdot  \exp(-1/2\sigma^2 \lVert \mathbf{y} - \mathbf{X}\bm{\beta}\rVert^2)$\\
+			This gives $\ell(\bm{\beta}, \sigma^2) = -n/2 \log(\sigma^2) - 1/2\sigma^2 \lVert \mathbf{y} - \mathbf{X}\bm{\beta}\rVert^2 + $constant. The maximiser of $\ell$ w.r.t $\bm{\beta}$ is the LSQ estimator. $\hat{\sigma}_{MLE}^2 = 1/n(\mathbf{y} = \mathbf{X} \beta\rVert^2)$ but we typically prefer $\hat{\sigma}^2$ given before.
+			
+		\end{rem}
+		
+		
+		\begin{thm}[Hypothesis Testing For Components Of $\bm{\beta}$]{thm:hypothesistestsforcomponentsofbeta}{ }
+			Consider $H_0: \beta_j = 0$ vs $H_1: \beta_j \ne 0$ for $j\in \{1,\dots,p\}$ - testing whether the $j-$th covariate is important in our model.\\
+			$ \hat{\beta}_j - \beta \sim \mathcal{N}(0, \sigma^2\{(\mathbf{X}^T\mathbf{X})^{-1}\}_{jj})$, so when $\sigma^2$ is known we can test with the normal cdf.\\
+			When $\sigma^2$ is unknown use:
+			\begin{displaymath}
+				\frac{\bm{\hat{\beta}} - \bm{\beta}}{\hat{\sigma}} = \frac{(\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\bm{\epsilon}}{(n-p)^{-1/2} \lvert (\mathbf{I}_n - P)\bm{\epsilon}} = \frac{(\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\zeta}{(n-p)^{-1/2} \lVert (\mathbf{I}_n - P)\zeta\rVert}
+			\end{displaymath}
+			Where $\zeta := \bm{\epsilon}/\sigma \sim \mathcal{N}(0, \mathbf{I}_n)$ - independent of $\sigma$. Then:
+			\begin{displaymath}
+				\frac{\hat{\beta}_j - \beta_j}{\sigma\sqrt{\{(\mathbf{X}^T\mathbf{X})^{-1}\}_{jj}}} \sim \mathcal{N}(0, 1) \quad \frac{1}{\sigma^2}\lVert (\mathbf{I}_n - P)\mathbf{y}\rVert^2 \sim \chi_{n-p}^2
+			\end{displaymath}
+			and: $ \hat{\beta}_j - \beta_j$ and $\lVert(\mathbf{I}_n - P)\mathbf{y} \rVert$ are ind. Thus $\frac{\hat{\beta}_j - \beta_j}{\hat{\sigma}\sqrt{\{(\mathbf{X}^T\mathbf{X})^{-1}\}_{jj}}} \sim t_{n-p}$\\
+			A $(1-\alpha)100\%$ CI for $\beta_j$ is $[\hat{\beta}_j \mp t_{n-p}(\alpha/2) \hat{\sigma} \sqrt{\{(\mathbf{X}^T\mathbf{X})^{-1}\}_{jj}}]$\\
+			and under $H_0$, $T_j(\mathbf{y}) = \hat{\beta}_j/\hat{\sigma} \sqrt{\{(\mathbf{X}^T\mathbf{X})^{-1}\}_{jj}} \sim t_{n-p}$ so our p-value for $H_0$ is $2(1-F_{t_{n-p}}(|T_j(\mathbf{y})|))$
+			
+		\end{thm}
+		
+		
+		\begin{thm}[New Predictions - CIs and PIs]{thm:newpredictions}{ }
+			To predict $y_{new}$ for new predictor values $\mathbf{x}_{new}\in \mathbb{R}^p$, assume $y_{new} = \mathbf{x}_{new}^T\bm{\beta} + \epsilon_{new}$ where $\epsilon_{new} \sim \mathcal{N}(0, \sigma^2)$ ind. of $\bm{\epsilon}$\\
+			Our estimate of $y_{new}$ is $\mathbf{x}^T_{new}\bm{\hat{\beta}} \sim \mathcal{N}(\mathbf{x}^T\bm{\beta}, \sigma^2 \mathbf{x}^T_{new}(\mathbf{X}^T\mathbf{X})^{-1} \mathbf{x}_{new}) = \mathcal{N}(E, V)$. Then a $(1-\alpha)100\%$ CI for the mean of $y_{new}$ is $[E \mp t_{n-p}(\alpha/2)\sqrt{V}]$\\
+			For a \textbf{prediction interval} for $y_{new}$: observe $y_{new} - \mathbf{x}_{new}^T\bm{\hat{\beta}} \sim \mathcal{N}(0, \sigma^2[1 + \mathbf{x}_{new}^T(\mathbf{X}^T\mathbf{X})^{-1}\mathbf{x}_{new}])$ and get a $(1-\alpha)100\%$ PI similarly to the above
+			
+		\end{thm}
+		
+		
+		\begin{dfn}[The $F-$Test For Group Significance]{dfn:ftestgroupsignificance}{ }
+			Partition $\mathbf{X}$ like $(\mathbf{X}_0 \; \mathbf{X}_1)$ and $\bm{\beta} = \binom{\bm{\beta}_0}{\bm{\beta}_1}$ with $\mathbf{X}_0\in \mathbb{R}^{n \times p_0}$, $\mathbf{X}_1\in \mathbb{R}^{n \times (p-p_0)}$, and $\bm{\beta}_i$s similar.\\
+			Now consider $H_0: \bm{\beta}_1 = \mathbf{0}_{p-p_0}$ vs $H_1: \bm{\beta}_1 \ne \mathbf{0}_{p-p_0}$. View this as a \textbf{composite hypothesis}, then we want the $T_{GLR}$. Under $H_0$ we view the model as $\mathbf{y} = \mathbf{X}_0\bm{\beta}_0 + \bm{\epsilon}$ and:
+			\begin{itemize}
+				\item The \textbf{restricted MLEs} are $ \bm{\hat{\beta}}_{NULL} = \binom{\mathbf{0}_{p_0}}{(\mathbf{X}_0^T \mathbf{X})^{-1}\mathbf{X}_0^T\mathbf{y}}$ and $\hat{\sigma}_{NULL}^2 = 1/n \lVert (\mathbf{I}_n - P_0)\mathbf{y}\rVert^2$
+				\item The \textbf{unrestricted MLEs} are $\bm{\hat{\beta}} = \mathbf{X}^\dagger\mathbf{y}$ and $\hat{\sigma}^2 = 1/n \lVert(\mathbf{I}_n - P)\mathbf{y}\rVert^2$
+			\end{itemize} 
+			Then the \textbf{GLRT statistic} is: $2(\ell(\bm{\hat{\beta}}, \hat{\sigma}^2) - \ell(\bm{\hat{\beta}}_{NULL}, \hat{\sigma}^2_{NULL})) = n\log(\hat{\sigma}^2_{NULL}) - n\log(\hat{\sigma}^2) = n\log \frac{\lVert (\mathbf{I}_n-P_0)\mathbf{y}\rVert^2}{\lVert(\mathbf{I}_n - P)\mathbf{y}\rVert^2}$\\
+			Now since $(\mathbf{I}_n - P_0) = (\mathbf{I}_n - P) + (P-P_0)$ and since $P, P_0$ in the column space of $\mathbf{X}$, we have $(\mathbf{I}_n-P)(P-P_0) = 0$. Therefore $\lVert(\mathbf{I}_n - P_0)\mathbf{y}\rVert^2 = \lVert(\mathbf{I}_n - P)\mathbf{y}\rVert^2 + \lVert(P-P_0)\mathbf{y}\rVert^2$. From this it follows that the GLRT statistic is an increasing function of
+			\begin{displaymath}
+				F(\mathbf{y}) := \frac{(p-p_0)^{-1}\lVert (P-P_0)\mathbf{y}\rVert^2}{(n-p)^{-1} \lVert (\mathbf{I}_n - P)\mathbf{y}\rVert^2} \text{ which under $H_0$ } \sim F_{p-p_0, n-p}
+			\end{displaymath}
+			The key idea of the proof of this is that under $H_0$ we have $\lVert(P-P_0)\mathbf{y} \rVert^2 \sim \sigma^2\chi_{p-p_0}^2$ and $\lVert (\mathbf{I}_n -P)\mathbf{y}\rVert^2 \sim \sigma^2 \chi_{n-p}^2$ independently.
+			
+		\end{dfn}
+		
+		
+		\begin{thm}[Model Checking]{thm:modelchecking}{ }
+			The main model checks are based on the $RSS$, $\mathcal{S}(\bm{\hat{\beta}}) = \sum_{i=1}^{n} \hat{\epsilon}_i^2$. Good models explain a high proportion of the variance of the responses. We use $R^2 = 1- RSS/\sum_{i=1}^{n}(y_i - \overline{y})^2$ = $1-$ unexplained variance. This is based on biased variance estimators and tends to overestimate how well a model is doing. \textbf{Adjusted $R^2$} uses unbiased estimators: 
+			\begin{displaymath}
+				R_{adj}^2 := 1 - \frac{(n-p)^{-1} \sum_{i=1}^{n} \hat{\epsilon}_i^2}{(n-1)^{-1} \sum_{i=1}^{n} (y_i - \overline{y})^2}
+			\end{displaymath}
+			High values (close to $1$) of $R^2$ and $R_{adj}^2$ indicate a close fit. Low values do not necessarily mean a bad model.\\
+			We can also use graphical checks: All information about the model fit is contained in the residuals $\hat{\epsilon}_i = y_i - \hat{\mu}_i = y_i - \mathbf{X}\bm{\hat{\beta}}$. We check by plotting the $\hat{\epsilon}_i$ against the model predictors and the $\hat{\mu}_i$. A systematic pattern in their means violates the independence assumption and often results from an error in specifying dependence on a predictor variable. A systematic pattern in the variance of the residuals indicates violation of the constant variance assumption. The \textbf{standardised residuals} $\hat{\epsilon}_i/\hat{\sigma}\sqrt{1-P_ii}$ should appear to be approx $\sim \mathcal{N}(0, 1)$.
+			
+		\end{thm}
 		
 		
 		
