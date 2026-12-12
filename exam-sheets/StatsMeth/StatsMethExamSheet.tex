@@ -4,6 +4,14 @@
 \usepackage[separate]{../../Key-Files/thmboxes_v5}
 
 
+\lstset{language=R,
+	basicstyle=\small\ttfamily,
+	otherkeywords={0,1,2,3,4,5,6,7,8,9},
+	morekeywords={TRUE,FALSE},
+	deletekeywords={data,frame,length,as,character},
+}
+
+
 \begin{document}
 	
 %\fontsize{4pt}{5pt} \selectfont %Smallest legible font size when printing with UoE Main Library printers, however some resolution issues for extremely small charactes such as subscripts inside fractions. Only use if you *really* need the extra space
@@ -25,7 +33,7 @@
 	\raggedcolumns 
 	%Original template by Leon, modified by Louis
 	\vspace{-5pt}
-	\subsection*{StatsMeth Exam 2026/7 - }
+	\subsection*{StatsMeth 2026/7 - Infer A First From The Exam}
 	\vspace{-5pt}
 	
 		\begin{rem}[Notation]{rem:notation}{ }
@@ -142,6 +150,7 @@
 		\end{dfn}
 		
 		
+\newcolumn
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LIKELIHOOD-BASED INFERENCE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -151,18 +160,19 @@
 	{\tiny\textbf{\underline{The Likelihood Function}}}
 		
 		\begin{mdfn}[Likelihood And Log-Likelihood Function]{mdfn:likfunc}{ }
-			Consider a random sample $\mathbf{Y} = (Y_1, \dots, Y_n)$ from a distribution with pdf $f_{\mathbf{Y}} (\cdot , \theta)$ with $\theta\in \Theta$ unknown. Given a vector $\mathbf{y}$, a realisation of $\mathbf{Y}$, the \textbf{likelihood function} is $L(\theta; \mathbf{y}) = f_{\mathbf{Y}}(\mathbf{y}; \theta)$, ie the evaluation of the pdf/pmf at $\mathbf{y}$.\\
+			Consider random sample $\mathbf{Y} = (Y_1, \dots, Y_n)$ from a distrib with pdf $f_{\mathbf{Y}} (\cdot , \theta)$ with $\theta\in \Theta$ unknown. Given a vector $\mathbf{y}$, a realisation of $\mathbf{Y}$, the \textbf{likelihood function} is $L(\theta; \mathbf{y}) = f_{\mathbf{Y}}(\mathbf{y}; \theta)$, ie the evaluation of the pdf/pmf at $\mathbf{y}$.\\
 			The \textbf{log-likelihood function} $\ell (\theta; \mathbf{y})$ is the natural logarithm of the likelihood function.
 			\begin{itemize}
 				\item Note the likelihood function is \textbf{not} a pdf/pmf
 				\item If $Y_1, \dots, Y_n \overset{iid}{\sim} f_Y(y; \theta)$ then $L(\theta; \mathbf{y}) = \prod_{i=1}^{n} f_Y(y_i; \theta)$ and $\ell(\theta; \mathbf{y}) = \sum^{n}_{i=1}\ln f_Y(y_i; \theta)$.
+				\item Last b.p. extends to cases with ind. samples from different distributions - just prod/sum over the pdfs for each sample for each distribution
 			\end{itemize}
 			
 		\end{mdfn}
 		
 		
 		\begin{mdfn}[Maximum Likelihood Estimator (MLE)]{mdfn:mle}{ }
-			For a parameter $\theta$, the MLE of $\theta$ is $\hat \theta := \arg \max_{\theta\in \Theta} L(\theta; \mathbf{y}) = \arg \max_{\theta\in \Theta} \ell(\theta; \mathbf{y})$
+			For a param $\theta$, the MLE is $\hat \theta := \arg \max_{\theta\in \Theta} L(\theta; \mathbf{y}) = \arg \max_{\theta\in \Theta} \ell(\theta; \mathbf{y})$
 			\begin{itemize}
 				\item In the univariate case, if $L/\ell$ are diffable w.r.t. $\theta$, then $\hat\theta$ is the solution to $ \left. \frac{\partial \ell(\theta; \mathbf{y})}{\partial \theta} \right|_{\theta = \hat \theta} = 0$. Ensure $\hat \theta$ corresponds to a maximum! (Check $\ell''(\hat \theta; \mathbf{y})) < 0$.
 				\item If the MLE is not unique for all values of $\theta$ the model is non-identifiable
@@ -179,14 +189,9 @@
 			
 		\end{dfn}
 		
-		\begin{xmp}[Checking Model Identifiability]{xmp:modeliden}{ }
-			See Example 1.13 in notes - will type up if it seem useful :)
-			
-		\end{xmp}
-		
 		
 		\begin{thm}[Likelihood Principles]{thm:likprincs}{ }
-			\textbf{Weak:} For a model $f(\cdot; \theta)$; two separate realisations $\mathbf{x}, \mathbf{y}$ of rv $Y$ s.t. $L(\theta; \mathbf{x}) \propto L(\theta; \mathbf{y})$ must lead to the same inferential conclusions (ie same MLE).\\
+			\textbf{Weak:} For a model $f(\cdot; \theta)$; separate realisations $\mathbf{x}, \mathbf{y}$ of rv $Y$ s.t. $L(\theta; \mathbf{x}) \propto L(\theta; \mathbf{y})$ must yield the same inferential conclusions (same MLE).\\
 			\textbf{Strong:} Generalisation to where likelihoods are associated to different models - given observation $\mathbf{x}$ from model $f(\cdot ; \theta)$ and observation $\mathbf{z}$ from model $g(\cdot ; \theta)$ s.t. $L_f(\theta; \mathbf{x}) \propto L_g(\theta; \mathbf{z})$, they must lead to the same inferential conclusions (same MLE).
 			
 		\end{thm}
@@ -210,10 +215,14 @@
 		
 		
 		\begin{mdfn}[The Fisher Information]{mdfn:fisherinformation}{ }
-			The \textbf{Fisher information} is $\mathcal{I}(\theta) := -\mathbb{E}[\frac{d}{d \theta}U(\theta; \mathbf{Y})] = -\mathbb{E}[\frac{d^2}{d \theta^2} \ell(\theta; \mathbf{Y})] = \Var(U(\theta; \mathbf{Y}))$. Intuition - how much information $\mathbf{Y}$ gives about $\theta$. If $\mathcal{I}(\theta)$ is sharply peaked around $\theta$ then $\mathbf{Y}$ gives lots of info, if it is nearly flat $\mathbf{Y}$ gives not much info.
+			The \textbf{Fisher information} is 
+			\begin{displaymath}
+				\mathcal{I}(\theta) := -\mathbb{E}[\frac{d}{d \theta}U(\theta; \mathbf{Y})] = -\mathbb{E}[\frac{d^2}{d \theta^2} \ell(\theta; \mathbf{Y})] = \Var(U(\theta; \mathbf{Y})) = \mathbb{E}[J(\theta)]
+			\end{displaymath}
+			Intuition - how much information $\mathbf{Y}$ gives about $\theta$. If $\mathcal{I}(\theta)$ sharply peaked around $\theta$ then $\mathbf{Y}$ gives lots of info, if it nearly flat $\mathbf{Y}$ doesn't give much.
 			\begin{itemize}
-				\item The \textbf{observed information} is $J(\theta; \mathbf{y}) = \frac{d}{d \theta} - U(\theta; \mathbf{y})$
-				\item The \textbf{unit Fisher information} is $i(\theta) = -\mathbb{E}[\frac{d^2}{d\theta^2} \log(f(Y; \theta))]$, so $\mathcal{I}(\theta) = ni(\theta)$
+				\item The \textbf{observed information} is $J(\theta; \mathbf{y}) = - \frac{d}{d \theta} U(\theta; \mathbf{y})$
+				\item \textbf{Unit Fisher information} is $i(\theta) = -\mathbb{E}[\frac{d^2}{d\theta^2} \log(f(Y; \theta))]$. $\mathcal{I}(\theta) = ni(\theta)$
 				\item If $\mathbf{Y} = (Y_1, \dots, Y_n) \overset{iid}{\sim} f(\mathbf{Y}; \theta_0)$ and $\theta_0\in \Theta$; as $n \to \infty, U(\theta_0; \mathbf{Y}) \sim \mathcal{N}(0, \mathcal{I}(\theta_0))$
 			\end{itemize}
 			
@@ -251,7 +260,7 @@
 		\begin{thm}[The Likelihood Ratio Test]{thm:likelihoodratiotest}{ }
 			The \textbf{likelihood ratio (LR) statistic} is $T_{LR}(\mathbf{Y}) = 2(\ell(\hat{\theta}) - \ell(\theta_0)) \approx (\theta_0-\hat\theta)^2 J(\hat\theta)$. As $n \to \infty$, $T_{LR} \sim \chi_1^2$. 
 			\begin{itemize} 
-				\item Asymptotically equal to $T_{score}$ and $T_{Wald}$/
+				\item Asymptotically equal to $T_{score}$ and $T_{Wald}$
 			\end{itemize}
 			
 		\end{thm}
@@ -271,7 +280,7 @@
 					\item Apply CLT for: as $n \to \infty$, under $H_0$, $\mathbf{U}(\bm{\theta_0}, \mathbf{Y}) \sim \mathcal{N}_p(\mathbf{0}, \bm{\mathcal{I}}(\bm{\theta}))$
 				\end{itemize}
 				\item $J(\theta; \mathbf{y})$ becomes $\mathbf{J}(\bm{\theta}; \mathbf{y})\in \mathbb{R}^{p \times p}$ with $(j, k)-$th element $-\frac{\partial ^2 \ell(\bm{\theta; \mathbf{y}})}{\partial \theta_j \partial \theta_k}$.
-				\item $\mathcal{I}(\theta)$ becomes $\bm{\mathcal{I}}(\bm{\theta})\in \mathbb{R}^{p \times p} = -\mathbb{E}[\mathbf{J}(\bm{\theta}; \mathbf{y})]$ (do expectation element-wise)
+				\item $\mathcal{I}(\theta)$ becomes $\bm{\mathcal{I}}(\bm{\theta})\in \mathbb{R}^{p \times p} = \mathbb{E}[\mathbf{J}(\bm{\theta}; \mathbf{y})]$ (do expectation element-wise)
 			\end{itemize}
 			The MLE is now the solution to the system of $p$ equations $\left.\frac{d \ell(\mathbf{\theta}; \mathbf{y})}{d \theta_j}\right|_{\bm{\theta} = \bm{\theta}_0} = 0$. Thus $\mathbf{U}(\hat{\bm{\theta}}) = \mathbf{0}$.\\
 			By the CLT, if $\bm{\mathcal{I}(\theta_0)} < \infty$, as $n\to\infty$, $ \bm{\hat{\theta}} \sim \mathcal{N}_p(\bm{\theta}_0, \bm{\mathcal{I}}^{-1}(\bm{\theta}_0)$
@@ -314,13 +323,13 @@
 		
 		
 		
-	{\tiny\textbf{\underline{Numerical Methods}}}
+	{\tiny\textbf{\underline{Numerical Methods To Calculate The MLE}}}
 		
 		
 		\begin{dfn}[Newton-Raphson and Fisher Methods]{dfn:newtonraphsonnfisher}{ }
-			\textbf{Newton-Raphson}: Begin with $\theta^{(0)}$ and at iteration $r$ perform the recursion:
+			\textbf{Newton-Raphson}: Start with $\theta^{(0)}$, at iteration $r$ perform:
 			\begin{displaymath}
-				\theta^{(r+1)} = \theta^{(r)}-U(\theta^{(r)})/J(\theta^{(r)}), \; \; r=0, 1, \dots
+				\theta^{(r+1)} = \theta^{(r)}+U(\theta^{(r)})/J(\theta^{(r)}), \; \; r=0, 1, \dots
 			\end{displaymath}
 			\textbf{Fisher's Method}: Newton-Raphson, but use $\mathcal{I}(\theta^{(r)})$ not $J(\theta^{(r)})$ 
 			\begin{itemize}
@@ -333,7 +342,7 @@
 		
 		
 		\begin{dfn}[Multi-Parameter Numerical Methods]{dfn:numericalmultiparam}{ }
-			To check that some $\mathbf{U}(\bm{\hat{ \theta}}) = \mathbf{0}$ is a maximum of the score, we use the \textbf{Hessian matrix} $-\mathbf{H}(\bm{\theta}) = -\mathbf{J}(\bm{\theta})$. For $\bm{\hat{\theta}}$ to be a max of the log-lik, we need $\mathbf{J}(\bm{\hat{\theta}}) = -\mathbf{H}(\bm{\theta})|_{\bm{\theta} = \bm{\hat{\theta}}}$ must be positive definite (all eigvals real and positive)
+			To check that some $\mathbf{U}(\bm{\hat{ \theta}}) = \mathbf{0}$ is a maximum of the score, we use the \textbf{Hessian matrix} $\mathbf{H}(\bm{\theta}) = -\mathbf{J}(\bm{\theta})$. For $\bm{\hat{\theta}}$ to be a max of the log-lik, we need $\mathbf{J}(\bm{\hat{\theta}}) = -\mathbf{H}(\bm{\theta})|_{\bm{\theta} = \bm{\hat{\theta}}}$ must be positive definite (all eigvals real and positive)
 			
 		\end{dfn}
 		
@@ -349,7 +358,7 @@
 		\end{dfn}
 
 
-
+\newcolumn
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BAYESIAN INFERENCE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -368,7 +377,7 @@
 			\begin{displaymath}
 				p(\bm{\theta}|\mathbf{y}) = (f(\mathbf{y}|\bm{\theta})p(\bm{\theta}))/m(\mathbf{y})
 			\end{displaymath}
-			Where $f(\mathbf{y}|m\bm{\theta})$ is the likelihood function of the $\bm{\theta}$ parameters, ie the evaluation of $\mathbf{y}$ at the pdf $p(\mathbf{y}|\bm{\theta})$; $p(\bm{\theta})$ is the prior; and $m(\mathbf{y}) = \int_{\bm{\theta}\in \Theta}p(\mathbf{y}|\bm{\theta})p(\bm{\theta})d\bm{\theta}$ is the normalising constant (aka marginal likelihood or model evidence)
+			Where $f(\mathbf{y}|m\bm{\theta})$ is the lik-func of the $\bm{\theta}$ parameters, ie the evaluation of $\mathbf{y}$ at the pdf $p(\mathbf{y}|\bm{\theta})$; $p(\bm{\theta})$ is the prior; and $m(\mathbf{y}) = \int_{\bm{\theta}\in \Theta}p(\mathbf{y}|\bm{\theta})p(\bm{\theta})d\bm{\theta}$ is the normalising constant (aka marginal likelihood or model evidence)
 			\begin{itemize}
 				\item Bayes' rule can be seen as an update operation which uses $\mathbf{y}$ to transform $\bm{\gamma}_{prior}$ to $\bm{\gamma}_{post}$ which both parametrise the same distribution.
 			\end{itemize}
@@ -418,8 +427,9 @@
 		\end{dfn}
 
 
+\columnbreak
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% BAYESIAN INFERENCE %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LINEAR REGRESSION %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 {\footnotesize \textbf{\underline{Linear Regression}}}
@@ -449,13 +459,14 @@
 		\begin{itemize}
 			\item \textbf{Metric:} Values which represent measured/observed quantities (like size/distance vs price). Typically continuous. Think $price_i = \beta_0 + \beta_1 distance_i + \beta_2 size_i + \epsilon_i$ - the first column of $\mathbf{X}$ is ones to reflect the intercept, the others are $distance_i$ and $size_i$, so $\mathbf{X}$ has rows like $[1 \; d_i \; s_i]$.
 			\item \textbf{Factor}: Used to separate data into groups, for when we have models like $\mu_i = \beta_j$ if observation $i$ is in group $j$ - think drug trial with different levels of dose (this allows for testing things like $H_0: \beta_1 = \beta_2$ - 'is a half dose as good as a full?'). Typically binary.
+			\item If the marginal LS estimates for $\beta_i$s are ind, their var-covar matrix will be diagonal, so $\mathbf{X}$ will be orthogonal
 		\end{itemize}
 		
 		\end{dfn}
 		
 		
 		\begin{lma}[Expectation/Variance In Multi-Param]{lma:expectationvariancemultiparam}{ }
-			Given a random vector $\bm{V}$ with $\mathbb{E}[\mathbf{V}] = \bm{\mu}$ and variance-covariance matrix $\Var(\mathbf{V}) = \bm{\Sigma}$:
+			Given a random vector $\bm{V}$ with $\mathbb{E}[\mathbf{V}] = \bm{\mu}$ and var-covar matrix $\Var(\mathbf{V}) = \bm{\Sigma}$:
 			\begin{itemize}
 				\item $\mathbb{E}[\mathbf{AV} + \mathbf{b}] = \mathbf{A}\bm{\mu} + \mathbf{\mu}$
 				\item $\Var(\mathbf{AV} + \mathbf{b}) = \mathbf{A}\bm{\Sigma}\mathbf{A}^T$
@@ -523,7 +534,7 @@
 				\item The \textbf{fitted values} $\bm{ \hat{\mu}} = P\mathbf{y} = \mathbf{X}\bm{\hat{\beta}}$ are an unbiased-est for $\mu$ with $\Var(\bm{\hat{\mu}}) = \sigma^2P$. Since $P$ is noninvertible this is a degenerate distribution (?)
 				\item \textbf{Fitted residuals} $\bm{\hat{\epsilon}} = \mathbf{y} - \bm{\hat{\mu}} = (\bm{I}_n - P)\mathbf{y}$: $\mathbb{E}(\bm{\hat{\epsilon}}) = 0$,  $\Var(\bm{\hat{\epsilon}}) = (\mathbf{I}_n - P)\sigma^2$
 				\item Note also $\mathbb{E}(\lVert \bm{\hat{\epsilon}}\rVert^2) = \mathbb{E}(\bm{\hat{\epsilon}}^T \bm{\hat{\epsilon}}) = \mathbb{E}(\Trace(\bm{\hat{\epsilon}} \bm{\hat{\epsilon}}^T)) = \Trace(\mathbb{E}(\bm{\hat{\epsilon}} \bm{\hat{\epsilon}}^T)) = \Trace((\mathbf{I}_n - P)\sigma^2) = (n-p)\sigma^2$. This is since $\Trace(P) = \Trace(\mathbf{X}(\mathbf{X}^T\mathbf{X})^{-1} \mathbf{X}^T) = \Trace(\mathbf{X}^T\mathbf{X}(\mathbf{X}^T\mathbf{X})^{-1}) = \Trace(\mathbf{I}_p) = p$
-				\item This motivates $\hat{\sigma}^2 = 1/(n-p) \lVert (\mathbf{I}_n -P)\mathbf{y} \rVert^2$ as an unbiased estimator of $\sigma^2$
+				\item Thus $\hat{\sigma}^2 = 1/(n-p) \lVert (\mathbf{I}_n -P)\mathbf{y} \rVert^2$ is an unbiased estimator of $\sigma^2$
 			\end{itemize}
 			
 		\end{dfn}
@@ -597,6 +608,66 @@
 			
 		\end{thm}
 		
+		
+\newcolumn
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% R %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+{\footnotesize \textbf{\underline{R - R We Serious?}}}
+
+
+		\begin{xmp}[Interpreting R Code]{xmp:interpretingrcode}{ }
+			Consider the regression model $\mu_i = \beta_0x_i + \beta_1z_i + \beta_2x_iz_i$ for $i=1, \dots, n$. Consider the independent normal RVs $Y_i$ with mean $\mu_i$ and variance $\sigma^2$. We have access to $n=21$ data points, ie a vector $\mathbf{y}\in \mathbb{R}^{21}$, with associated covariates $x_i = i - (n+1)/2$ and $z_i = \log(i)$.
+			\begin{enumerate}[label=(\alph*)]
+				\item Write the model in vector form and give $\mathbf{X}$. Answer: $\bm{\mu} = \mathbf{X}\bm{\beta}$, the $i-$th row of $\mathbf{X}$  is $(x_i \; z_i \; x_iz_i)$
+				\item Will the marginal LS estimates of $\bm{\beta}$ be independent? Answer: No, since $\mathbf{X}^T\mathbf{X}$ is not diagonal, so their var-covar matrix will not be diagonal and they will not be independent.
+			\end{enumerate}
+			For observed data $(y_1, \dots, y_n)$ the model was fitted in R with the following output:
+			\vspace{-4pt}
+			\begin{verbatim}
+> summary(lm(y~0+x+z+x*z))
+
+Call:
+lm(formula = y ~ 0 + x + z + x*z)
+
+Residuals:
+Min	     1Q	    Median  3Q	    Max
+-2.6598	-1.0055	-0.0662	0.4025	3.7573
+Coefficients:
+    Estimate Std. Error t value	Pr(>|t|)
+x   3.85324  0.13924    27.673  3.33e-16 ***
+z   0.08652	 0.21771    0.397   0.696
+x:z 3.05530	 0.07057    43.294  < 2e-16 ***
+---
+Signif. codes: 0 `***' 0.001 `**' 0.01 `*' 0.05 `.' 0.1 ` ' 1
+Residual standard error:	1.799 on 18 degrees of freedom
+Multiple R-squared:	0.9993, Adjusted R-squared: 0.9992
+F-statistic:	8478 on 3 and 18 DF, p-value: < 2.2e-16
+			\end{verbatim}
+			\vspace{-8pt}
+			Use this output to answer the following:
+			\begin{enumerate}[label=(\roman*)]
+				\item Construct a $99\%$ CI for $\hat{\beta}_2$ to 3 d.p.
+				\item Is there an association between $y$ and the covariates? Justify
+				\item State the p-value for the test $H_0: \beta_j = 0$ vs $H_1:\beta_j \ne 0$ for $j=0, 1, 2$ at $5\%$ sig-level. For each test also discuss if you would reject $H_0$ for any reasonable $\alpha$
+				\item Would you use the three tests in the last point to determine whether to drop more that one $\beta_j$ in this model? Justify
+				\item State the definition of multiple $R^2$ (formula and meaning) and interpret its value for this model
+				\item Compute the distribution of the predicted response $Y^*$ with $x^* = 0.5$ and $x^* = 0.3$ to 3 d.p.
+			\end{enumerate}
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
+			\begin{enumerate}[label=(\roman*)]
+				\item A $99\%$ CI for $\hat{\beta}_2$ is given by $ \hat{\beta}_2 \pm z_{0.005} \cdot  \hat{\sigma}_{\hat{\beta}_2} = [2.852, 3.258]$ where $z_{0.005}$ is the critical point for which $\mathbb{P}(t > 0.005)$ for a Student r.v. with $n-p = 18$ DF.
+				\item The test statistic for this $H_0: \beta_0 = \beta_1 = \beta_2 = 0$ is the given F-statistic $F(\mathbf{y}) = \frac{(RSS_{reduced} - RSS{full})/q}{RSS_{full}/(n-p)}$, which here has value $8478$ on $3, 18$ DF with corresponding p-value $<2.2e^{-16}$. Thus we reject $H_0$ for any reasonable $\alpha$, and there is an association
+				\item For this model we can use the $R$ output to test the individual hypotheses $H_0^{(k)}: \beta_k = 0$. The given p-values are $3.33e^{-16}$, $0.696$, and $< 2e^{-16}$ resp. Then for any reasonable $\alpha$, the hypotheses $\beta_0 = 0$ and $\beta_2 = 0$ are rejected, and the hypothesis that $\beta_1=0$ is not.
+				\item These tests are only valid for testing individual terms, but you cannot drop multiple terms at a time on this bases. Note the MLEs of the tests are not independent as the design is not orthogonal.
+				\item Multiple $R^2$ is defined by $R^2 = 1-RSS/(Total SS)$. It measures the percentage of variability of the response variable explained by the linear mode. Here $R^2 = 0.9993$ so the model provides a very good fit with little unexplained variability.
+				\item $\hat{\mu}^* = \mathbb{E}[Y^*|x^*, z^*] = \hat{\beta}_0x^* + \hat{\beta}_1z^* + \hat{\beta}_2 x^* z^*$ with fitted value $x^* = 0.5$ and $z^* = 0.3$, so $\hat{\mu}^* = 2.411$ to 3 d.p.
+			\end{enumerate}
+			
+		\end{xmp}
 		
 		
 \end{multicols*}	

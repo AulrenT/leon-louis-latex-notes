@@ -181,6 +181,11 @@
 				\item All polyhedra are convex (they are the intersection of convex sets)
 				\item $\mathcal{S} \subseteq \mathbb{R}^n$ is \textbf{bounded} if $\exists K\in \mathbb{R}$ s.t. $K \ge \left|x_j\right|$ for all components $x_j$ of $\mathbf{x}\in \mathcal{S}$
 				\item A \textbf{polytope} is a bounded polyhedron
+				\item If we define $\mathcal{R}$ as the set where all $b_i$ in $\mathcal{P}$ have been replaced by $0$:
+				\begin{itemize}
+					\item For all $\mathbf{\hat{x}}\in \mathcal{P}$, $\mathbf{\hat{d}}\in \mathcal{R}$, and $\lambda \ge 0\in \mathbb{R}$, $\mathbf{\hat{x}} + \lambda \mathbf{\hat{d}}\in \mathcal{P}$
+					\item If $\mathcal{P}$ is a polytope then $\mathcal{R} = \{\mathbf{0}\}$
+				\end{itemize}
 			\end{itemize}
 			
 		\end{dfn}
@@ -288,7 +293,7 @@
 		
 		
 		\begin{dfn}[Lines]{dfn:line}{ }
-			A polyhedron $\mathcal{P}$ contains a line if $\exists \mathbf{\hat{x}}\in \mathcal{P}$ and $\mathbf{d}\in \mathbb{R}^n \backslash \mathbf{0}$ s.t. $\mathbf{\hat{x}} + \lambda \mathbf{d}\in \mathcal{P}$ for all $\lambda\in \mathbb{R}$.
+			$\mathcal{P}$ contains a line if $\exists \mathbf{\hat{x}}\in \mathcal{P}$ and $\mathbf{d}\in \mathbb{R}^n \backslash \mathbf{0}$ s.t. $\mathbf{\hat{x}} + \lambda \mathbf{d}\in \mathcal{P}$ for all $\lambda\in \mathbb{R}$.
 			\begin{itemize}
 				\item $\mathcal{P}$ has a vertex iff it does not contain a line
 				
@@ -306,6 +311,7 @@
 		\end{dfn}
 		
 		
+	\newcolumn
 	{\tiny\textbf{\underline{Graphical Solution Method}}}
 		
 		
