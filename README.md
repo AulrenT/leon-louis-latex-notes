@@ -10,7 +10,7 @@ LaTeX exam sheets for all Level 10 and Level 11 UoE Maths exams that I took (bar
 <i> NB - These PDFs do not have sufficient margin for many printers and may be cropped, make sure to check/test your print margins </i>
 
 ### Level 11s
-<li> <b> Fundamentals of Optimisation </b> - <a href='exam-sheets/FuO/PDF/FuOExamSheet.pdf'>click here! </a> <i> WIP </i> </li>
+<li> <b> Fundamentals of Optimisation </b> - <a href='exam-sheets/FuO/PDF/FuOExamSheet.pdf'>click here! </a> <i> Has all notes theory, rest WIP </i> </li>
 
 ### Honours Courses 
 <li> <b>Honours Complex Variables</b> - <a href="exam-sheets/HCov/PDF/HCovExamNotes.pdf">click here!</a> </li>
@@ -21,7 +21,7 @@ LaTeX exam sheets for all Level 10 and Level 11 UoE Maths exams that I took (bar
 <li> <b> Introduction To Number Theory </b> - <a href='exam-sheets/INT/PDF/INTExamNotes.pdf'>click here! </a>
 <li> <b> Classical Mechanics For Mathematicians </b> - <a href='exam-sheets/CMM/PDF/ClaudialMechanics.pdf'>click here!</a> <i>(Not original content, just a condensed version of another sheet)</i> </li>
 <li> <b> Statistical Methodology </b> - <a href='exam-sheets/StatsMeth/PDF/StatsMethExamSheet.pdf'>click here! </a> <i> WIP </i> </li>
-<li> <b> Numerical Linear Algebra </b> - <a href='exam-sheets/NLA/PDF/NLAExamSheet.pdf'>click here! </a> <i> WIP </i> </li>
+<li> <b> Numerical Linear Algebra </b> - <a href='exam-sheets/NLA/PDF/NLAExamSheet.pdf'>click here! </a> <i> Has all notes theory, rest WIP </i> </li>
 <li> <b> Fundamentals of Operational Research </b> - <a href='exam-sheets/FuOR/PDF/FuORExamSheet.pdf'>click here! </a> <i> WIP + Not as comprehensive as others </i> </li>
 
 
@@ -29,7 +29,7 @@ LaTeX exam sheets for all Level 10 and Level 11 UoE Maths exams that I took (bar
 
 ## How To Use
 These sheets rely on the thmboxes package and the preamble.sty file (through which all other packages are imported). All my notes rely on thmboxes_v5, Leon's use a variety of previous versions. Recompiling those with v5 is possible but requires a large amount of editing. See [leon-latex-thmboxes](https://github.com/leon0241/leon-latex-thmboxes) for more detail.  
-In order to edit these sheets or create your own, you will need the `preamble.sty` and `thmboxes_v5.sty` files from <a href='Key-Files'>here </a>, and optionally the `template-2p.tex` file <a href='template/template-2p'>here </a>. 
+In order to edit these sheets or create your own, you will need the `preamble.sty` and `thmboxes_v5.sty` files from <a href='Key-Files'>here </a>, and optionally the `template-2p.tex` file <a href='template/template-2p'>here </a>. Unfortunately `preamble.sty` is a living document and I often add (and occasionally remove) packages, no guarantees anything old will recompile but any errors should be easy to fix 🙂   
 Call the packages in the beginning of your document via 
 
 ```
@@ -47,6 +47,7 @@ For examples of how to write using this package, have a look at existing exam sh
 - `Key-Files` contains `preamble.sty` and `thmboxes_v5.sty`, both of which are necessary for creation and editing of exam sheets
 - `Template` contains the template file for creating new exam sheets
 - `Leon-Leegacy` contains all legacy files from Leon's work, though you are better off looking at it on [Leon's Notes](https://github.com/leon0241/leon-latex-notes/)
+- `Misc` contains various non-exam sheet things, such as my Anki flashcards for Stochastic Modelling (Level 10 Undergraduate)
 
 ## A Note on LaTeX
 I write all my exam sheets via TexStudio with MiKTeX, and rarely use any other LaTeX editor - in theory everything should work fine on any other system but no guarantees! I would also thoroughly recommend learning TexStudio or a similar program early in your LaTeX-writing career, and creating snippets/macros/etc which are customised to your tastes and intuition. Doing this has hugely increased the speed at which I can write LaTeX and was well worth the initial time investment.
