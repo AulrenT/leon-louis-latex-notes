@@ -143,20 +143,15 @@
 		\end{dfn}
 		
 		
-		\begin{dfn}[Hyperplanes]{dfn:hyperplanes}{ }
+		\begin{dfn}[Hyperplanes \& Halfspaces]{dfn:hyperplanesnhalfspaces}{ }
 			A \textbf{hyperplane} $\mathcal{H}$ is a level set of a linear function $f(\mathbf{x})$ for $\alpha\in \mathbb{R}$, can be written as $\mathcal{H} = \{\mathbf{x}\in \mathbb{R}^n : \mathbf{a}^T\mathbf{x} = \alpha\}$ where $f(\mathbf{x}) = \mathbf{a}^T \mathbf{x}$ for some $\mathbf{a}\in \mathbb{R}^n$.
 			\begin{itemize}
 				\item For linear $f:\mathbb{R}^n \to \mathbb{R}$, $\mathcal{L}_\alpha(f)$ is a hyplane with $n-1$ \textbf{degrees of freedom}
 			\end{itemize}
-			
-		\end{dfn}
-		
-		
-		\begin{dfn}[Halfspaces]{dfn:halfspaces}{ }
-			A \textbf{halfspace} is a sublevel ($\mathcal{H}^-$) or superlevel ($\mathcal{H}^+$) set of a linear $f$
+			A \textbf{halfspace} is a sublevel ($\mathcal{H}^-$) or superlevel ($\mathcal{H}^+$) set of a linear $f (\mathbf{x}) = \mathbf{a}^T\mathbf{x}$
 			\begin{itemize}
 				\item $\mathcal{H}$ is the boundary of $\mathcal{H}^-$ and $\mathcal{H}^+$, and $\mathcal{H}^- \cap \mathcal{H}^+ = \mathcal{H}$
-				\item $\mathbf{a}\in \mathbb{R}$ is perpendicular to $\mathcal{H}$ ($\forall \mathbf{x}_1, \mathbf{x}_2\in \mathcal{H}$, $\mathbf{c}^T(\mathbf{x_1} - \mathbf{x}_2) = \alpha - \alpha = 0)$
+				\item $\mathbf{a}\in \mathbb{R}^n$ is perpendicular to $\mathcal{H}$ ($\forall \mathbf{x}_1, \mathbf{x}_2\in \mathcal{H}$, $\mathbf{a}^T(\mathbf{x_1} - \mathbf{x}_2) = \alpha - \alpha = 0)$
 			\end{itemize}
 			
 		\end{dfn}
@@ -171,7 +166,7 @@
 			\begin{array}{lcc}
 				& (\mathbf{a}^{i})^T \mathbf{x} \ge b_i, & i \in M_1\\
 				\mathbf{x} \in \mathbb{R}^n: & (\mathbf{a}^{i})^T \mathbf{x} \le b_i, & i \in M_2\\
-				& (\mathbf{a}^{i})^T \mathbf{x} = b_i, & i \in M_1\\
+				& (\mathbf{a}^{i})^T \mathbf{x} = b_i, & i \in M_3\\
 			\end{array}
 			\right\}
 			$
@@ -419,7 +414,7 @@
 		
 		
 		\begin{mdfn}[Basic and Nonbasic Variables]{mdfn:basicnonbasicvariables}{ }
-			Let $\mathcal{P}$ be a s.f. polyhedron. If $\mathbf{\hat{x}}$ is a basic soln. then $A\mathbf{\hat{x}} = \mathbf{b}$ and $\mathbf{\hat{x}} \ge \mathbf{0}$.\\ Label constraints $(\mathbf{a}^i)^T\mathbf{\hat{x}} = b_i$ by $i=1, \dots, m$ and constraints $\hat{x}_j \ge 0$, $j=1, \dots, n$, by $m+1, \dots, m+n$. Then $I(\mathbf{\hat{x}}) = \{1, \dots, m\} \cup \{m+j : \hat{x}_j \ge 0\}$.\\
+			Let $\mathcal{P}$ be a s.f. polyhedron. If $\mathbf{\hat{x}}$ is a basic soln. then $A\mathbf{\hat{x}} = \mathbf{b}$ and $\mathbf{\hat{x}} \ge \mathbf{0}$.\\ Label constraints $(\mathbf{a}^i)^T\mathbf{\hat{x}} = b_i$ by $i=1, \dots, m$ and constraints $\hat{x}_j \ge 0$, $j=1, \dots, n$, by $m+1, \dots, m+n$. Then $I(\mathbf{\hat{x}}) = \{1, \dots, m\} \cup \{m+j : \hat{x}_j = 0\}$.\\
 			$$\hat{B} = \{j\in \{1, \dots, n\} :\hat{x}_j \ne 0\} \text{ and } \hat{N} = \{j\in \{1, \dots, n\} :\hat{x}_j = 0\}$$
 			$A_{\hat{B}}\in \mathbb{R}^{m \times |\hat{B}|}$ is the submatrix of cols $A^j$ for $j\in \hat{B}$, def $A_{\hat{N}}$ similarly
 			\begin{itemize}
@@ -543,10 +538,10 @@
 				\item Calculate reduced costs $\overline{c}_j = c_j - \mathbf{c}_B^T(A_B)^{-1}A^j$ for all $j\in N$. 
 				\begin{enumerate}
 					\item If all $\overline{c}_j \ge 0$ the vertex is optimal. Stop.
-					\item If $\exists j^*\in N$ s.t. $\overline{c}_{j^*} < 0$, we cannot conclude about optimality of $\mathbf{\hat{x}}$. Choose $\mathbf{d}\in \mathbb{R}^n$ with $d_{j^*} = 1$, $d_j = 0$ for $j\in N\backslash\{j^*\}$, and $d_B = -(A_B)A_Nd_N\in \mathbb{R}^m$. Then $\mathbf{c}^T\mathbf{d} < 0$ so $\mathbf{d}$ is an improving direction.
+					\item If $\exists j^*\in N$ s.t. $\overline{c}_{j^*} < 0$, we cannot conclude about optimality of $\mathbf{\hat{x}}$. If multiple such $j^*$ exist choose the one with smallest $\overline{c}_{j^*}$. Choose $\mathbf{d}\in \mathbb{R}^n$ with $d_{j^*} = 1$, $d_j = 0$ for $j\in N\backslash\{j^*\}$, and $d_B = -(A_B)A_Nd_N\in \mathbb{R}^m$. Then $\mathbf{c}^T\mathbf{d} < 0$ so $\mathbf{d}$ is an improving direction.
 					\begin{enumerate}
 						\item If $d_B \ge \mathbf{0}$ termwise then stop. The problem is unbounded along direction $\mathbf{d}$
-						\item If $d_B < \mathbf{0}$ termwise then set $\lambda^* = \min_{j\in B: d_j < 0} -\hat{x}/d_j \ge 0$ and $k^*$ the associated $j\in B$. Set $\mathbf{\overline{x}} = \mathbf{\hat{x}} + \lambda^*\mathbf{d}$, $\hat{B} = (B\backslash \{k^*\}) \cup \{j^*\}$ and $ \overline{N} = (N \backslash\{j^*\}) \cup \{k^*\}$. Restart with $\mathbf{\overline{x}} = \mathbf{\hat{x}}, \overline{B} = B, \overline{N} = N$
+						\item If $d_B < \mathbf{0}$ termwise then set $\lambda^* = \min_{j\in B: d_j < 0} -\hat{x}_j/d_j \ge 0$ and $k^*$ the associated $j\in B$. Set $\mathbf{\overline{x}} = \mathbf{\hat{x}} + \lambda^*\mathbf{d}$, $\hat{B} = (B\backslash \{k^*\}) \cup \{j^*\}$ and $ \overline{N} = (N \backslash\{j^*\}) \cup \{k^*\}$. Restart with $\mathbf{\overline{x}} = \mathbf{\hat{x}}, \overline{B} = B, \overline{N} = N$
 					\end{enumerate}
 				\end{enumerate}
 			\end{enumerate}
@@ -565,10 +560,10 @@
 			\begin{itemize}
 				\item Define a new variable $z$ to represent the objective function, $z= f(\mathbf{x})$
 				\item Use the constraints to write the basic variables (the ones which are $\ne 0$ at the current vertex!) in terms of the nonbasic ones.
-				\item Decrease $z$ by increasing a nonbasic variable $\mathbf{x}_n$ with a negative coefficient. Increase $\mathbf{x}_n$ while keeping other nonbasic vars $=0$, the eqns for the basic variables bound how much this can be done.
+				\item Decrease $z$ by increasing the nonbasic variable $\mathbf{x}_n$ with the most negative coefficient. Increase $\mathbf{x}_n$ while keeping other nonbasic vars $=0$, the eqns for the basic variables bound how much this can be done.
 				\item Find the constraint $\mathbf{x}_b$ that binds the increase in $\mathbf{x}_n$ lowest - this is the \textbf{minimum ratio test}.
 				\item $\mathbf{x}_n$ is the \textbf{entering variable}, $\mathbf{x}_b$ is the \textbf{leaving}
-				\item Rearrange the binding constraint for $\mathbf{x}_n$ and substitute this eqn everywhere.
+				\item Rearrange the binding constraint for $\mathbf{x}_n$ and substitute this everywhere.
 			\end{itemize}  
 			
 		\end{mdfn}
@@ -609,7 +604,7 @@
 					z &= -2 &-x_1 &+ x_4 \\
 					x_3 &=3 & -3x_1 &+ (3/2)x_4  \\
 					x_2& =1 &+ 2x_1&-(1/2)x_4\\
-					x_5 &=4 &-+3x_1&-x_4
+					x_5 &=4 &+3x_1&-x_4
 				\end{array}$
 			}
 			
@@ -662,8 +657,8 @@
 			\begin{itemize}
 				\item By the previous box $(AUX)$ has a nonempty feasible region if $\mathbf{b} \ge \mathbf{0}$
 				\item Setting $\mathbf{\hat{x}} = \mathbf{0}$ and $\mathbf{\hat{a}} = \mathbf{b}$ gives a starting vertex for simplex.
-				\item If the optimal value of $(AUX)$ is positive, the original problem is infeasible
-				\item If the optimal value of $(AUX)$ is zero, any vertex associated to that value is feasible for the original LPP so can be used to initialise the simplex method for it
+				\item If $(AUX)$ has positive optimal value the initial problem is infeasible
+				\item If the optimal value of $(AUX)$ is zero, any vertex associated to that value is feasible for the original LPP so can be used as a start for Phase 2
 			\end{itemize}
 			
 		\end{dfn}
@@ -677,7 +672,7 @@
 				\item If $(AUX)$ has optimal value $0$ then make sure to drive all artificial variables from the basis. Then:
 				\begin{itemize}
 					\item Remove the Phase 1 Row 0, replace with original objective function
-					\item Ensure this new dictionary is in proper form (no basic variables in Row 0!)
+					\item Ensure the dictionary is in proper form (no basic variables in Row 0!)
 				\end{itemize}
 			\end{itemize}
 			
@@ -721,6 +716,7 @@
 			\begin{itemize}
 				\item We call $\mathbf{x}\in \mathbb{R}^n$ and $\mathbf{y}\in \mathbb{R}^m$ \textbf{primal} and \textbf{dual} variables, resp.
 				\item \textbf{Primal-Dual Symmetry}: The dual of the dual is the primal. To prove, convert $(D)$ into std. form and take its dual.
+				\item \textit{Not from notes :/} : For a generic LPP $\min \{\mathbf{c}^T\mathbf{x}: A\mathbf{x} \ge \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$ the dual is $\max\{\mathbf{y}^T\mathbf{b} : A^T\mathbf{y} \le \mathbf{c}, \mathbf{y} \ge \mathbf{0}\}$
 			\end{itemize}
 			
 		\end{mdfn}
@@ -762,20 +758,14 @@
 				\item $\mathbf{x}\in \mathbb{R}^n$ is feasible for $(P)$ iff $b_i - (a^I)^T\mathbf{x} = 0$ for all $i$ and $\mathbf{x} \ge \mathbf{0}$
 				\item $\mathbf{y}\in \mathbb{R}^m$ is feasible for $(D)$ iff $c_j - (A^j)^T\mathbf{y} \ge 0$ for all $j$
 			\end{itemize}
-			Therefore, if $\mathbf{\overline{x}}$ and $\mathbf{\overline{y}}$ are feasible solns of $(P)$ and $(D)$, \textbf{they are optimal if and only if:}
+			Thus, if $\mathbf{\overline{x}}$, $\mathbf{\overline{y}}$ are feasible solns of $(P)$, $(D)$, \textbf{they are optimal iff:}
 			\begin{itemize}
 				\item $\overline{x}_j(c_j - (A^j)^T\mathbf{\overline{y}}) = 0$ for all $j$
 				\item $\overline{y}_i(b_i - (a^i)^T\mathbf{\overline{x}}) = 0$ for all $i$
 			\end{itemize}
-			Intuitively, this allows us to derive the best 'prices' $y_i$ for violating our constraints.\\
+			This allows us to derive the best 'prices' $y_i$ for violating our constraints.\\
 			$\implies$ proved by using strong duality for $\mathbf{c}^T\mathbf{\overline{x}} - \mathbf{b}^T\mathbf{\overline{y}}$, using $A\mathbf{\overline{x}} = \mathbf{b}$ for $\mathbf{\overline{x}}^T(c-A^T\mathbf{\overline{y}}) = 0$, which gives that $\overline{x}_j(c_j - (A^j)^T\mathbf{\overline{y}}) = 0$ for all $j$. Since $A\mathbf{\overline{x}} = \mathbf{b}$, $b_i - (a^i)^T\mathbf{\overline{x}} = 0$ for all $i$.\\
-			$\impliedby$ proved by using that if $\overline{x}_j(c_j - (A^j)^T\mathbf{\overline{y}}) = 0$, $\mathbf{c}^T\mathbf{\overline{x}} = \mathbf{\overline{x}}^TA^T\mathbf{\overline{y}}$m so $\mathbf{c}^T\mathbf{\overline{x}} = \mathbf{b}^T\mathbf{\overline{y}}$, then apply Weak Duality.
-			
-		\end{thm}
-		
-		
-		\begin{thm}[Economic Interpretation Of The Dual]{thm:economicdual}{ }
-			Diet example - person wants the cheapest diet that satisfies their nutritional values. An entrepreneur wants to sell supplements. The 'fair prices' - where the entrepreneur maximises revenue and the customer is incentivised to buy from the entrepreneur rather than get food, are given by the solutions to the dual (where the primal is the customer buying the cheapest diet which meets their needs). By comparing the prices for each supplement to the price of obtaining those nutrients from each foodstuff, we see exactly the complementary slackness conditions.
+			$\impliedby$ proved by using that if $\overline{x}_j(c_j - (A^j)^T\mathbf{\overline{y}}) = 0$, $\mathbf{c}^T\mathbf{\overline{x}} = \mathbf{\overline{x}}^TA^T\mathbf{\overline{y}}$ so $\mathbf{c}^T\mathbf{\overline{x}} = \mathbf{b}^T\mathbf{\overline{y}}$, then apply Weak Duality.
 			
 		\end{thm}
 		
@@ -803,7 +793,7 @@
 			Given a dictionary $z =\hat{z} + \sum_{j\in N}\overline{c}_j x_j$ with $x_i =\hat{x}_i + \sum_{j\in N} \overline{a}_{ij}x_j, \; i\in B$, do the following:
 			\begin{enumerate}[label=(\arabic*)]
 				\item Choose $p\in B$ such that the \textbf{leaving variable} $\hat{x}_p < 0$ has the most negative value
-				\item Choose $q\in N$ which minimises $\overline{c}_q/\overline{a}_{pq}$ (the minimum ratio test), so $\mathbf{x}_q$ is the \textbf{entering variable}
+				\item Choose $q\in N$ which minimises $\overline{c}_q/\overline{a}_{pq}$ for $a_{pq}$ (the minimum ratio test), so $\mathbf{x}_q$ is the \textbf{entering variable}
 				\item Move $x_q$ to the LHS and $x_p$ to the RHS of the row for which $x_p$ is the basic variable. Substitute this expression for $x_q$ everywhere
 				\item Repeat until all basic variables are nonnegative
 			\end{enumerate}
@@ -879,7 +869,7 @@
 			There are two cases for changes in $\mathbf{c}$: one for changes in the coeff of a basic variable, and one for changes in the coeff of a nonbasic variable:
 			\begin{itemize}
 				\item If $j\in N$ and $c_j$ is replaced by $c_j + \delta$, only the reduced cost $\overline{c}_j$ is affected, so the current dictionary remains optimal iff $\delta \ge -\overline{c}_j$
-				\item If $j\in B$ and $c_j$ is replaced by $c_j + \delta$, and $x_j$ is the basic variable in Row $\ell$ of the dictionary, the current dictionary remains optimal iff $\delta(e^\ell)^T(A_B)^{-1}A^k \le \overline{c}_j$ for all $k\in N$. The new objective function value is given by $z^*(\delta) = z^* + \delta(e^\ell)^T(A_B)^{-1}\mathbf{b}$
+				\item If $j\in B$ and $c_j$ is replaced by $c_j + \delta$, and $x_j$ is the basic variable in Row $\ell$ of the dictionary, the current dictionary remains optimal iff $\delta(e^\ell)^T(A_B)^{-1}A^k \le \overline{c}_k$ for all $k\in N$. The new objective function value is given by $z^*(\delta) = z^* + \delta(e^\ell)^T(A_B)^{-1}\mathbf{b}$
 			\end{itemize}
 			In either case, if we pick a $\delta^*\in \mathbb{R}$ which does not satisfy the given equalities, we reoptimise with primal simplex since the updated dictionary is primal feasible but dual infeasible.\\
 			However, if we simultaneously pick $\mathbf{b}'\in \mathbb{R}^m$, $\mathbf{c}'\in \mathbb{R}^n$, and $\delta^*\in \mathbb{R}$ s.t. replacing $\mathbf{b}/\mathbf{c}$ by $\mathbf{b}+\delta^*\mathbf{b}'/\mathbf{c} + \delta^*\mathbf{c}'$ simultaneously means we lose primal and dual feasibility simultaneously, we may have to reoptimise from scratch.
@@ -907,10 +897,10 @@
 			We divide into two cases: a new equality constraint and a new inequality constraint:
 			\begin{itemize}
 				\item Add an equality constraint $(a^{m+1})^T\mathbf{x} = b_{m+1}$. If $\mathbf{x}^*$ remains feasible we remain optimal. If not, the modified problem may not even be feasible. We also need to add a new basic variable, and the new $\tilde{A}$ may not even have full row rank. We also cannot maintain dual b.f. so need to reoptimise from scratch
-				\item Add an inequality constraint $(a^{m+1})^T\mathbf{x} \le b_{m+1}$: If $x^*$ remains feasible we remain optimal. If not, convert to standard form with a slack variable $x_{n+1}$. Set $\mathbf{\hat{x}}\in \mathbb{R}^{n+1} = \mathbf{x}^*$ with $\mathbf{\hat{x}}_{n+1} = b_{m+1} - (a^{m+1})^T\mathbf{x}^*$. Define $\tilde{A} = \begin{psmallmatrix*}[cc]
+				\item Add an inequality constraint $(a^{m+1})^T\mathbf{x} \le b_{m+1}$: If $x^*$ remains feasible we remain optimal. If not, convert to standard form with a slack variable $x_{n+1}$. Set $\mathbf{\hat{x}}\in \mathbb{R}^{n+1} = \mathbf{x}^*$ with $\mathbf{\hat{x}}_{n+1} = b_{m+1} - (a^{m+1})^T\mathbf{x}^*$. Define $\tilde{A} = \begin{psmallmatrix*}
 					A & \mathbf{0}\\
 					(a^{m+1})^T & 1
-				\end{psmallmatrix*}$, $\mathbf{\tilde{b}} = \binom{\mathbf{b}}{b_{m+1}}$, $\mathbf{\tilde{c}} = \binom{\mathbf{c}}{0}$. Then:
+				\end{psmallmatrix*}$, $\mathbf{\tilde{b}} = \binom{\mathbf{b}}{b_{m+1}}$, $\mathbf{\tilde{c}} = \binom{\mathbf{c}}{0}$. Then:	
 				\begin{itemize}
 					\item $\tilde{A}$ has full row rank
 					\item $\mathbf{\hat{x}}$ is a basic soln to the modified primal
