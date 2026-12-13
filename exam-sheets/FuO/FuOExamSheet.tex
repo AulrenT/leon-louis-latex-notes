@@ -334,6 +334,16 @@
 			\end{proof}
 			
 		\end{thm}
+		
+		
+		
+		\begin{lma}[The Farkas Lemma]{lma:farkas}{ }
+			Consider a polyhedron in standard form $\mathcal{P}$. $\mathcal{P} \ne \emptyset$ if and only if there does not exist $\mathbf{\hat{y}}\in \mathbb{R}^m$ such that $A^T\mathbf{\hat{y}} \le \mathbf{0}$ and $\mathbf{b}^T\mathbf{\hat{y}} > 0$.\\
+			To prove, use $(P) \min\{\mathbf{0}^T \mathbf{x} : A\mathbf{x} = \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$ and $(D) \max\{\mathbf{b}^T\mathbf{y} : A^T\mathbf{y} \le \mathbf{0}\}$. Then we always have dual feasibility with $\mathbf{\overline{y}} = \mathbf{0}$ and $z^*_D = 0$, so the primal is either feasible (with $z^* = 0$)or infeasible.\\
+			To prove $\implies$, use contradiction: If $\mathcal{P} \ne \emptyset$ it would have $z^* = 0$ and every feasible soln would be optimal, so $z_D^* = 0$. If such a $\mathbf{\hat{y}}$ existed it would be feasible for $(D)$, but by weak duality we would get that $0 < \mathbf{b}^T\mathbf{\hat{y}} \le z^* = 0$!\\
+			To prove $\impliedby$: If no such $\mathbf{\hat{y}}$ exists, $z_D^* = 0$ since $\mathbf{\overline{y}} = \mathbf{0}$ is feasible for $(D)$ so $z^*_D \ge 0$. Then if $\mathcal{P} = \emptyset$, ie $(P)$ is infeasible, we violate the duality relations since if $(P)$ is infeasible $(D)$ must be infeasible or unbounded.
+			
+		\end{lma}
 
 
 
@@ -514,7 +524,7 @@
 		
 		
 		
-		
+\newcolumn
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% THE SIMPLEX METHOD %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -630,6 +640,7 @@
 		\end{rem}
 		
 		
+	\newcolumn
 	{\tiny\textbf{\underline{Two-Phase}}}
 		
 		
@@ -674,6 +685,7 @@
 		\end{thm}
 
 
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DUALITY %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -693,22 +705,21 @@
 		
 		
 		\begin{thm}[Relating To Linear Programming]{thm:relatingrelaxingtolpps}{ }
-			Consider a standard form LPP $\{\min \mathbf{c}^T\mathbf{x} : A\mathbf{x} = \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$. Note that $A\mathbf{x} = \mathbf{b} \iff b_i - (\mathbf{a}_i)^T\mathbf{x} = 0$ for all $i$, so the value of $b_i - (\mathbf{a}_i)^T\mathbf{x}$ is the violation of the $i$-th equality constraint for any $i$. \\
+			Consider a standard form LPP $\min \{\mathbf{c}^T\mathbf{x} : A\mathbf{x} = \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$. Note that $A\mathbf{x} = \mathbf{b} \iff b_i - (\mathbf{a}_i)^T\mathbf{x} = 0$ for all $i$, so the value of $b_i - (\mathbf{a}_i)^T\mathbf{x}$ is the violation of the $i$-th equality constraint for any $i$. \\
 			The idea is to allow the violation of equality constraints, but assign a unit price $y_i$ to the violation of each $i-$th constraint. Then the total violation cost is $\sum_{i=1}^{m}y_i(b_i - (\mathbf{a}_i)^T\mathbf{x}) = \mathbf{y}^T(\mathbf{b} - A\mathbf{x})$.\\
-			The \textbf{Lagrangian relaxation} $(D(y))$ is obtained by removing the equality constraints $A\mathbf{x} = \mathbf{y}$ from $(P)$ and adding $\mathbf{y}^T(\mathbf{b} - A\mathbf{x})$ to the objective function.\\
-			Then $(D(y)) \min\{\mathbf{c}^T\mathbf{y} + \mathbf{y}^T(\mathbf{b} - A\mathbf{x}) : \mathbf{x} \ge 0\}$ is an LPP, any for any $\mathbf{y}\in \mathbb{R}^n$, $(D(y))$ is a relaxation of $(P)$, so $z^*(y) \le z^*$. Additionally, $z^*(y) = \mathbf{b}^T\mathbf{y}$ if $\mathbf{c} - A^T\mathbf{y} \ge \mathbf{0}$, and $= \infty$ otherwise.
+			The \textbf{Lagrangian relaxation} $(D(y))$ is obtained by removing the $A\mathbf{x} = \mathbf{y}$ constraints from $(P)$ and adding $\mathbf{y}^T(\mathbf{b} - A\mathbf{x})$ to the objective function.\\
+			Then $(D(y)) \min\{\mathbf{c}^T\mathbf{x} + \mathbf{y}^T(\mathbf{b} - A\mathbf{x}) : \mathbf{x} \ge 0\}$ is an LPP. For any $\mathbf{y}\in \mathbb{R}^n$, $(D(y))$ is a relaxation of $(P)$, so $z^*(y) \le z^*$. Additionally, $z^*(y) = \mathbf{b}^T\mathbf{y}$ if $\mathbf{c} - A^T\mathbf{y} \ge \mathbf{0}$, and $= \infty$ otherwise.
 			
 		\end{thm}
 		
 		
 		\begin{mdfn}[The Dual Problem]{mdfn:dualproblem}{ }
-			Stems from the above - we look for the best (ie largest) lower bound on $z^*$. Finding this is the \textbf{dual problem}
+			Stems from the above - we look for the best (ie largest) lower bound on $z^*$. Finding this is the \textbf{dual problem}, the LPP
 			\begin{displaymath}
-				(D) \; \; \max\{\mathbf{b}^T\mathbf{y}: \mathbf{c} - A^T\mathbf{y} \ge 0\} = \min\{\mathbf{b}^T\mathbf{y}: A^T\mathbf{y} \le \mathbf{c}\}
+				(D) \; \; \max\{\mathbf{b}^T\mathbf{y}: \mathbf{c} - A^T\mathbf{y} \ge 0\} = \max\{\mathbf{b}^T\mathbf{y}: A^T\mathbf{y} \le \mathbf{c}\}
 			\end{displaymath}
 			\begin{itemize}
 				\item We call $\mathbf{x}\in \mathbb{R}^n$ and $\mathbf{y}\in \mathbb{R}^m$ \textbf{primal} and \textbf{dual} variables, resp.
-				\item $(D)$ is an LPP
 				\item \textbf{Primal-Dual Symmetry}: The dual of the dual is the primal. To prove, convert $(D)$ into std. form and take its dual.
 			\end{itemize}
 			
@@ -733,14 +744,15 @@
 		
 		\begin{rem}[Primal-Dual Relations]{rem:primaldualrelations}{ }
 			\begin{itemize}
-				\item By Strong Duality and symmetry, if $(P)/(D)$ has finite optimal value so does the other
-				\item By Weak Duality and symmetry, if $(P)/(D)$ is unbounded the other is infeasible
+				\item By SD \& symmetry, if $(P)/(D)$ has finite optimal value so does the other
+				\item By WD \& symmetry, if $(P)/(D)$ is unbounded the other is infeasible
 				\item It is possible for both to be infeasible 
 			\end{itemize}
 			
 		\end{rem}
 		
 		
+	\newcolumn
 	{\tiny\textbf{\underline{Complementary Slackness}}}
 		
 		
@@ -768,6 +780,7 @@
 		\end{thm}
 		
 		
+	
 	{\tiny\textbf{\underline{Dual Simplex}}}
 		
 		
@@ -836,6 +849,7 @@
 		\end{xmp}
 		
 		
+	\newcolumn
 	{\tiny\textbf{\underline{Sensitivity Analysis \& Reoptimisation}}}
 	
 	
@@ -905,15 +919,6 @@
 			\end{itemize}
 			
 		\end{thm}
-		
-		
-		\begin{lma}[The Farkas Lemma]{lma:farkas}{ }
-			Consider a polyhedron in standard form $\mathcal{P}$. $\mathcal{P} \ne \emptyset$ if and only if there does not exist $\mathbf{\hat{y}}\in \mathbb{R}^m$ such that $A^T\mathbf{\hat{y}} \le \mathbf{0}$ and $\mathbf{b}^T\mathbf{\hat{y}} > 0$.\\
-			To prove, use $(P) \min\{\mathbf{0}^T \mathbf{x} : A\mathbf{x} = \mathbf{b}, \mathbf{x} \ge \mathbf{0}\}$ and $(D) \max\{\mathbf{b}^T\mathbf{y} : A^T\mathbf{y} \le \mathbf{0}\}$. Then we always have dual feasibility with $\mathbf{\overline{y}} = \mathbf{0}$ and $z^*_D = 0$, so the primal is either feasible (with $z^* = 0$)or infeasible.\\
-			To prove $\implies$, use contradiction: If $\mathcal{P} \ne \emptyset$ it would have $z^* = 0$ and every feasible soln would be optimal, so $z_D^* = 0$. If such a $\mathbf{\hat{y}}$ existed it would be feasible for $(D)$, but by weak duality we would get that $0 < \mathbf{b}^T\mathbf{\hat{y}} \le z^* = 0$!\\
-			To prove $\impliedby$: If no such $\mathbf{\hat{y}}$ exists, $z_D^* = 0$ since $\mathbf{\overline{y}} = \mathbf{0}$ is feasible for $(D)$ so $z^*_D \ge 0$. Then if $\mathcal{P} = \emptyset$, ie $(P)$ is infeasible, we violate the duality relations since if $(P)$ is infeasible $(D)$ must be infeasible or unbounded.
-			
-		\end{lma}
 		
 		
 \end{multicols*}
