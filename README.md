@@ -10,7 +10,7 @@ LaTeX exam sheets for all Level 10 and Level 11 UoE Maths exams that I took (bar
 <i> NB - These PDFs do not have sufficient margin for many printers and may be cropped, make sure to check/test your print margins </i>
 
 ### Level 11s
-<li> <b> Fundamentals of Optimisation </b> - <a href='exam-sheets/FuO/PDF/FuOExamSheet.pdf'>click here! </a> <i> Has all notes theory, rest WIP </i> </li>
+<li> <b> Fundamentals of Optimisation </b> - <a href='exam-sheets/FuO/PDF/FuOExamSheet.pdf'>click here! </a> </li>
 
 ### Honours Courses 
 <li> <b>Honours Complex Variables</b> - <a href="exam-sheets/HCov/PDF/HCovExamNotes.pdf">click here!</a> </li>
