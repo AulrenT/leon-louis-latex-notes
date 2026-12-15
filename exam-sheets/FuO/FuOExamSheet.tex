@@ -888,7 +888,7 @@
 		
 		
 		\begin{thm}[Adding A New Variable]{thm:newvariable}{ }
-			If we want to add a new variable $x_{n+1}\in \mathbb{R}$ with cost coeff $c_{n+1}\in \mathbb{R}$ and column $A^{n+1}\in \mathbb{R}^m$ in the coeff matrix. Setting $\tilde{x}_{n+1}=0$ means our old solution is a b.f. soln of the new primal. The new dual may or may not remain feasible with the new constraint. Simply continue with primal simplex after updating the dictionary. We remain optimal iff $\overline{c}_{n+1} = c_{n+1} = \mathbf{c}_B^T(A_B)^{-1}A^{n+1} \ge 0$.
+			If we want to add a new variable $x_{n+1}\in \mathbb{R}$ with cost coeff $c_{n+1}\in \mathbb{R}$ and column $A^{n+1}\in \mathbb{R}^m$ in the coeff matrix. Setting $\tilde{x}_{n+1}=0$ means our old solution is a b.f. soln of the new primal. The new dual may or may not remain feasible with the new constraint. Simply continue with primal simplex after updating the dictionary. We remain optimal iff $\overline{c}_{n+1} = c_{n+1} - \mathbf{c}_B^T(A_B)^{-1}A^{n+1} \ge 0$.
 			
 		\end{thm}
 		

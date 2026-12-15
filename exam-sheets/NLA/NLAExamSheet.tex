@@ -46,7 +46,7 @@
 		\begin{rem}[Notation/Assumptions]{rem:notass}{ }
 			\begin{itemize}
 				\item $\mathbf{x}, \mathbf{y}$, etc. $\in \mathbb{R}^n$ unless otherwise said or clear from context
-				\item Same goes for $A, W$, etc. $\in \mathbb{R}^{n \times n}$
+				\item Same goes for $\mathbf{A}, \mathbf{W}$, etc. $\in \mathbb{R}^{n \times n}$
 				\item $\mathbf{e}_i$ is the unit vector for the $i$-th dimension
 			\end{itemize}
 			
@@ -69,12 +69,12 @@
 		
 		\begin{dfn}[Matrix Properties]{dfn:matrixproperties}{ }
 			\begin{itemize}
-				\item $\rank(A)$ = no. of non-zero rows when $A$ in row-ech form = no. of lin-ind rows of $A$ = no. of lin-ind cols of $A$
-				\item $A$ is \textbf{orthogonal} if $A^TA = I$, equivalently the col.s of $\mathbf{A}$ are orthonormal
-				\item $A$ is \textbf{diagonalisable} if it can be written in form $A = S^{-1}DS$ where the cols of $S$ are the eigvecs of $A$ and $D$ is diagonal with entries the eigvals of $A$ (in same order as eigvecs).
-				\item $A$ is \textbf{orthogonally diagonalisable} if it can be diaged with $S$ orthog. In this case the eigvecs of $A$ form an orthonorm basis of $\mathbb{R}^n$ and the eigvals + eigvecs are real
-				\item $A$ is \textbf{singular} if it has zero determinant
-				\item $P\in \mathbb{R}^{n \times n}$ is a \textbf{permutation matrix} if every row and column has exactly $1$ one and $n-1$ zeros. Doing $PA$ (left multiplying by $P$) permutes the rows of $A$, doing $AP$ (right multiplying) permutes the columns. $P^TP = I$
+				\item The no. of non-zero rows when $\mathbf{A}$ in row-ech form equals $\rank(\mathbf{A})$
+				\item $\mathbf{A}$ is \textbf{orthogonal} if $\mathbf{A}^TA = I$, equivalently the col.s of $\mathbf{A}$ are orthonormal
+				\item $\mathbf{A}$ is \textbf{diagonalisable} iff it has $n$ lin-ind. eigvecs. Such an $\mathbf{A}$ can be written $\mathbf{A} = \mathbf{S}^{-1}\mathbf{DS}$ where the cols of $S$ are the eigvecs of $\mathbf{A}$ and $\mathbf{A}$ is diagonal with entries the eigvals of $\mathbf{A}$ (in same order as eigvecs).
+				\item $\mathbf{A}$ is \textbf{orthogonally diagonalisable} if it can be diaged with $S$ orthog. Here the eigvecs of $\mathbf{A}$ form an orthonorm basis of $\mathbb{R}^n$ and the eigvals/vecs are real
+				\item $\mathbf{A}$ is \textbf{singular} if it has zero determinant iff it is noninvertible
+				\item $P\in \mathbb{R}^{n \times n}$ is a \textbf{permutation matrix} if every row and column has exactly $1$ one and $n-1$ zeros. Doing $\mathbf{PA}$ (left multiplying by $P$) permutes the rows of $\mathbf{A}$, doing $\mathbf{AP}$ (right multiplying) permutes the columns. $\mathbf{P}^T\mathbf{P} = \mathbf{I}$
 			\end{itemize}
 			
 		\end{dfn}
@@ -83,11 +83,11 @@
 		\begin{thm}[Standard Theorems]{thm:stdthms}{ }
 			\begin{itemize}
 				\item \textbf{Cauchy-Schwarz:} $|\mathbf{x} \cdot \mathbf{y}| \le \lVert \mathbf{x}\rVert_2 \lVert \mathbf{y}\rVert_2$
-				\item TFAE: `$A\mathbf{x} = \mathbf{0}$ iff $\mathbf{x} = \mathbf{0}$' and `$\rank(A) = n$'
-				\item $\det(AB) = \det(A)\det(B)$
+				\item TFAE: `$\mathbf{Ax} = \mathbf{0}$ iff $\mathbf{x} = \mathbf{0}$' and `$\mathbf{A}$ is full rank'
+				\item $\det(\mathbf{AB}) = \det(\mathbf{A})\det(\mathbf{B})$
 				\item The columns of an orthogonal matrix form an orthonormal set (all cols have norm $=1$ and are orthog)
-				\item $A$ is diagable iff it has $n$ lin-ind eigvecs
-				\item If $A$ is symmetric then it is orthogonally diagable
+				\item $\mathbf{A}$ is diagable iff it has $n$ lin-ind eigvecs
+				\item If $\mathbf{A}$ is symmetric then it is orthogonally diagable
 				\item The product of orthogonal matrices is orthogonal
 				\item Orthogonal $\mathbf{Q}$ have that $\lVert \mathbf{Qy}\rVert_2 = \lVert \mathbf{y}\rVert_2$ for all $\mathbf{y}$
 			\end{itemize}
@@ -96,19 +96,19 @@
 		
 		\begin{thm}[Matrix Cookbook Laws]{thm:matcalclaws}{ }
 			\begin{itemize}
-				\item $(AB)_{ij} =$ the $i^{th}$ row of $A$ dotted with the $j^{th}$ col of $B$
+				\item $(\mathbf{AB})_{ij} =$ the $i^{th}$ row of $\mathbf{A}$ dotted with the $j^{th}$ col of $\mathbf{B}$
 				\item Mat-mul is distributive but \textbf{not} commutative
 			\end{itemize}
 			\sbsadapt{
 			\begin{itemize}
-				\item $(AB)^T = B^TA^T$
-				\item $(A\mathbf{x})^T = \mathbf{x}^TA^T$
-				\item $(A + B)^T = A^T + B^T$
+				\item $(\mathbf{AB})^T = \mathbf{B}^T\mathbf{A}^T$
+				\item $(\mathbf{Ax})^T = \mathbf{x}^T\mathbf{A}^T$
+				\item $(\mathbf{A} + \mathbf{B})^T = \mathbf{A}^T + \mathbf{B}^T$
 			\end{itemize}
 			}
 			{
 			\begin{itemize}
-				\item $(AB)^{-1} = B^{-1}A^{-1}$ 
+				\item $(\mathbf{AB})^{-1} = \mathbf{B}^{-1}\mathbf{A}^{-1}$ 
 			\end{itemize}
 			}
 				
@@ -147,11 +147,15 @@
 				\item $\lVert \alpha\mathbf{x}\rVert = |\alpha| \lVert \mathbf{x}\rVert \; \forall \; \alpha\in \mathbb{R}$
 				\item $\lVert \mathbf{x} + \mathbf{y}\rVert \le \lVert \mathbf{x}\rVert + \lVert \mathbf{y}\rVert$
 			\end{itemize}
-			For $A\in \mathbb{R}^{m \times n}$ the \textbf{induced $\mathbf{p}$-norm} is $\lVert A\rVert_p := \max_{\mathbf{x \ne 0}} \frac{\lVert A\mathbf{x}\rVert_p}{\lVert \mathbf{x}\rVert_p}$. Intuitively, how much applying $A$ to a vector can change the size of the vector.
+			For $\mathbf{A}\in \mathbb{R}^{m \times n}$ the \textbf{induced $\mathbf{p}$-norm} is $\lVert \mathbf{A}\rVert_p := \max_{\mathbf{x \ne 0}} \frac{\lVert \mathbf{Ax}\rVert_p}{\lVert \mathbf{x}\rVert_p}$. Intuitively, how much applying $\mathbf{A}$ to a vector can change the size of the vector.
 			\begin{itemize}
-				\item $\lVert A\rVert_\infty = \max_{1 \le i \le m} \sum^{n}_{j=1} |a_{ij}|$ (maximum row sum)
-				\item $\lVert A\rVert_1 = \max_{1 \le j \le n} \sum^{m}_{i=1} |a_{ij}|$ (maximum col sum)
-				\item $\lVert A\rVert_2 = \sqrt{\rho(A^TA)} = \sqrt{\max\{|\lambda| : \lambda \text{ an eigval of} A^TA\}}$
+				\item $\lVert \mathbf{A}\rVert_\infty = \max_{1 \le i \le m} \sum^{n}_{j=1} |a_{ij}|$ (maximum row sum)
+				\item $\lVert \mathbf{A}\rVert_1 = \max_{1 \le j \le n} \sum^{m}_{i=1} |a_{ij}|$ (maximum col sum)
+				\item $\lVert \mathbf{A}\rVert_2 = \sqrt{\rho(\mathbf{A}^T\mathbf{A})} = \sqrt{\max\{|\lambda| : \lambda \text{ an eigval of} \mathbf{A}^T\mathbf{A}\}}$
+				\item $\lVert \mathbf{Ay}\rVert_p \le \lVert \mathbf{A}\rVert_p \lVert \mathbf{y}\rVert_p$ for $y\in \mathbb{R}^n, \mathbf{A}\in \mathbb{R}^{n \times n}$
+				\item $\lVert \mathbf{AB}\rVert_p \le \lVert \mathbf{A}\rVert_p \lVert \mathbf{B}\rVert_p$ for $\mathbf{A}, \mathbf{B}\in \mathbb{R}^{n \times n}$
+				\item $\lVert \mathbf{A}^k\rVert_p \le \lVert \mathbf{A}\rVert_p^k$ for $\mathbf{A}\in \mathbb{R}^{n \times n}, k\in \mathbb{N}$ 
+				\item If $\mathbf{A}\in \mathbb{R}^{n \times n}$ has $\lVert \mathbf{A}\rVert_p < 1$, all eigvals of $\mathbf{A}$ have $|\lambda| < 1$.
 			\end{itemize}
 			
 		\end{mdfn}
@@ -165,13 +169,16 @@
 {\footnotesize \textbf{\underline{Systems Of Linear Equations}}}
 		
 		\begin{rem}[Setup]{rem:setup}{ }
-			Want to solve $A\mathbf{x} = \mathbf{b}$ for $A\in \mathbb{R}^{n \times n}$ invertible, $b\in \mathbb{R}^n$. Uniquely solved by $\mathbf{x} = A^{-1}\mathbf{b}$ but computing $A^{-1}$ is slow and unstable.\\
-			Core idea is factorising $A=MN$, solving $M\mathbf{y} = \mathbf{b}$ then solving $N\mathbf{x} = \mathbf{y}$, with $M, N$ matrices s.t. the system is easier to solve.
+			Want to solve $\mathbf{Ax} = \mathbf{b}$ for $\mathbf{A}\in \mathbb{R}^{n \times n}$ invertible, $b\in \mathbb{R}^n$. Uniquely solved by $\mathbf{x} = \mathbf{A}^{-1}\mathbf{b}$ but computing $\mathbf{A}^{-1}$ is slow and unstable.\\
+			Core idea is factorising $\mathbf{A}=\mathbf{MN}$, solving $\mathbf{My} = \mathbf{b}$ then solving $\mathbf{Nx} = \mathbf{y}$, with $\mathbf{M}, \mathbf{N}$ matrices s.t. the system is easier to solve.
 			
 		\end{rem}
 		
 		
 		\begin{thm}[The Max Algorithm]{thm:maxalgorithm}{ }
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{Max:} Input: $\mathbf{z}\in \mathbb{R}^n$. Output: $i$ with $z_i = \max_{j=1, \dots, m} |z_j|$:
 			\begin{enumerate}[label=\arabic*.]
 				\item Initialise $i=1$, $\max = |z_1|$
@@ -185,17 +192,20 @@
 					\end{enumerate}
 				\end{enumerate}
 			\end{enumerate}
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			Assuming unit cost per comparison this algorithm has $C(n) = n-1 = \mathcal{O}(n)$
 			
 		\end{thm}
 		
 		
 		\begin{dfn}[Backwards Stability]{dfn:backwardsstability}{ }
-		An algorithm to solve $A\mathbf{x} = \mathbf{b}$ is \textbf{backwards stable} if the computed solution $\mathbf{\hat{x}}$ satisfies 
+		An alg to solve $\mathbf{Ax} = \mathbf{b}$ is \textbf{backwards stable} if the computed soln $\mathbf{\hat{x}}$ satisfies 
 		\begin{displaymath}
-			(A + \Delta A)\mathbf{\hat{x}} = \mathbf{b} + \Delta\mathbf{b}
+			(\mathbf{A} + \Delta \mathbf{A})\mathbf{\hat{x}} = \mathbf{b} + \Delta\mathbf{b}
 		\end{displaymath}
-		With, for $\alpha(n)$ a constant ind. of $A, \mathbf{b}, \epsilon_m$, $\frac{\lVert \Delta A\rVert_p}{\lVert A\rVert_p} + \frac{\lVert \Delta \mathbf{b}\rVert_p}{\lVert \mathbf{b}\rVert_p} \le \alpha \epsilon_m$.\\
+		With, for $\alpha(n)$ a constant ind. of $\mathbf{A}, \mathbf{b}, \epsilon_m$, $\frac{\lVert \Delta \mathbf{A}\rVert_p}{\lVert \mathbf{A}\rVert_p} + \frac{\lVert \Delta \mathbf{b}\rVert_p}{\lVert \mathbf{b}\rVert_p} \le \alpha \epsilon_m$.\\
 		Intuitively - if the computed solution can be viewed as the exact solution to a very similar system of equations.
 		
 		\end{dfn}
@@ -205,22 +215,25 @@
 		
 		
 		\begin{dfn}[LU Factorisation]{dfn:lufactorisation}{ }
-			For $A\in \mathbb{R}^{n \times n}$ an \textbf{LU factorisation} is $A = LU$, so we can solve $A\mathbf{x} = \mathbf{b}$ by solving $L\mathbf{y} = \mathbf{b}$ then $U\mathbf{x} = \mathbf{y}$. $L\in \mathbb{R}^{n \times n}$ is unit (all diagonal entries $=1$) lower triangular and $U\in \mathbb{R}^{n \times n}$ is non-singular upper triangular.
+			For $\mathbf{A}\in \mathbb{R}^{n \times n}$ an \textbf{LU factorisation} is $\mathbf{A} = \mathbf{LU}$, so we can solve $\mathbf{Ax} = \mathbf{b}$ by solving $\mathbf{Ly} = \mathbf{b}$ then $\mathbf{Ux} = \mathbf{y}$. $\mathbf{L}\in \mathbb{R}^{n \times n}$ is unit (all diagonal entries $=1$) lower triangular and $\mathbf{U}\in \mathbb{R}^{n \times n}$ is non-singular upper triangular.
 			
 			\begin{itemize}
-				\item If $L$ unit lower-triang with nonzero entries below the diagonal only in col. $k$, then $L^{-1}$ is also unit lower-triang. with nonzero entries below the diagonal only in col. $k$, and $(L^{-1})_{ik} = -L_{ik}$ for $i > k$.
-				\item For $A, B\in \mathbb{R}^{n \times n}$ unit lower-triang. where $A$ has non-zero entries below the diag only in col.s $1$ to $k$ and $B$ only in col.s $k+1$ to $n$; $AB$ is unit lower-triang.. with $(AB)_{ij} = A_{ij}$ for $j \le k$ and $=B_{ij}$ for $j \ge k +1$.
-				\item Think Gaussian elimination - matrix $L_k$ is the elementary row operation of subtracting multiples of row $k$ from rows below so is lower-triang.
-				\item An LU fac. of $A$ exists and is unique if $A$ is non-singular and can be put into row-echelon form without row swaps.
+				\item If $\mathbf{L}$ unit lower-triang with nonzero entries below the diagonal only in col. $k$, then $\mathbf{L}^{-1}$ is also unit lower-triang. with nonzero entries below the diagonal only in col. $k$, and $(\mathbf{L}^{-1})_{ik} = -\mathbf{L}_{ik}$ for $i > k$.
+				\item For $\mathbf{A}, \mathbf{B}\in \mathbb{R}^{n \times n}$ unit lower-triang. where $\mathbf{A}$ has non-zero entries below the diag only in col.s $1$ to $k$ and $\mathbf{B}$ only in col.s $k+1$ to $n$; $\mathbf{AB}$ is unit lower-triang.. with $(\mathbf{AB})_{ij} = \mathbf{A}_{ij}$ for $j \le k$ and $=\mathbf{B}_{ij}$ for $j \ge k +1$.
+				\item Think Gaussian elimination - matrix $\mathbf{L}_k$ is the elementary row operation of subtracting multiples of row $k$ from rows below so is lower-triang.
+				\item An LU fac. of $\mathbf{A}$ exists and is unique if $\mathbf{A}$ is non-singular and can be put into row-echelon form without row swaps.
 			\end{itemize}
 			
 		\end{dfn}
 		
 		
 		\begin{thm}[LU Algorithms]{thm:lualgorithms}{ }
-			\textbf{LU Factorisation:} Input: $A\in \mathbb{R}^{n \times n}$. Output: $L, U$ with $A = LU$
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
+			\textbf{LU Factorisation:} Input: $\mathbf{A}\in \mathbb{R}^{n \times n}$. Output: $\mathbf{L}, \mathbf{U}$ with $\mathbf{A} = \mathbf{LU}$
 			\begin{enumerate}[label=\arabic*.]
-				\item Initialise $L = I$ and $U=A$
+				\item Initialise $\mathbf{L} = I$ and $\mathbf{U}=\mathbf{A}$
 				\item \textbf{for} $k = 1, \dots, n-1$ \textbf{do}: 
 				\begin{enumerate}[label=\arabic*.]
 					\addtocounter{enumii}{\value{enumi}}
@@ -236,7 +249,7 @@
 			This algorithm has cost $C(n) = (2/3)n^3 + (1/2)n^2 - (7/6)n = \mathcal{O}(n^3)$
 			\vspace{2pt}
 			\hrule
-			\textbf{Back Substitution:} Inputs: $U\in \mathbb{R}^{n \times n}$ nonsingular \& upper-triang; $\mathbf{y}\in \mathbb{R}^n$. Output: $\mathbf{x}\in \mathbb{R}^n$ with $U\mathbf{x} = \mathbf{y}$:
+			\textbf{Back Substitution:} Inputs: $\mathbf{U}\in \mathbb{R}^{n \times n}$ nonsingular \& upper-triang; $\mathbf{y}\in \mathbb{R}^n$. Output: $\mathbf{x}\in \mathbb{R}^n$ with $\mathbf{U}\mathbf{x} = \mathbf{y}$:
 			\begin{enumerate}[label=\arabic*.]
 				\item \textbf{for} $j = n, \dots, 1$ \textbf{do}:
 				\begin{enumerate}[label=\arabic*.]
@@ -247,7 +260,7 @@
 			This algorithm has cost $C(n) = n^2 = \mathcal{O}(n^2)$
 			\vspace{2pt}
 			\hrule
-			\textbf{Forward Substitution:} Inputs: $L\in \mathbb{R}^{n \times n}$ nonsingular \& lower-triang; $\mathbf{b}\in \mathbb{R}^n$. Output: $\mathbf{y}\in \mathbb{R}^n$ with $L\mathbf{y} = \mathbf{b}$:
+			\textbf{Forward Substitution:} Inputs: $\mathbf{L}\in \mathbb{R}^{n \times n}$ nonsingular \& lower-triang; $\mathbf{b}\in \mathbb{R}^n$. Output: $\mathbf{y}\in \mathbb{R}^n$ with $\mathbf{L}\mathbf{y} = \mathbf{b}$:
 			\begin{enumerate}[label=\arabic*.]
 				\item \textbf{for} $j = 1, \dots, n$ \textbf{do}:
 				\begin{enumerate}[label=\arabic*.]
@@ -264,16 +277,17 @@
 		
 		
 		\begin{thm}[Gaussian Elimination (basic)]{thm:gaussianelimination}{ }
-			\textbf{GE:} Inputs: $A\in \mathbb{R}^{n \times n}$; $\mathbf{b}\in \mathbb{R}^n$. Output: $\mathbf{x}\in \mathbb{R}^n$ with $A\mathbf{x} = \mathbf{b}$
+			\textbf{GE:} Inputs: $\mathbf{A}\in \mathbb{R}^{n \times n}$; $\mathbf{b}\in \mathbb{R}^n$. Output: $\mathbf{x}\in \mathbb{R}^n$ with $\mathbf{Ax} = \mathbf{b}$
 			\begin{enumerate}[label=\arabic*.]
-				\item Find an LU factorisation of $A$
-				\item Solve $L\mathbf{y} = \mathbf{b}$ using forward substitution
-				\item Solve $U\mathbf{x} = \mathbf{y}$ using back substitution
+				\item Find an LU factorisation of $\mathbf{A}$
+				\item Solve $\mathbf{L}\mathbf{y} = \mathbf{b}$ using forward substitution
+				\item Solve $\mathbf{U}\mathbf{x} = \mathbf{y}$ using back substitution
 			\end{enumerate}
+			This algorithm has cost $C(n) = (2/3)n^3 + (5/2)n^2 - (7/6)n = \mathcal{O}(n^3)$\\
 			\vspace{2pt}
 			\hrule
-			This algorithm has cost $C(n) = (2/3)n^3 + (5/2)n^2 - (7/6)n = \mathcal{O}(n^3)$\\
-			\textbf{Error Analysis:} Basic GE is very unstable (and not backward stable), ie if $A$ is ill-conditioned the computed solution will be very far from the exact one. For an example use the $2\times 2$ matrix with $10^{-20}$ in the top left and $1$ elsewhere.
+			\vspace{2pt}
+			\textbf{Error Analysis:} Basic GE is very unstable (and not backward stable), so if $\mathbf{A}$ is ill-conditioned the computed solution will be far from the truth. For an example use the $2\times 2$ matrix with $10^{-20}$ in the top left and $1$ elsewhere.
 			
 		\end{thm}
 		
@@ -282,12 +296,12 @@
 			Idea - use permutation matrices to avoid stability issues of standard GE. Conceptually, permute so that the next $|u_{kk}|$ is as big as possible so we don't divide by very small numbers. Two methods:
 			\begin{itemize}
 				\item GEPP - 'Partial Pivoting' - only swap rows when maximising $|u_{kk}|$
-				\item GECP - 'Complete Pivoting' - swap rows and columns when maximising $|u_{kk}|$
+				\item GECP - 'Complete Pivoting' - swap rows and cols when maximising $|u_{kk}|$
 			\end{itemize}
 			GEPP has much lower cost (because you only max in 1D not 2D) for a nearly-as-good result, so we don't bother with GECP normally. 
 			\hrule
 			\vspace{2pt}
-			\textbf{LU Factorisation: With PP (LUPP):} Input: $A\in \mathbb{R}^{n \times n}$. \\
+			\textbf{LU Factorisation: With PP (LUPP):} Input: $\mathbf{A}\in \mathbb{R}^{n \times n}$. \\
 			Outputs: $\textbf{L, U, P}\in \mathbb{R}^{n \times n}$ with $\textbf{PA} = \textbf{LU}$ with $\mathbf{L}$ unit-lower-triang, $\mathbf{U}$ non-sing upper-triang, $\mathbf{P}$ a permutation matrix.
 			\begin{enumerate}[label=\arabic*.]
 				\item Initialise $\mathbf{U} = \mathbf{A}$, $\mathbf{L} = \mathbf{P} = \mathbf{I}$
@@ -304,7 +318,7 @@
 					\end{enumerate}
 				\end{enumerate}
 			\end{enumerate}
-			This algorithm has cost $C_{LU}(n)$ + $n(n-1)/2$
+			This algorithm has cost $C(n)$ + $n(n-1)/2$
 			\vspace{2pt}
 			\hrule
 			\textbf{GEPP:} Inputs: $\mathbf{A}\in \mathbb{R}^{n \times n}$; $\mathbf{b}\in \mathbb{R}^n$. Output: $\mathbf{x}\in \mathbb{R}^n$ with $\mathbf{Ax} = \mathbf{b}$:
@@ -313,7 +327,7 @@
 				\item Solve $\mathbf{Ly} = \mathbf{Pb}$ using forward substitution
 				\item Solve $\mathbf{Ux} = \mathbf{y}$ using back substitution
 			\end{enumerate}
-			This algorithm has cost $C(n) = (2/3)n^3 + 3n^2-(5/3)n = \mathcal{O}(n^2)$
+			This algorithm has cost $C(n) = (2/3)n^3 + 3n^2-(5/3)n = \mathcal{O}(n^3)$
 			\vspace{2pt}
 			\hrule
 			Note that GECP involves finding the maximum of $(n-k+1)^2$ numbers for each $k$ so adds a non-negligible $\mathcal{O}(n^3)$ total comparisons.
@@ -326,7 +340,7 @@
 			\begin{displaymath}
 				(\mathbf{A} + \Delta \mathbf{A})\mathbf{\hat{x}} = \mathbf{b}
 			\end{displaymath}
-			where with $p(n)$ a cubic polynomial, $\lVert \Delta\mathbf{A}\rVert_{\infty} \le p(n)2^{n-1}\epsilon_m\lVert \mathbf{A}\rVert+{\infty}$
+			where with $p(n)$ a cubic polynomial, $\lVert \Delta\mathbf{A}\rVert_{\infty} \le p(n)2^{n-1}\epsilon_m\lVert \mathbf{A}\rVert_{\infty}$
 			
 		\end{thm}
 		
@@ -335,20 +349,28 @@
 		
 		
 		\begin{dfn}[Square QR Factorisation]{dfn:square qrfactorisation}{ }
-			A \textbf{QR Factorisation} of a matrix $\mathbf{A}\in \mathbb{R}^{n \times n}$ is $\mathbf{A} = \mathbf{QR}$ where $\mathbf{Q}\in \mathbb{R}^{n \times n}$ is orthogonal and $\mathbf{R}\in \mathbb{R}^{n \times n}$ is non-sing upper-triang. Then:
+			A \textbf{QR Factorisation} of a matrix $\mathbf{A}\in \mathbb{R}^{n \times n}$ is $\mathbf{A} = \mathbf{QR}$ where $\mathbf{Q}\in \mathbb{R}^{n \times n}$ is orthogonal and $\mathbf{R}\in \mathbb{R}^{n \times n}$ is non-sing upper-triang. Then: \\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{Algorithm SQR (SLE Via QR Factorisation):} Input: $\mathbf{A}\in \mathbb{R}^{n \times n}, \mathbf{b}\in \mathbb{R}^n$. Output: $\mathbf{x}\in \mathbb{R}^n$ with $\mathbf{Ax} = \mathbf{b}$
 			\begin{enumerate}[label=\arabic*.]
 				\item Find a QR factorisation of $\mathbf{A}$
 				\item Solve $\mathbf{Qy} = \mathbf{b} \iff \mathbf{y} = \mathbf{Q}^T \mathbf{b}$ via Algorithm MV
 				\item Solve $\mathbf{Rx} = \mathbf{y}$ using Algorithm BS
 			\end{enumerate}
-			This algorithm with standard $GS$ for QR factorisation has $C(n) = 2n^3 + 4n^2 + n$
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			
 		\end{dfn}
 		
 		
 		\begin{thm}[Gram-Schmidt Orthonormalisation]{thm:gsorthonormalisation}{ }
-			Idea - make the cols of a matrix orthonormal by removing the components of the previously normalised vectors.
+			Idea - make the cols of a matrix orthonormal by removing the components of the previously normalised vectors. \\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{GS Orthonormalisation:} Input: $\mathbf{A}\in \mathbb{R}^{n \times n}$ with cols $\mathbf{a}_1, \dots, \mathbf{a}_n$. Outputs: $\mathbf{Q}\in \mathbb{R}^{n \times n}$ with cols $\mathbf{q}_1, \dots, \mathbf{q}_n$; $\mathbf{R}\in \mathbb{R}^{n \times n}$ with $\mathbf{A} = \mathbf{QR}$
 			\begin{enumerate}[label=\arabic*.]
 				\item Initialise $\mathbf{R} = \mathbf{0}$
@@ -386,8 +408,11 @@
 		
 		
 		\begin{mdfn}[Householder QR]{mdfn:householderqr}{ }
-			Similar idea to Algorithm LU - convert $\mathbf{A}$ into an upper-triang matrix by creating zeros below the diagonal column by column. Householder QR uses reflections instead of EROs.\\
-			\textbf{Algorithm QR: Householder QR Factorisation:} Input: $\mathbf{A}\in \mathbb{R}^{n \times n}$. Outputs: $\mathbf{Q}\in \mathbb{R}^{n \times n}$ orthogonal; $\mathbf{R}\in \mathbb{R}^{n \times n}$ non-sing upper-triang, with $\mathbf{A} = \mathbf{QR}$.
+			Similar idea to LU - convert $\mathbf{A}$ into an upper-triang matrix by creating zeros below the diag., col by col., but use reflections instead of EROs.\\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
+			\textbf{(QR): Householder QR Factorisation:} Input: $\mathbf{A}\in \mathbb{R}^{n \times n}$. Outputs: $\mathbf{Q}\in \mathbb{R}^{n \times n}$ orthogonal; $\mathbf{R}\in \mathbb{R}^{n \times n}$ non-sing upper-triang, with $\mathbf{A} = \mathbf{QR}$.
 			\begin{enumerate}[label=\arabic*.]
 				\item Initialise $\mathbf{Q} = \mathbf{I}, \mathbf{R} = \mathbf{A}$
 				\item \textbf{for} $k=1, \dots, n-1$:
@@ -405,9 +430,12 @@
 					\item $\mathbf{Q} = \mathbf{Q Q}_k$
 				\end{enumerate}
 			\end{enumerate}
-			$\mathbf{H}_k$ is the \textbf{Householder reflection matrix}, since applying $\mathbf{H}_k$ to a vector $\mathbf{x}$ reflects that vector about the hyperplane orthogonal to $\mathbf{w}$.
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
+			$\mathbf{H}_k$ is the \textbf{Householder reflection matrix}, - doing $\mathbf{H}_k\mathbf{x}$ reflects $\mathbf{x}$ about the hyperplane orthog to $\mathbf{w}$. $\mathbf{H}_k\mathbf{x} = \mathbf{x}-2\mathbf{ww}^T\mathbf{x} = \mathbf{x} - 2\proj_{\mathbf{w}}(\mathbf{x})$
 			\begin{itemize}
-				\item $\mathbf{R}_k = \mathbf{Q}_k \dots\mathbf{Q}_1\mathbf{A}$ has zeros below the diagonal in columns $1$ to $k$, for $1 \le k \le n-1$.
+				\item $\mathbf{R}_k = \mathbf{Q}_k \dots\mathbf{Q}_1\mathbf{A}$ has zeros below the diag in cols $1$ to $k$, for $1 \le k \le n-1$.
 				\item $\mathbf{Q}_k$ is orthogonal and symmetric for $1 \le k \le n-1$
 			\end{itemize}
 			
@@ -449,7 +477,10 @@
 		\begin{dfn}[General Iterative Methods]{dfn:generaliterativemethod}{ }
 			Idea - if $\mathbf{Ax} = \mathbf{b}$, construct a sequence $(\mathbf{x}_k)_{k\in \mathbb{N}}$ with $\mathbf{x}_k \to \mathbf{x}$ as $n \to \infty$. Even in exact arithmetic these only produce approximate solutions. However, they have significantly lower cost, so are used for extremely large $n$.\\
 			We start with an ansatz $\mathbf{x}_0$ and compute $\mathbf{x}_k$ from $\mathbf{x}_{k-1}$. We want computing $\mathbf{x}_k$ from $\mathbf{x}_{k-1}$ to be cheap and $\mathbf{x}_k$ to converge to $\mathbf{x}$ quickly. We pick a tolerance $\epsilon_r > 0$ and stop when $|\mathbf{b} = \mathbf{Ax}_k| < |\epsilon_r|$\\
-			Goal - write $\mathbf{A} = \mathbf{M} + \mathbf{N}$ with $\mathbf{M}$ such that SLEs with coefficient matrix $\mathbf{M}$ are easier to solve than those with $\mathbf{A}$. In general:
+			Goal - write $\mathbf{A} = \mathbf{M} + \mathbf{N}$ with $\mathbf{M}$ such that SLEs with coefficient matrix $\mathbf{M}$ are easier to solve than those with $\mathbf{A}$. In general: \\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{General Algorithm GI:} Input: $\mathbf{A} = \mathbf{M} + \mathbf{N}\in \mathbb{R}^{n \times n}$, $\mathbf{b}\in \mathbb{R}^n$, $\mathbf{x}_0\in \mathbb{R}^n$, $\epsilon_r >0$. Output: $\mathbf{x}_k\in \mathbb{R}^n$ with $\mathbf{Ax}_k \approx\mathbf{b}$
 			\begin{enumerate}[label=\arabic*.]
 				\item Initialise $k=0$
@@ -461,6 +492,9 @@
 					\item Solve $\mathbf{Mx}_k = \mathbf{y}_k$
 				\end{enumerate}
 			\end{enumerate}
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{Error Analysis:} Let $\mathbf{R} = -\mathbf{M}^{-1}\mathbf{N}\in \mathbb{R}^{n \times n}$. Then the error after $k\in \mathbb{N}$ steps $\mathbf{e}_k = \mathbf{R}^k\mathbf{e}_0$. If $\lVert \mathbf{R}\rVert_p < 1$ then $\lVert e_k\rVert_p \to 0$ as $k \to \infty$
 			
 		\end{dfn}
@@ -468,6 +502,9 @@
 		
 		\begin{dfn}[The Jacobi Method]{dfn:jacobimethod}{ }
 			Write $\mathbf{A} = \mathbf{L} + \mathbf{D} + \mathbf{U}$ with $\mathbf{L}/\mathbf{U}$ strictly lower/upper-triang and $\mathbf{D}$ diagonal. Jacobi sets $\mathbf{M} = \mathbf{D}$ and $\mathbf{N} = \mathbf{L} + \mathbf{U}$\\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{Jacobi Iterative Method:} Input: $\mathbf{A} = \mathbf{L} + \mathbf{D} + \mathbf{U}\in \mathbb{R}^{n \times n}$, $\mathbf{b}\in \mathbb{R}^n$, $\mathbf{x}_0\in \mathbb{R}^n, \epsilon_r > 0$. Output: $\mathbf{x}_k\in \mathbb{R}^n$ with $\mathbf{Ax}_k \approx\mathbf{b}$
 			\begin{enumerate}[label=\arabic*.]
 				\item Initialise $k=0$
@@ -479,6 +516,9 @@
 					\item Solve $\mathbf{Dx}_k = \mathbf{y}_k$
 				\end{enumerate}
 			\end{enumerate}
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			We can solve the system in line 5 easily with $(\mathbf{x}_k)_i = (\mathbf{y}_k)_i/d_{ii}$.\\
 			The Jacobi method applied to $\mathbf{Ax} = \mathbf{b}$ converges if $\mathbf{A}$ is \textbf{strictly diagonally dominant}, that is that $|a_{ii}| > \sum_{j\ne i} |a_{ij}|$ for all $i$.\\
 			The cost is $2n^2 + 2n = \mathcal{O}(n^2)$ per iteration for a total of $\mathcal{O}(k_{max}n^2)$
@@ -488,6 +528,9 @@
 		
 		\begin{dfn}[Gauss-Seidel Method]{dfn:gaussseidel}{ }
 			Now choose $\mathbf{M} = \mathbf{L} + \mathbf{D}$ and $\mathbf{N}= \mathbf{U}$.\\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{Gauss-Seidel Method:} Input: $\mathbf{A} = \mathbf{L} + \mathbf{D} + \mathbf{U}$, $\mathbf{b}\in \mathbb{R}^n$, $\mathbf{x}_0\in\mathbb{R}^n$, $\epsilon_r > 0$. Output: $\mathbf{x}_k\in \mathbb{R}^n$ with $\mathbf{Ax}_k \approx\mathbf{b}$.
 			\begin{enumerate}[label=\arabic*.]
 				\item Initialise $\mathbf{k} = \mathbf{0}$
@@ -500,6 +543,8 @@
 				\end{enumerate}
 			\end{enumerate}
 			Use FS to solve line 5. If $\mathbf{A}$ is strictly diagonally dominant Gauss-Seidel converges. Gauss-Seidel costs $2n^2$ per iteration.
+			\vspace{2pt}
+			\hrule
 			
 		\end{dfn}
 		
@@ -588,13 +633,19 @@
 		
 		
 		\begin{thm}[LSQ Via Reduced QR]{thm:lsqviareducedqr}{ }
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{General LSQ Via QR:} Input: $\mathbf{A}\in \mathbb{R}^{m \times n}$ with $m \ge n$ and $\rank(\mathbf{A}) = n$, $\mathbf{b}\in \mathbb{R}^m$. Outputs: $\mathbf{x}\in \mathbb{R}^n$ which minimises $\lVert \mathbf{Ax} - \mathbf{b}\rVert_2$.
 			\begin{enumerate}[label=\arabic*.]
 				\item Compute the reduced QR factorisation $\mathbf{A} = \mathbf{Q}_1\mathbf{R}_1$
 				\item Compute $\mathbf{y} = \mathbf{Q}_1^T\mathbf{b}\in \mathbb{R}^n$
 				\item Solve $\mathbf{R}_1\mathbf{	x} = \mathbf{y}$ using back sub
 			\end{enumerate}
-			Using Householder QR, this algorithm has $C(n) = 2n^2m - (2/3)n^3 + \mathcal{O}(m^2 + n^2 +mn)$
+			Using Householder QR, this algorithm has $C(n) = 2n^2m - (2/3)n^3 + \mathcal{O}(m^2 + n^2 +mn)$\\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{Error Analysis:} If $\mathbf{x}$ is the true minimiser of $\lVert \mathbf{Ax} - \mathbf{b}\rVert_2$ and $\mathbf{\hat{x}}$ is the computed solution by the above with Householder, then:
 			\begin{itemize}
 				\item $\mathbf{\hat{x}}$ is the minimiser of $\lVert (\mathbf{A} + \Delta\mathbf{A})\mathbf{x} - \mathbf{b}\rVert_2$ where with $\alpha>0$ a small integer constant $\lVert \Delta\mathbf{A}\rVert_2 \le \alpha n^{3/2}m\epsilon_m \lVert \mathbf{A}\rVert_2$
@@ -609,13 +660,19 @@
 		
 		\begin{thm}[LSQ Via Reduced SVD]{thm:lsqviareducedsvd}{ }
 			This method is the most stable to solve LSQ problems, but also the most expensive.\\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{LSQ Via SVD:} Input: $\mathbf{A}\in \mathbb{R}^{m \times n}$ with $m \ge n$ and $\rank(\mathbf{A}) = n$, $\mathbf{b}\in \mathbb{R}^n$. Outputs: $\mathbf{x}\in \mathbb{R}^n$ which minimises $\lVert \mathbf{Ax} - \mathbf{b}\rVert_2$
 			\begin{enumerate}[label=\arabic*.]
 				\item Compute the reduced SVD $\mathbf{A} = \mathbf{U}_1 \mathbf{\Sigma}_1 \mathbf{V}^T$
 				\item Compute $\mathbf{z} = \mathbf{U}_1^T\mathbf{b}$
 				\item Solve $\mathbf{\Sigma_1 y} = \mathbf{z}$
-				\item Compute $\mathbf{x} - \mathbf{Vy}$
+				\item Compute $\mathbf{x} x \mathbf{Vy}$
 			\end{enumerate}
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			
 		\end{thm}
 		
@@ -653,6 +710,9 @@
 		
 		\begin{dfn}[Power Iteration]{dfn:poweriteration}{ }
 			Since we can express any $\mathbf{x}\in \mathbb{R}^n$ as $\mathbf{x} = \sum_{i=1}^{n}\alpha_i \mathbf{x}_i$ for some $\alpha_i\in \mathbb{R}$, $\mathbf{A}^k\mathbf{x} = \sum_{i=1}^{n}\alpha_i \mathbf{A}^k \mathbf{x}_i = \sum_{i=1}^{n}\alpha_i \lambda_i^k \mathbf{x}_i$. For large $k$ this sum is dominated by $\lambda_{max}$, the \textbf{dominating eigenvalue}. This leads to:\\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{Power Iteration:} Input: $\mathbf{A}\in \mathbb{R}^{n \times n}$ symmetric; $\mathbf{z}^{(0)}\in \mathbb{R}^n \backslash\{\mathbf{0}\}$, $\epsilon > 0$. Outputs: $\mathbf{z}^{(k)}\in \mathbb{R}^n \approx \mathbf{x}_{max}$, $\lambda^{(k)}\in \mathbb{R} \approx \lambda_{max}$
 			\begin{enumerate}[label=\arabic*.]
 				\item Initialise $k=0$ and $\lambda^{(0)} = r_{\mathbf{A}}(\mathbf{z}^{(0)})$
@@ -665,9 +725,10 @@
 					\item $\lambda^{(k)} = r_{\mathbf{A}}(\mathbf{z}^{(k)})$
 				\end{enumerate}
 			\end{enumerate}
+			This algorithm has total cost $C(n, k_{max}) = k_{max}(4n^2 + 5n +1)$\\
 			\vspace{2pt}
 			\hrule
-			This algorithm has total cost $C(n, k_{max}) = k_{max}(4n^2 + 5n +1)$\\
+			\vspace{2pt}
 			\textbf{Error analysis:} If $|\lambda_1| > |\lambda_2|$ and $\mathbf{x}_1^T\mathbf{z}^{(0)} \ne 0$, there exists a sequence $\{\sigma_k\}_{k\in \mathbb{N}}$ with $\sigma_k = \pm 1$ such that as $k \to \infty$, $\lVert \sigma_k \mathbf{z}^{(k)} - \mathbf{x}_1\rVert_2 \to 0$ and $|\lambda^{(k)} - \lambda_1| \to 0$.\\
 			We can also show that $\lVert \sigma_k \mathbf{z}^{(k)} - \mathbf{x}_1\rVert_2 \le \alpha_1 (|\lambda_2|/|\lambda_1|)^k$ and that $|\lambda^{(k)} - \lambda_1| \le \alpha_2 (|\lambda_2|/|\lambda_1|)^{2k}$ for some $\alpha_1, \alpha_2\in \mathbb{R}$
 			
@@ -676,8 +737,11 @@
 		
 		\begin{dfn}[Inverse Iteration]{dfn:inverseiteration}{ }
 			Motivation - finding other eigenvectors. 
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\begin{itemize}
-				\item Applying PI to $A^{-1}$ gets $\mathbf{x}_n$.
+				\item Applying PI to $\mathbf{A}^{-1}$ gets $\mathbf{x}_n$.
 				\item Applying PI to $(\mathbf{A} - s\mathbf{I})^{-1}$ for $s\in \mathbb{R}, s \ne \lambda_i$ for any $i$, gets the eigenvalue of $\mathbf{A}$ closest to $s$. SII is an implementation of this.
 			\end{itemize}
 			\textbf{Shifted Inverse Iteration:} Input: $\mathbf{A}\in \mathbb{R}^{n \times n}$ symmetric, $s\in \mathbb{R}$, $\mathbf{z}^{(0)}\in \mathbb{R}^n\backslash\{\mathbf{0}\}$, $\epsilon > 0$. Outputs: $\mathbf{z}^{(k)}\in \mathbb{R}^n \approx \mathbf{x}_j$, $\lambda^{(k)}\in \mathbb{R} \approx \lambda_j$ where $\lambda_j$ is the eigenvalue of $\mathbf{A}$ closest to $s$.
@@ -693,6 +757,9 @@
 				\end{enumerate}
 			\end{enumerate}
 			Over PI, this incurs a one-off $\mathcal{O}(n^3)$ cost to compute an LU-fac of $(\mathbf{A} - s\mathbf{I})$, and an additional cost of $\mathcal{O}(n^2)$ per iteration.\\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{Error Analysis:} Let $s\in \mathbb{R}$ and $a, b\in \{1, 2, \dots, n\} $ s.t. $|\lambda_a - s|^{-1} > |\lambda_b - s|^{-1} \ge |\lambda_i-s|^{-1}$ for all $i \ne a, b$, and $\mathbf{x}_a^T\mathbf{z}^{(0)} \ne 0$. Then $\exists$ a sequence $\{\sigma_k\}_{k\in \mathbb{N}}$ with $\sigma_k = \pm 1$ s.t. as $k \to \infty$, $\lVert \sigma_k \mathbf{z}^{(k)} - \mathbf{x}_a\rVert_2 \to 0$ and $|\lambda^{(k)} - \lambda_a| \to 0$.\\
 			We can also show that $\lVert \sigma_k \mathbf{z}^{(k)} - \mathbf{x}_a\rVert_2 \le \alpha_1 (|\lambda_a - s|/|\lambda_b -s|)^k$ and that $|\lambda^{(k)} - \lambda_a| \le \alpha_2 (|\lambda_a - s|/|\lambda_b -s|)^{2k}$ for some $\alpha_1, \alpha_2\in \mathbb{R}$
 			
@@ -701,6 +768,9 @@
 		
 		\begin{dfn}[Orthogonal Iteration]{dfn:orthogonaliteration}{ }
 			Idea - choose an orthogonal $\mathbf{Z}^{(0)}$ and multiply it repeated by $\mathbf{A}$.\\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{Orthogonal Iteration:} Input: $\mathbf{A}\in \mathbb{R}^{n \times n}$ symmetric, $\mathbf{Z}^{(0)}$ orthogonal, $\epsilon > 0$. Outputs: $\mathbf{Z}^{(k)}\in \mathbb{R}^{n \times n}$ with cols approxing the eigvecs of $\mathbf{A}$, $\bm{\Lambda}^{(k)}\in \mathbb{R}^{n \times n}$ with diag entries approxing the eigvals of $\mathbf{A}$
 			\begin{enumerate}[label=\arabic*.]
 				\item Initialise $k=0$ and $\bm{\Lambda}^{(0)} = (\mathbf{Z}^{(0)})^T\mathbf{AZ}^{(0)}$
@@ -713,13 +783,19 @@
 					\item $\bm{\Lambda}^{(k)} = (\mathbf{Z}^{(k)})^T\mathbf{AZ}^{(k)}$
 				\end{enumerate}
 			\end{enumerate}
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			Note that if we did not make the columns of $\mathbf{Z}^{(k)}$ orthogonal the dominating eigenvector would dominate every column. The speed of convergence depends on the separation of the eigenvalues, more precisely on $\max_{1 \le l \le n-1} |\lambda_{l+1}|/|\lambda_l|$. \\
 			This algorithm is very unstable in practice, since trying to extract the component in the direction of $\mathbf{x}_n$ of $\mathbf{A}^k\mathbf{z}^{(0)} = \sum_{i=1}^{c}c_i \lambda_i\mathbf{x}_i$ is tricky - the components often are very small and get rounded away.
 		\end{dfn}
 		
 		
-		\begin{dfn}[QR For Eigenvalues]{dfn:qrforeigenvalues}{ }
-			The main idea is to compute $\bm{\Lambda}^{(k)}$ directly from $\bm{\Lambda}^{(k-1)}$. If we define $\mathbf{Q}^{(k)} := (\mathbf{Z}^{(k-1)})^T\mathbf{Z}^{(k)}$ then it is orthogonal by construction and $\mathbf{Q}^{(k)} = \bm{\Lambda}^{(k-1)}$, and $\mathbf{R}^{(k)}\mathbf{Q}^{(k)} = \bm{\Lambda}^{(k)}$. This leads to:\\
+		\begin{mdfn}[QR For Eigenvalues]{mdfn:qrforeigenvalues}{ }
+			Idea: compute $\bm{\Lambda}^{(k)}$ directly from $\bm{\Lambda}^{(k-1)}$. $\mathbf{Q}^{(k)} := (\mathbf{Z}^{(k-1)})^T\mathbf{Z}^{(k)}$ is orthogonal by construction and $\mathbf{Q}^{(k)} = \bm{\Lambda}^{(k-1)}$, and $\mathbf{R}^{(k)}\mathbf{Q}^{(k)} = \bm{\Lambda}^{(k)}$. Then:\\
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			\textbf{QR-Eig:} Input: $\mathbf{A}\in \mathbb{R}^{n \times n}$ symmetric, $\epsilon > 0$. Output: $\bm{\Lambda}^{(k)}\in \mathbb{R}^{n \times n}$ with diag entries approximating the eigvals of $\mathbf{A}$. 
 			\begin{enumerate}[label=\arabic*.]
 				\item Initialise $k=0$ and $\bm{\Lambda}^{(0)} = \mathbf{A}$
@@ -731,9 +807,12 @@
 					\item $\bm{\Lambda^{(k)}} = \mathbf{R}^{(k)}\mathbf{Q}^{(k)}$
 				\end{enumerate}
 			\end{enumerate}
+			\vspace{2pt}
+			\hrule
+			\vspace{2pt}
 			If we use MGS and MM for the intermediate calculations then the total cost of this is $k_{max}(4n^3 + n^2 + n)$, but this can be improved since $\mathbf{R}$ is upper-triang.
 			
-		\end{dfn}
+		\end{mdfn}
 		
 		
 		
@@ -754,7 +833,7 @@
 				\item $\kappa_p(\mathbf{A}) \ge 1$ for any $\mathbf{A}$
 				\item Any $\mathbf{A}$ with $\kappa_p(\mathbf{A}) \le 10^4$ ish is considered well-conditioned
 				\item $\mathbf{A}$ is definitely ill-conditioned if $\kappa_p(\mathbf{A}) \approx \epsilon_m^{-1}$
-				\item $\kappa_p(\mathbf{A}^T\mathbf{A}) = \kappa_p(\mathbf{A})^2$
+				\item $\kappa_2(\mathbf{A}^T\mathbf{A}) = \kappa_2(\mathbf{A})^2$
 			\end{itemize}
 			
 		\end{mdfn}
@@ -774,10 +853,10 @@
 		\end{thm}
 		
 		
-		\begin{thm}[$\kappa_p(\mathbf{A})$ Via Eigens]{thm:kappaviaeigens}{ }
+		\begin{thm}[$\kappa_2(\mathbf{A})$ Via Eigens]{thm:kappaviaeigens}{ }
 			Let $\mathbf{A}\in \mathbb{R}^{n \times n}$ with real eigvals $|\lambda_1| \ge |\lambda_2| \ge \dots \ge |\lambda_n|$ and real eigvecs $\mathbf{x}_1, \dots, \mathbf{x}_n$. If $\mathbf{x}_1, \dots, \mathbf{x}_n$ form an orthonormal set then:
 			\begin{displaymath}
-				\kappa_2(\mathbf{A}) = \lVert \mathbf{A}\rVert_2 \lVert A^{-1}\rVert_2 = |\lambda_1|/|\lambda_n| \ge 1
+				\kappa_2(\mathbf{A}) = \lVert \mathbf{A}\rVert_2 \lVert \mathbf{A}^{-1}\rVert_2 = |\lambda_1|/|\lambda_n| \ge 1
 			\end{displaymath}
 			
 		\end{thm}
@@ -786,8 +865,8 @@
 		\begin{dfn}[Basic Algorithms \& Costs]{dfn:basicalgs}{ }
 			\begin{itemize}
 				\item DP for dot prod of $x, y\in \mathbb{R}^n$ has $C(n) = 2n = O(n)$
-				\item MV for prod of $A \in \mathbb{R}^{m \times n}, x\in \mathbb{R}^n$ has $C(m, n) = 2mn = O(mn)$
-				\item MM for prod of $A\in \mathbb{R}^{m \times n}, B\in \mathbb{R}^{n \times p}$ has $C(m, n, p) = 2mnp = O(mnp)$
+				\item MV for prod of $\mathbf{A} \in \mathbb{R}^{m \times n}, x\in \mathbb{R}^n$ has $C(m, n) = 2mn = O(mn)$
+				\item MM for prod of $\mathbf{A}\in \mathbb{R}^{m \times n}, B\in \mathbb{R}^{n \times p}$ has $C(m, n, p) = 2mnp = O(mnp)$
 			\end{itemize}
 			
 		\end{dfn}
