@@ -294,7 +294,7 @@
 			Testing the simple null $H_0: \bm{\theta} = \bm{\theta_0}$ can be done by taking p-values and rejecting $H_0$ at the $100(1-\alpha)$ significance level using:
 			\begin{itemize}
 				\item Score test: $\mathbf{U}(\bm{\theta_0})^T\bm{\mathcal{I}}^{-1}(\bm{\theta_0})\mathbf{U}(\bm{\theta}_0) > z_{\alpha, p}$\\
-				\item Wald test: $(\bm{\hat{\theta}} -\bm{\theta}_0)^T \bm{\mathcal{I}}^{-1}(\bm{\theta_0}) (\bm{\hat{\theta}} -\bm{\theta}_0) > z_{\alpha, p}$
+				\item Wald test: $(\bm{\hat{\theta}} -\bm{\theta}_0)^T \bm{\mathcal{I}}(\bm{\theta_0}) (\bm{\hat{\theta}} -\bm{\theta}_0) > z_{\alpha, p}$
 				\item Likelihood ratio test: $2(\ell(\bm{\hat{\theta}}) - \ell(\bm{\theta}_0)) > z_{\alpha, p}$
 			\end{itemize}
 			In the score/Wald tests we can replace $\bm{\mathcal{I}}(\bm{\theta}_0)$ by $\bm{\mathcal{I}}(\bm{\hat{\theta}})$, $\mathbf{J}(\bm{\theta}_0)$, or $\mathbf{J}(\bm{\hat{ \theta}})$ and maintain the asymptotic result. 
