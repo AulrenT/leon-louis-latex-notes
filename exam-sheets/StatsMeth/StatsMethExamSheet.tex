@@ -33,7 +33,7 @@
 	\raggedcolumns 
 	%Original template by Leon, modified by Louis
 	\vspace{-5pt}
-	\subsection*{StatsMeth 2026/7 - Infer A First From The Exam}
+	\subsection*{StatsMeth 2026/7 - I Chose This \smiley}
 	\vspace{-5pt}
 	
 		\begin{rem}[Notation]{rem:notation}{ }
@@ -75,8 +75,8 @@
 			To test $H_0: \theta = \theta_0$ against $H_1: \theta \ne \theta_0$:
 			\begin{itemize} 
 				\item get a \textbf{test statistic} $T(\mathbf{Y})$ (like $T_{score}$!) with an asymptotic distribution $F_0$ and pick a significance level $\alpha$ (like \%5, \%1)
-				\item For one-sided test, reject if $|T(\theta; \mathbf{Y})| > |F_0^{-1}(1-\alpha/2)|$
-				\item For two-sided, reject if $T(\theta; \mathbf{Y}) > F_0^{-1}(1-\alpha)$	
+				\item For two-sided test, reject if $|T(\theta; \mathbf{Y})| > |F_0^{-1}(1-\alpha/2)|$
+				\item For one-sided, reject if $T(\theta; \mathbf{Y}) > F_0^{-1}(1-\alpha)$	
 			\end{itemize}
 			The \textbf{critical value} $z_\alpha/z_{\alpha/2}$ is $F_0^{-1}(1-\alpha)/|F_0^{-1}(1-\alpha/2)|$
 			
@@ -129,7 +129,7 @@
 		
 		
 		\begin{dfn}[Variance]{dfn:var}{ }
-			$\Var(X) := \mathbb{E}[(X - \mathbb{E}[X])^2] = \mathbb{E}[X^2] = \mathbb{E}[X]^2 = \mathbb{E}[X(X - \mathbb{E}[X])]$ 
+			$\Var(X) := \mathbb{E}[(X - \mathbb{E}[X])^2] = \mathbb{E}[X^2] - \mathbb{E}[X]^2 = \mathbb{E}[X(X - \mathbb{E}[X])]$ 
 			\begin{itemize}
 				\item $\Var (aX + b) = a^2\Var(X)$ for $a, b\in \mathbb{R}$.
 				\item $\Var(aX + bY + c) = a^2\Var(X) + b^2\Var(Y) + 2ab\Cov(X, Y)$ for $a, b, c\in \mathbb{R}$
@@ -282,8 +282,8 @@
 				\item $J(\theta; \mathbf{y})$ becomes $\mathbf{J}(\bm{\theta}; \mathbf{y})\in \mathbb{R}^{p \times p}$ with $(j, k)-$th element $-\frac{\partial ^2 \ell(\bm{\theta; \mathbf{y}})}{\partial \theta_j \partial \theta_k}$.
 				\item $\mathcal{I}(\theta)$ becomes $\bm{\mathcal{I}}(\bm{\theta})\in \mathbb{R}^{p \times p} = \mathbb{E}[\mathbf{J}(\bm{\theta}; \mathbf{y})]$ (do expectation element-wise)
 			\end{itemize}
-			The MLE is now the solution to the system of $p$ equations $\left.\frac{d \ell(\mathbf{\theta}; \mathbf{y})}{d \theta_j}\right|_{\bm{\theta} = \bm{\theta}_0} = 0$. Thus $\mathbf{U}(\hat{\bm{\theta}}) = \mathbf{0}$.\\
-			By the CLT, if $\bm{\mathcal{I}(\theta_0)} < \infty$, as $n\to\infty$, $ \bm{\hat{\theta}} \sim \mathcal{N}_p(\bm{\theta}_0, \bm{\mathcal{I}}^{-1}(\bm{\theta}_0)$
+			$\bm{\hat{\theta}}$ is now the soln to the system of $p$ eqns$\left.\frac{d \ell(\mathbf{\theta}; \mathbf{y})}{d \theta_j}\right|_{\bm{\theta} = \bm{\theta}_0} = 0$, so $\mathbf{U}(\hat{\bm{\theta}}) = \mathbf{0}$.\\
+			By the CLT, if $\bm{\mathcal{I}(\theta_0)} < \infty$, as $n\to\infty$, $ \bm{\hat{\theta}} \sim \mathcal{N}_p(\bm{\theta}_0, \bm{\mathcal{I}}^{-1}(\bm{\theta}_0))$
 			
 		\end{rem}
 		
@@ -327,28 +327,27 @@
 		
 		
 		\begin{dfn}[Newton-Raphson and Fisher Methods]{dfn:newtonraphsonnfisher}{ }
-			\textbf{Newton-Raphson}: Start with $\theta^{(0)}$, at iteration $r$ perform:
+			\textbf{Newton-Raphson}: Start with an initial guess $\theta^{(0)}$, at iteration $r$ perform:
 			\begin{displaymath}
 				\theta^{(r+1)} = \theta^{(r)}+U(\theta^{(r)})/J(\theta^{(r)}), \; \; r=0, 1, \dots
 			\end{displaymath}
 			\textbf{Fisher's Method}: Newton-Raphson, but use $\mathcal{I}(\theta^{(r)})$ not $J(\theta^{(r)})$ 
 			\begin{itemize}
-				\item Both methods require an initial guess $\theta^{(0)}$
 				\item If $J(\theta)$ does not depend on $\mathbf{y}$ they are the same. Usually N-R converges faster near the optimum and Fisher converges for a wider range of $\theta^{(0)}$s
-				\item The \textbf{stopping rule} tells us when to stop iterating. Pick a  \textbf{stopping value} $\epsilon > 0$ and a rule like |$U(\theta^{(r)})| \le \epsilon$ or $|\theta^{(r)} - \theta^{(r-1)} \le \epsilon$
+				\item The \textbf{stopping rule} tells us when to stop iterating. Pick a  \textbf{stopping value} $\epsilon > 0$ and a rule like $|U(\theta^{(r)})| \le \epsilon$ or $|\theta^{(r)} - \theta^{(r-1)} \le \epsilon$
 			\end{itemize}
 			
 		\end{dfn}
 		
 		
 		\begin{dfn}[Multi-Parameter Numerical Methods]{dfn:numericalmultiparam}{ }
-			To check that some $\mathbf{U}(\bm{\hat{ \theta}}) = \mathbf{0}$ is a maximum of the score, we use the \textbf{Hessian matrix} $\mathbf{H}(\bm{\theta}) = -\mathbf{J}(\bm{\theta})$. For $\bm{\hat{\theta}}$ to be a max of the log-lik, we need $\mathbf{J}(\bm{\hat{\theta}}) = -\mathbf{H}(\bm{\theta})|_{\bm{\theta} = \bm{\hat{\theta}}}$ must be positive definite (all eigvals real and positive)
+			To check that some $\mathbf{U}(\bm{\hat{ \theta}}) = \mathbf{0}$ is a maximum of the score, we use the \textbf{Hessian matrix} $\mathbf{H}(\bm{\theta}) = -\mathbf{J}(\bm{\theta})$. For $\bm{\hat{\theta}}$ to be a max of the log-lik, $\mathbf{J}(\bm{\hat{\theta}}) = -\mathbf{H}(\bm{\theta})|_{\bm{\theta} = \bm{\hat{\theta}}}$ must be positive definite (all eigvals real and positive)
 			
 		\end{dfn}
 		
 		
 		\begin{dfn}[Multi-Param Newton-Raphson \& Fisher]{dfn:multiparamnewtonraphsonfisher}{ }
-			We follow a similar line to single-param, Taylor expanding around $\bm{\theta}^{(0)}$ on each $U_j(\bm{\theta})$, then finding $\bm{\theta}^{(1)}$ by solving $\bm{0} = \mathbf{U}(\bm{\theta}^{(0)}) - \mathbf{J}(\bm{\theta}^{(0)})(\bm{\theta}^{(1)} - \bm{\theta}^{(0)})$. Writing $\delta_{\bm{\theta}} = \bm{\theta}^{(1)} - \bm{\theta^{(0)}}$, we iterate by finding $\delta_{\bm{\theta}} = \mathbf{J}^{-1}(\bm{\theta}^{(0)}\mathbf{U}(\bm{\theta}^{(0)})$ and updating $\bm{\theta}^{(1)} = \bm{\theta}^{(0)} + \delta_{\bm{\theta}}$\\
+			We follow a similar line to single-param: Taylor expand around $\bm{\theta}^{(0)}$ on each $U_j(\bm{\theta})$, then find $\bm{\theta}^{(1)}$ by solving $\bm{0} = \mathbf{U}(\bm{\theta}^{(0)}) - \mathbf{J}(\bm{\theta}^{(0)})(\bm{\theta}^{(1)} - \bm{\theta}^{(0)})$. Writing $\delta_{\bm{\theta}} = \bm{\theta}^{(1)} - \bm{\theta^{(0)}}$, we iterate by finding $\delta_{\bm{\theta}} = \mathbf{J}^{-1}(\bm{\theta}^{(0)})\mathbf{U}(\bm{\theta}^{(0)})$ and updating $\bm{\theta}^{(1)} = \bm{\theta}^{(0)} + \delta_{\bm{\theta}}$\\
 			We define Newton-Raphson similarly to single-param: for any iteration $ \ge 1$:
 			\begin{displaymath}
 				\bm{\theta}^{(r+1)} = \bm{\theta}^{(r)} - \mathbf{H}^{-1}(\bm{\theta}^{(r)})\mathbf{U}(\bm{\theta}^{(r)})
@@ -377,7 +376,7 @@
 			\begin{displaymath}
 				p(\bm{\theta}|\mathbf{y}) = (f(\mathbf{y}|\bm{\theta})p(\bm{\theta}))/m(\mathbf{y})
 			\end{displaymath}
-			Where $f(\mathbf{y}|m\bm{\theta})$ is the lik-func of the $\bm{\theta}$ parameters, ie the evaluation of $\mathbf{y}$ at the pdf $p(\mathbf{y}|\bm{\theta})$; $p(\bm{\theta})$ is the prior; and $m(\mathbf{y}) = \int_{\bm{\theta}\in \Theta}p(\mathbf{y}|\bm{\theta})p(\bm{\theta})d\bm{\theta}$ is the normalising constant (aka marginal likelihood or model evidence)
+			Where $f(\mathbf{y}|\bm{\theta})$ is the lik-func of the $\bm{\theta}$ parameters, ie the evaluation of $\mathbf{y}$ at the pdf $p(\mathbf{y}|\bm{\theta})$; $p(\bm{\theta})$ is the prior; and $m(\mathbf{y}) = \int_{\bm{\theta}\in \Theta}p(\mathbf{y}|\bm{\theta})p(\bm{\theta})d\bm{\theta}$ is the normalising constant (aka marginal likelihood or model evidence)
 			\begin{itemize}
 				\item Bayes' rule can be seen as an update operation which uses $\mathbf{y}$ to transform $\bm{\gamma}_{prior}$ to $\bm{\gamma}_{post}$ which both parametrise the same distribution.
 			\end{itemize}
@@ -442,7 +441,7 @@
 				\item The \textbf{expected value} vector is $\bm{\mu} = \mathbb{E}[\mathbf{y}] = \mathbf{X}\bm{\beta}$
 				\item $\mathbf{X}\in \mathbb{R}^{n \times p}$ is the \textbf{model} or \textbf{design matrix} containing the $p$ predictors and covariates (columns) for each data point (rows)
 				\item $\bm{\beta}\in \mathbb{R}^p$ is the \textbf{parameter} or \textbf{coefficient vector}
-				\item $\bm{\epsilon}\in \mathbb{R}^n$ is the additive \textbf{noise} or \textbf{residual vector}. Normally assume $\bm{\epsilon} iid$ with $\mathbb{E}[\bm{\epsilon}] = 0, \Var(\bm{\epsilon}) = \sigma^2$
+				\item $\bm{\epsilon}\in \mathbb{R}^n$ is the additive \textbf{noise} or \textbf{residual vector}. Normally assume $\epsilon_i iid$ with $\mathbb{E}[\epsilon_i] = 0, \Var(\epsilon_i) = \sigma^2$, then $\mathbb{E}[\mathbf{\epsilon}] = \mathbf{0}$ and $\Var(\mathbf{\epsilon}) = \mathbf{I}_n\sigma^2$
 			\end{itemize}
 			Once our model is estimated we obtain the following quantities:
 			\begin{itemize}
@@ -466,9 +465,9 @@
 		
 		
 		\begin{lma}[Expectation/Variance In Multi-Param]{lma:expectationvariancemultiparam}{ }
-			Given a random vector $\bm{V}$ with $\mathbb{E}[\mathbf{V}] = \bm{\mu}$ and var-covar matrix $\Var(\mathbf{V}) = \bm{\Sigma}$:
+			For a random vec $\bm{V}\in \mathbb{R}^n$ with $\mathbb{E}[\mathbf{V}] = \bm{\mu}$ and var-covar matrix $\Var(\mathbf{V}) = \bm{\Sigma}$:
 			\begin{itemize}
-				\item $\mathbb{E}[\mathbf{AV} + \mathbf{b}] = \mathbf{A}\bm{\mu} + \mathbf{\mu}$
+				\item $\mathbb{E}[\mathbf{AV} + \mathbf{b}] = \mathbf{A}\bm{\mu}$ for $b\in \mathbb{R}^n$, $\mathbf{A}\in \mathbb{R}^{n \times n}$
 				\item $\Var(\mathbf{AV} + \mathbf{b}) = \mathbf{A}\bm{\Sigma}\mathbf{A}^T$
 				\item If $V \sim \mathcal{N}_n(\bm{\mu}, \bm{\Sigma})$ and $\mathbf{A}\in \mathbb{R}^{m \times n}$ then $\mathbf{AV} + \mathbf{b} \sim \mathcal{N}_m(\mathbf{A}\bm{\mu} + \mathbf{b}, \mathbf{A}\bm{\Sigma}\mathbf{A}^T)$
 			\end{itemize}
@@ -529,7 +528,7 @@
 				\item When viewing $ \bm{\hat{\beta}}$ as a random vector depending only on $\mathbf{y}$ (so only on $\bm{\epsilon}$):
 				\begin{itemize}
 					\item $\mathbb{E}[ \bm{ \hat{ \beta}}] = \bm{ \beta}$ (since $\mathbb{E}[\bm{\epsilon}] = 0$)
-					\item $\Var(\bm{ \hat{\beta}} = \mathbf{X}^{\dagger} \Var(\mathbf{y})(\mathbf{X}^\dagger)^T = \sigma^2(\mathbf{X}^T\mathbf{X})^{-1}$
+					\item $\Var(\bm{ \hat{\beta}}) = \mathbf{X}^{\dagger} \Var(\mathbf{y})(\mathbf{X}^\dagger)^T = \sigma^2(\mathbf{X}^T\mathbf{X})^{-1}$
 				\end{itemize}
 				\item The \textbf{fitted values} $\bm{ \hat{\mu}} = P\mathbf{y} = \mathbf{X}\bm{\hat{\beta}}$ are an unbiased-est for $\mu$ with $\Var(\bm{\hat{\mu}}) = \sigma^2P$. Since $P$ is noninvertible this is a degenerate distribution (?)
 				\item \textbf{Fitted residuals} $\bm{\hat{\epsilon}} = \mathbf{y} - \bm{\hat{\mu}} = (\bm{I}_n - P)\mathbf{y}$: $\mathbb{E}(\bm{\hat{\epsilon}}) = 0$,  $\Var(\bm{\hat{\epsilon}}) = (\mathbf{I}_n - P)\sigma^2$
@@ -540,24 +539,25 @@
 		\end{dfn}
 		
 		
+	\newcolumn
 	{\tiny\textbf{\underline{Model Checking/Testing/Intervals}}}
 	
 	
 		\begin{rem}[Gaussian Errors]{rem:linmodelsgaussianerrors}{ }
-			Throughout this section we assume that $\bm{\epsilon} \sim \mathcal{N}_n(\mathbf{0}, \mathbf{I}_n\sigma^2)$, ie that $\epsilon_i \overset{iid}{\sim}  \mathcal{N}(0, \sigma^2)$. This gives:
+			In this section assume $\bm{\epsilon} \sim \mathcal{N}_n(\mathbf{0}, \mathbf{I}_n\sigma^2)$, ie that $\epsilon_i \overset{iid}{\sim}  \mathcal{N}(0, \sigma^2)$. Then:
 			\begin{itemize}
 				\item $\mathbf{y } \sim \mathcal{N}_n(\mathbf{X}\bm{\beta}, \sigma^2 \mathbf{I}_n)$
 				\item $\bm{ \hat{\beta}} \sim \mathcal{N}_p (\bm{\beta}, \sigma^2(\mathbf{X}^T\mathbf{x})^{-1})$
 			\end{itemize}
 			Then the likelihood is $L(\bm{\beta}, \sigma^2; \mathbf{X}, \mathbf{y}) = f_{\mathbf{Y}}(\mathbf{y}; \bm{\beta}, \sigma^2) \newline = 1/(2 \pi \sigma^2)^{n/2} \cdot  \exp(-1/2\sigma^2 \lVert \mathbf{y} - \mathbf{X}\bm{\beta}\rVert^2)$\\
-			This gives $\ell(\bm{\beta}, \sigma^2) = -n/2 \log(\sigma^2) - 1/2\sigma^2 \lVert \mathbf{y} - \mathbf{X}\bm{\beta}\rVert^2 + $constant. The maximiser of $\ell$ w.r.t $\bm{\beta}$ is the LSQ estimator. $\hat{\sigma}_{MLE}^2 = 1/n(\mathbf{y} = \mathbf{X} \beta\rVert^2)$ but we typically prefer $\hat{\sigma}^2$ given before.
+			This gives $\ell(\bm{\beta}, \sigma^2) = -n/2 \log(\sigma^2) - 1/2\sigma^2 \lVert \mathbf{y} - \mathbf{X}\bm{\beta}\rVert^2 + $constant. The maximiser of $\ell$ w.r.t $\bm{\beta}$ is the LSQ estimator. $\hat{\sigma}_{MLE}^2 = 1/n(\mathbf{y} - \mathbf{X} \beta\rVert^2)$ but we typically prefer $\hat{\sigma}^2$ given before.
 			
 		\end{rem}
 		
 		
 		\begin{thm}[Hypothesis Testing For Components Of $\bm{\beta}$]{thm:hypothesistestsforcomponentsofbeta}{ }
 			Consider $H_0: \beta_j = 0$ vs $H_1: \beta_j \ne 0$ for $j\in \{1,\dots,p\}$ - testing whether the $j-$th covariate is important in our model.\\
-			$ \hat{\beta}_j - \beta \sim \mathcal{N}(0, \sigma^2\{(\mathbf{X}^T\mathbf{X})^{-1}\}_{jj})$, so when $\sigma^2$ is known we can test with the normal cdf.\\
+			$ \hat{\beta}_j - \beta_j \sim \mathcal{N}(0, \sigma^2\{(\mathbf{X}^T\mathbf{X})^{-1}\}_{jj})$ under $H_0$, so when $\sigma^2$ is known we can test with the normal cdf.\\
 			When $\sigma^2$ is unknown use:
 			\begin{displaymath}
 				\frac{\bm{\hat{\beta}} - \bm{\beta}}{\hat{\sigma}} = \frac{(\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\bm{\epsilon}}{(n-p)^{-1/2} \lvert (\mathbf{I}_n - P)\bm{\epsilon}} = \frac{(\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\zeta}{(n-p)^{-1/2} \lVert (\mathbf{I}_n - P)\zeta\rVert}
@@ -575,7 +575,7 @@
 		
 		\begin{thm}[New Predictions - CIs and PIs]{thm:newpredictions}{ }
 			To predict $y_{new}$ for new predictor values $\mathbf{x}_{new}\in \mathbb{R}^p$, assume $y_{new} = \mathbf{x}_{new}^T\bm{\beta} + \epsilon_{new}$ where $\epsilon_{new} \sim \mathcal{N}(0, \sigma^2)$ ind. of $\bm{\epsilon}$\\
-			Our estimate of $y_{new}$ is $\mathbf{x}^T_{new}\bm{\hat{\beta}} \sim \mathcal{N}(\mathbf{x}^T\bm{\beta}, \sigma^2 \mathbf{x}^T_{new}(\mathbf{X}^T\mathbf{X})^{-1} \mathbf{x}_{new}) = \mathcal{N}(E, V)$. Then a $(1-\alpha)100\%$ CI for the mean of $y_{new}$ is $[E \mp t_{n-p}(\alpha/2)\sqrt{V}]$\\
+			Our estimate of $y_{new}$ is $\mathbf{x}^T_{new}\bm{\hat{\beta}} \sim \mathcal{N}(\mathbf{x}_{new}^T\bm{\beta}, \sigma^2 \mathbf{x}^T_{new}(\mathbf{X}^T\mathbf{X})^{-1} \mathbf{x}_{new}) = \mathcal{N}(E, V)$. Then a $(1-\alpha)100\%$ CI for the mean of $y_{new}$ is $[E \mp t_{n-p}(\alpha/2)\sqrt{V}]$\\
 			For a \textbf{prediction interval} for $y_{new}$: observe $y_{new} - \mathbf{x}_{new}^T\bm{\hat{\beta}} \sim \mathcal{N}(0, \sigma^2[1 + \mathbf{x}_{new}^T(\mathbf{X}^T\mathbf{X})^{-1}\mathbf{x}_{new}])$ and get a $(1-\alpha)100\%$ PI similarly to the above
 			
 		\end{thm}
@@ -585,7 +585,7 @@
 			Partition $\mathbf{X}$ like $(\mathbf{X}_0 \; \mathbf{X}_1)$ and $\bm{\beta} = \binom{\bm{\beta}_0}{\bm{\beta}_1}$ with $\mathbf{X}_0\in \mathbb{R}^{n \times p_0}$, $\mathbf{X}_1\in \mathbb{R}^{n \times (p-p_0)}$, and $\bm{\beta}_i$s similar.\\
 			Now consider $H_0: \bm{\beta}_1 = \mathbf{0}_{p-p_0}$ vs $H_1: \bm{\beta}_1 \ne \mathbf{0}_{p-p_0}$. View this as a \textbf{composite hypothesis}, then we want the $T_{GLR}$. Under $H_0$ we view the model as $\mathbf{y} = \mathbf{X}_0\bm{\beta}_0 + \bm{\epsilon}$ and:
 			\begin{itemize}
-				\item The \textbf{restricted MLEs} are $ \bm{\hat{\beta}}_{NULL} = \binom{\mathbf{0}_{p_0}}{(\mathbf{X}_0^T \mathbf{X})^{-1}\mathbf{X}_0^T\mathbf{y}}$ and $\hat{\sigma}_{NULL}^2 = 1/n \lVert (\mathbf{I}_n - P_0)\mathbf{y}\rVert^2$
+				\item The \textbf{restricted MLEs} are $ \bm{\hat{\beta}}_{NULL} = \binom{\mathbf{0}_{p_0}}{(\mathbf{X}_0^T \mathbf{X}_0)^{-1}\mathbf{X}_0^T\mathbf{y}}$ and $\hat{\sigma}_{NULL}^2 = 1/n \lVert (\mathbf{I}_n - P_0)\mathbf{y}\rVert^2$
 				\item The \textbf{unrestricted MLEs} are $\bm{\hat{\beta}} = \mathbf{X}^\dagger\mathbf{y}$ and $\hat{\sigma}^2 = 1/n \lVert(\mathbf{I}_n - P)\mathbf{y}\rVert^2$
 			\end{itemize} 
 			Then the \textbf{GLRT statistic} is: $2(\ell(\bm{\hat{\beta}}, \hat{\sigma}^2) - \ell(\bm{\hat{\beta}}_{NULL}, \hat{\sigma}^2_{NULL})) = n\log(\hat{\sigma}^2_{NULL}) - n\log(\hat{\sigma}^2) = n\log \frac{\lVert (\mathbf{I}_n-P_0)\mathbf{y}\rVert^2}{\lVert(\mathbf{I}_n - P)\mathbf{y}\rVert^2}$\\
@@ -653,7 +653,7 @@ F-statistic:	8478 on 3 and 18 DF, p-value: < 2.2e-16
 				\item State the p-value for the test $H_0: \beta_j = 0$ vs $H_1:\beta_j \ne 0$ for $j=0, 1, 2$ at $5\%$ sig-level. For each test also discuss if you would reject $H_0$ for any reasonable $\alpha$
 				\item Would you use the three tests in the last point to determine whether to drop more that one $\beta_j$ in this model? Justify
 				\item State the definition of multiple $R^2$ (formula and meaning) and interpret its value for this model
-				\item Compute the distribution of the predicted response $Y^*$ with $x^* = 0.5$ and $x^* = 0.3$ to 3 d.p.
+				\item Compute the expectation of the predicted response $Y^*$ with $x^* = 0.5$ and $z^* = 0.3$ to 3 d.p.
 			\end{enumerate}
 			\vspace{2pt}
 			\hrule
@@ -664,7 +664,7 @@ F-statistic:	8478 on 3 and 18 DF, p-value: < 2.2e-16
 				\item For this model we can use the $R$ output to test the individual hypotheses $H_0^{(k)}: \beta_k = 0$. The given p-values are $3.33e^{-16}$, $0.696$, and $< 2e^{-16}$ resp. Then for any reasonable $\alpha$, the hypotheses $\beta_0 = 0$ and $\beta_2 = 0$ are rejected, and the hypothesis that $\beta_1=0$ is not.
 				\item These tests are only valid for testing individual terms, but you cannot drop multiple terms at a time on this bases. Note the MLEs of the tests are not independent as the design is not orthogonal.
 				\item Multiple $R^2$ is defined by $R^2 = 1-RSS/(Total SS)$. It measures the percentage of variability of the response variable explained by the linear mode. Here $R^2 = 0.9993$ so the model provides a very good fit with little unexplained variability.
-				\item $\hat{\mu}^* = \mathbb{E}[Y^*|x^*, z^*] = \hat{\beta}_0x^* + \hat{\beta}_1z^* + \hat{\beta}_2 x^* z^*$ with fitted value $x^* = 0.5$ and $z^* = 0.3$, so $\hat{\mu}^* = 2.411$ to 3 d.p.
+				\item $\hat{\mu}^* = \mathbb{E}[Y^*|x^*, z^*] = \hat{\beta}_0x^* + \hat{\beta}_1z^* + \hat{\beta}_2 x^* z^*$ so $\hat{\mu}^* = 2.411$ to 3 d.p.
 			\end{enumerate}
 			
 		\end{xmp}
