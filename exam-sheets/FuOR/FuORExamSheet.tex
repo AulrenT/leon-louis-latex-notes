@@ -36,7 +36,7 @@
 {\footnotesize \textbf{\underline{Dynamic Programming}}}
 		
 		\begin{dfn}[Components Of A DPP]{dfn:componentsofadpp}{ }
-			A DPP is divided into \textbf{stages}, and each stage has a number of \textbf{states} associated to the beginning of it. The stage and state together give all information about the status of the problem. At each stage we must take a \textbf{policy decision}, which modifies the current state to one associated with the beginning of the next stage.
+			A DPP is divided into \textbf{stages}, and each stage has a number of \textbf{states} associated to the beginning of it. The current stage and state fully describe the status of the problem. At each stage, take a \textbf{policy decision}, which modifies the current state to one associated with the beginning of the next stage.
 			
 		\end{dfn}
 		
@@ -52,7 +52,8 @@
 				\begin{itemize}
 					\item In path analogy, start at the start. $f_n^*(i)$ is the best path from the start to state $i$ in stage $n$.
 				\end{itemize}
-				\item FDP/BDP solns should \textbf{ALWAYS} match, if they don't you've fucked it \smiley
+				\item FDP and BDP \textbf{ALWAYS} give the exact same solution
+				\item DP is much cheaper computationally than just checking all possible paths (\textbf{brute-force}), especially for large problems.
 			\end{itemize}
 			
 		\end{mdfn}
@@ -89,17 +90,11 @@
 		
 		\begin{xmp}[The Hiker Problem]{xmp:hiker}{ }
 			\sbsadaptr{
-			A hiker would like to walk from $\Circled{A}$ to $\Circled{F}$ in 3 days along the shortest path. We have $N=3$, $s_n$ given by the location at the start of day $n$ (so $s_1 = \Circled{A}$), $x_n$ the decision on which location to go to next, $f_n(i, x_n) = a_{ij} + f_{n+1}^*(j)$ when choosing to walk to $j$ from $i$ (ie $x_n = j$), where $a_{ij}$ is the length of the path between $i$ and $j$. We seek the shortest path so $f^*(s_n) = \min\{a_{ij} + f_{n+1}^*(j)\}_{(i, j)\in A}$. (Above describes BDP just reverse for FDP $\smiley$).
+			A hiker would like to walk from $\Circled{A}$ to $\Circled{F}$ in 3 days along the shortest path. We have $N=3$, $s_n$ given by the location at the start of day $n$ (so $s_1 = \Circled{A}$), $x_n$ the decision on which location to go to next, $f_n(i, x_n) = a_{ij} + f_{n+1}^*(j)$ when choosing to walk to $j$ from $i$ (ie $x_n = j$), where $a_{ij}$ is the length of the path between $i$ and $j$. We seek the shortest path so $f^*(s_n) = \min\{a_{ij} + f_{n+1}^*(j)\}_{(i, j)\in A}$. (Above describes BDP, reverse for FDP $\smiley$).
 			}
 			{
-%			$$
-%			\psmatrix[mnode=circle]
-%			&1&2\\
-%			&3&4
-%			\endpsmatrix
-%			$$
 %			% https://q.uiver.app/#q=WzAsNixbMSwwLCJcXENpcmNsZWR7QX0iXSxbMiwxLCJcXENpcmNsZWR7Qn0iXSxbMCwxLCJcXENpcmNsZWR7Q30iXSxbMCwyLCJcXENpcmNsZWR7RX0iXSxbMiwyLCJcXENpcmNsZWR7RH0iXSxbMSwzLCJcXENpcmNsZWR7Rn0iXSxbMCwxLCIyIiwxXSxbMCwyLCI2IiwxXSxbMSwzLCI2IiwxLHsibGFiZWxfcG9zaXRpb24iOjIwfV0sWzIsNCwiNCIsMSx7ImxhYmVsX3Bvc2l0aW9uIjoyMH1dLFsxLDQsIjMiLDFdLFsyLDMsIjgiLDFdLFszLDUsIjMiLDFdLFs0LDUsIjgiLDFdXQ==
-			$$
+			$
 			\begin{tikzcd}[ampersand replacement=\&,cramped,sep=scriptsize, background color=yellow!5]
 				\& {\Circled{A}} \& \\
 				{\Circled{C}} \&\& {\Circled{B}} \\
@@ -114,7 +109,7 @@
 				\arrow["3"{description}, from=3-1, to=4-2]
 				\arrow["8"{description}, from=3-3, to=4-2]
 			\end{tikzcd}
-			$$
+			$
 			}
 			\textbf{Backwards}: We seek $f_1^*(\Circled{A})$:
 			\begin{itemize}
@@ -134,6 +129,12 @@
 			\end{itemize}
 			
 		\end{xmp}
+		
+		
+		\begin{rem}[Heuristics]{rem:heuristics}{ }
+			Heuristics are 'rules of thumb' we can apply to speed up our search. One example is the greedy heuristic, which in the hiker problem always chooses the leg with the least danger out of the available options. In the example, the greedy heuristic would choose $\Circled{A} \to \Circled{B} \to \Circled{D} \to \Circled{F}$ with total danger $13$ - worse than the optimum.
+			
+		\end{rem}
 		
 		
 		\begin{xmp}[When Dynamic Programming Can't Be Used]{xmp:whendpcantbeused}{ }
@@ -157,20 +158,16 @@
 		\end{dfn}
 		
 		
-		\begin{dfn}[Network Representations (AOA vs AON)]{dfn:networkrepresentations}{ }
-			There are two main ways to represent a project network:
-			\begin{itemize}
-				\item \textbf{Activity-On-Arc} (AOA): Each activity is represented by an arc, nodes are used to separate activities (outgoing arcs) from their immediate predecessors (incoming arcs)
-				\item \textbf{Activity-On-Node} (AON): Each activity is represented by a node, arcs are used to show precedence relationships (in particular each node has an incoming arc from each of its immediate predecessors).
-			\end{itemize}
-			AON is the more popular representation and the only one we study. To construct an AON network from a list of activities and their properties:
+		\begin{dfn}[AON Network Representation]{dfn:aonnetworkrepresentation}{ }
+			\textbf{Activity-On-Node} (AON) is a project network representation where each activity is represented by a node and arcs are used to show precedence relationships (in particular each node has an incoming arc from each of its immediate predecessors).
+			To construct an AON network from a list of activities and their properties:
 			\begin{enumerate}[label=\arabic*.]
 				\item Draw a node for `$Start$',for `$Finish$', and for each activity
 				\item Draw an arc to each node from each of its immediate predecessors
 				\item For any node with no incoming arcs draw an arc to it from `$Start$'
 				\item For any node with no outgoing arcs draw an arc from it to `$Finish$'
 			\end{enumerate}
-			We always assume we are working in an AON network.
+			Activity-on-Arc (AOA) also exists but is less popular and we don't study it.
 		\end{dfn}
 		
 		
@@ -197,10 +194,10 @@
 			\begin{itemize}
 				\item What is the total time needed for the project, assuming no delays?
 				\item What are the earliest and latest start/finish times for individual activities that allow that total time to be achieved?
-				\item Which are the critical activities that cannot be delayed without delaying the whole project?
+				\item Which activities delay the whole project if they are delayed?
 				\item For non-critical activities, how much can they be delayed by?
 			\end{itemize}
-			We use dynamic programming to find the shortest path, aka the \textbf{critical path}.  
+			We use dynamic programming to find the \textbf{critical path}.  
 			
 		\end{dfn}
 		
@@ -209,34 +206,138 @@
 			Used to infer properties of individual activities. Assume an AON network:
 			\begin{itemize}
 				\item Earliest finish $EF(j) = LP(Start, j)$ = $ES(j) + d_j$.
-				\item Earliest start $ES(j) = \max\{EF(i)\}_{(i, j)\in A}$
+				\item Earliest start $ES(j) = \max\{EF(i)\}_{(i, j)\in A} = EF(j) - d_j$
 				\item Latest start $LS(j) = LP(Start, Finish) - LP(i, Finish)$
 				\item Latest finish $LF(j) = LS(j) + d_j$
-				\item Slack $S(i) = LF(i) - EF(i)$
+				\item Slack $S(i) = LF(i) - EF(i)$: how much an activity can be delayed by
 			\end{itemize}	
 			
 		\end{dfn}
 		
 		
+		\begin{xmp}[The Critical Path Method]{xmp:criticalpathmethod}{ }
+			\sbsadaptr{
+			For this problem we have the data:
+			\begin{displaymath}
+			\begin{array}{|c|c|c|c|c|c|} \hline
+				j \text{ (Node) } & f_j^* & \text{ Next node is } & EF(j) & LS(j) & \text{ Slack }\\ \hline
+				Finish & 0 &- & - & 13 & 0\\ \hline
+				F & 2 & Finish & 13 & 11 & 0\\\hline
+				E & 2 & Finish & 7 & 11 & 6\\\hline
+				D & 4 & F & 10 & 7& 1\\\hline
+				C & 7 & F & 11 & 6&0 \\\hline
+				B & 13 & C & 6 & 0&0\\\hline
+				A & 7 & E & 5 & 6&6\\\hline
+				Start & 13 & B & 0 & 0 & 0\\\hline
+			\end{array}
+			\end{displaymath}
+			}{
+			% https://q.uiver.app/#q=WzAsOCxbMSwwLCJTdGFydCJdLFswLDEsIlxcQ2lyY2xlZHtBfSBcXG1hdGhpdHs1fSJdLFswLDMsIlxcQ2lyY2xlZHtFfSBcXG1hdGhpdHsyfSJdLFsyLDEsIlxcQ2lyY2xlZHtCfVxcbWF0aGl0ezZ9Il0sWzEsMiwiXFxDaXJjbGVke0N9XFxtYXRoaXR7NX0iXSxbMiwyLCJcXENpcmNsZWR7RH1cXG1hdGhpdHs0fSJdLFsxLDMsIlxcQ2lyY2xlZHtGfVxcbWF0aGl0ezJ9Il0sWzEsNCwiRmluaXNoIl0sWzAsMV0sWzEsMl0sWzAsM10sWzMsNF0sWzMsNV0sWzQsNl0sWzUsNl0sWzIsN10sWzYsN11d
+			$
+			\begin{tikzcd}[ampersand replacement=\&,cramped, row sep=scriptsize, column sep=0.33em]
+				\& Start \& \\
+				{\Circled{A} \mathit{5}} \&\& {\Circled{B}\mathit{6}} \\
+				\& {\Circled{C}\mathit{5}} \& {\Circled{D}\mathit{4}} \\
+				{\Circled{E} \mathit{2}} \& {\Circled{F}\mathit{2}} \\
+				\& Finish
+				\arrow[from=1-2, to=2-1]
+				\arrow[from=1-2, to=2-3]
+				\arrow[from=2-1, to=4-1]
+				\arrow[from=2-3, to=3-2]
+				\arrow[from=2-3, to=3-3]
+				\arrow[from=3-2, to=4-2]
+				\arrow[from=3-3, to=4-2]
+				\arrow[from=4-1, to=5-2]
+				\arrow[from=4-2, to=5-2]
+			\end{tikzcd}
+			$			
+			}
+			The critical path is $Start \to \Circled{B} \to \Circled{C} \to \Circled{F} \to Finish$ - all have 0 slack. `Next node is' refers to the next node on the critical path from $j$ to $Finish$.
+			
+		\end{xmp}
+		
+		
 		\begin{thm}[The Curse Of Dimensionality]{thm:curseofdimensionality}{ }
-			Assume a DPP in the following form: $T+1$ stages; $m$ states at all stages except for the first, which has $1$ state; every decision causes a stage transition; and there is exactly one transition for each pair of states on consecutive stages. Then:
+			Assume a DPP in the form: $T+1$ stages; $m$ states at all stages except for the $1$st, which has $1$; every decision causes a stage transition; and there is exactly one transition for each pair of states on consecutive stages. Then:
 			\begin{itemize}
 				\item Dynamic programming takes $(2m-1)(m(T-1)+1) = \mathcal{O}(m^2T)$ operations ($m$ additions and $m-1$ comparisons per state, and $m(T-1)+1)$ states requiring such calculations).
 				\item Note total enumeration takes $m^TT + m^T -1 = \mathcal{O}(m^TT)$
 			\end{itemize}
-			If the state space at each stage is characterised by a vector $\mathbf{y} = (y_1, \dots, y_k)$ and each $y_i$ can take $r$ different values our state space is of dimension $r^k$ (equivalent to $m$ in the above). So the order dynamic programming is linear in the number of stages but exponential in the dimension of the state space.
+			If the state space at each stage is characterised by a vector $\mathbf{y} = (y_1, \dots, y_k)$ and each $y_i$ can take $r$ different values our state space is of dimension $r^k$ ($=m$ in the above). So the order of dynamic programming is linear in the number of stages but exponential in the dimension of the state space.
 			
 		\end{thm}
 		
 		
-		\begin{dfn}[Probabilistic Dynamic Programming]{dfn:probabilisticdp}{ }
-			Now instead of the state at the next stage being fully determined by the current stage and policy decision, there is a probability distribution for the next stage which \textbf{is} fully determined by the current stage and policy decision. Assume stage $n+1$ has $S$ possible states; goes to state $i$ with probability $p_i$ given state $s_n$ and decision $x_n$ at stage $n$; and if the system goes to state $i$ the contribution of stage $n$ to the objective function is $C_i$. Then:
-			$$
-			f_n(s_n, x_n) = \sum_{i=1}^{S}p_i(C_i + f_{n+1}^*(i))
-			$$
-			with $f_{n+1}^*(i) = \min\{f_{n+1}(i, x_{n+1})\}_{x_{n+1}}$ across feasible $x_{n+1}$.
+		\begin{dfn}[Inventory Problems]{dfn:inventoryproblems}{ }
+			Characterised by having some amount of one or more products, and needing to decide how much of each product we take out of or add to our inventory over a time period. Recall cakes example.
+			\begin{itemize}
+				\item Typically the stage is the time point (eg the day) and the state is the available inventory
+			\end{itemize}
 			
 		\end{dfn}
+		
+		
+		\begin{dfn}[Allocation Problems]{dfn:allocationproblems}{ }
+			Characterised by having to allocate scarce resources to different activities, eg raw materials for producing chemical components, where we aim to maximise profit from the final products. Dynamic programming can still be applied by considering each activity as a separate stage, the available resources as the state, and the amount allocated as the decision. The stage order does not matter in this case.
+			
+		\end{dfn}
+		
+		
+		\begin{dfn}[Probabilistic Dynamic Programming]{dfn:probabilisticdp}{ }
+			Instead of the state at the next stage being fully determined by the current stage and the decision, assumethere is a probability distrib for the next stage which \textbf{is} fully determined by the current stage and policy decision. Assume stage $n+1$ has $S$ possible states; goes to state $i$ with prob $p_i$ given state $s_n$ and decision $x_n$ at stage $n$; and if the system goes to state $i$ the contribution of stage $n$ to the objective func is $C_i$. Then:
+			\begin{displaymath}
+			f_n(s_n, x_n) = \sum_{i=1}^{S}p_i(C_i + f_{n+1}^*(i))
+			\end{displaymath}
+			with $f_{n+1}^*(i) = \min\{f_{n+1}(i, x_{n+1})\}_{x_{n+1}}$ across feasible $x_{n+1}$.
+		
+		\end{dfn}
+		
+		
+		\begin{xmp}[Distributing Medical Teams]{xmp:distributingmedicalteams}{ }
+			\sbsadaptr{LHC wants to improve healthcare in developing nations. They have 5 medical teams to be allocated to 3 countries, performance is measured in additional person-years of life in multiples of 1000 in the table shown. We want to maximise the total performance. Teams cannot be divided.}
+			{
+			$
+			\begin{array}{|c|c|c|c|}
+				\hline \multirow{2}{*}{\text{ No. of teams}} & \multicolumn{3}{c|}{\text{ Country }}\\
+				\cline{2-4} & 1 & 2 & 3 \\\hline
+				0  &0&0&0\\\hline
+				1 & 45 & 20 & 50\\\hline
+				2 & 70 & 45 & 70\\\hline
+				3&90&75&80\\\hline
+				4&105&110&100\\\hline
+				5&120&150&130\\\hline
+			\end{array}
+			$
+			}
+			We can model this using DP by viewing each country as a separate stage, and decision $x_n$ as the number of teams to allocate to country $n$. The state $s_n$ at each stage is the number of teams still available, so $s_1 = 5, s_2 = 5-s_1, s_3 = 5-s_1-s_2$. Since it is always best to allocate all teams, $x_1 + x_2 + x_3 = 5$ and the only relevant final state is $s_n = 4$. If we drew the graph, we would see we want to find the longest path from $(1, 5) \to (4, 0)$.\\
+			Recursive expression: Let $p_i(x_i)$ be the benefit from allocating $x_i$ teams to country $i$. We want to maximise $p_1(x_1) + p_2(x_2)+p_3(x_3)$ s.t. $x_1 + x_2 + x_3 = 5$ and $x_i\in \mathbb{Z}^+$. Our recursive expression is thus 
+			\begin{displaymath}
+				f_n(s_n, x_n) = p_n(x_n) + \max \{\sum_{i=n+3}^{n} p_i(x_i) | x_n + \dots + x_3 = s_n, x_i\in \mathbb{Z}^+\}
+			\end{displaymath}
+			and $f_n^*(s_n) = \max\{f_n(s_n, x_n) | x_n\in \{0, 1, \dots, s_n\}\}$, so $f_n(s_n, x_n) = p_n(x_n) + f^*_{n+1} (s_n - x_n)$. Define $f_4^*(0)=0$ since $s_4 =0$ is the only relevant case, this kicks off the recursion. Now solving to obtain $f_1^*(5)$:
+			\begin{itemize}
+				\item $\mathbf{n=3}$: Since $f_4^*(0)=0$ and we only go to $s_4=0$ from any $s_3$, we allocate all remaining teams, so $x_3^* = s_3$. Therefore:
+				\begin{itemize}
+					\item $s_3 = 0$: $f_3^*(0) = p_3(0) = 0$, $x^*_3 = 0$
+					\item $s_3 = 1$: $f_3^*(1) = p_3(1) = 50$, $x^*_3 = 1$
+					\item $s_3 = 2$: $f_3^*(2) = p_3(2) = 70$, $x^*_3 = 2$
+					\item $s_3 = 3$: $f_3^*(3) = p_3(3) = 80$, $x^*_3 = 3$
+					\item $s_3 = 4$: $f_3^*(4) = p_3(4) = 100$, $x^*_3 = 4$
+					\item $s_3 = 5$: $f_3^*(5) = p_3(5) = 130$, $x^*_3 = 5$
+				\end{itemize}
+				\item $\mathbf{n=2}:$ $f_2^*(s_2) = \max\{p_2(x_2) + p_3(s_2-x_2)|x_2\in \{0, 1,\dots, s_2\}\}$. So:
+				\begin{itemize}
+					\item $s_2 = 0$: $f_2^*(0) = \max\{p_2(0) + p_3(0-0)\} = 0=0 = 0$, $x_2^* = 0$
+					\item $s_2 = 1$: $f_2^*(1) = \max\{p_2(1) = 20, p_2(0) + p_3(1) = 50\} = 50$, $x_2^* = 0$
+					\item $s_2 = 2$: $f_2^*(2) = \max\{p_2(2) = 45, p_2(1) + p_3(1) = 70, p_3(2) = 70\} = 70$, $x_2^* = 0, 1$
+					\item $s_2 = 3$: $f_2^*(3) = \max\{p_2(3) = 75, p_2(2) + p_3(1) = 95, p_2(1) + p_3(2) = 90, p_3(3) = 80\} = 95$, $x_2^* = 2$
+					\item $s_2 = 4$: $f_2^*(4) = \max\{p_2(4) = 110, p_2(3) + p_3(1) = 125, p_2(2)+p_3(2) = 115, p_2(1) + p_3(3) = 100, p_3(4) = 100\} = 125$, $x_2^* = 3$
+					\item $s_2 = 5$: $f_2^*(5) = \max\{p_2(5) = 150, p_2(4) + p_3(1) = 160, p_2(3) + p_3(2) = 145, p_2(2) + p_3(3) = 125, p_2(1) + p_3(4) = 120, p_3(5) = 130\} = 160$, $x_2^* = 4$
+				\end{itemize}
+				\item $\mathbf{n=1}:$ We only consider $s_1 = 5$ (our initial number of teams). $f_1^*(5) = \max\{p_1(5) + f_2^*(0) = 120, p_1(4) + f_2^*(1) = 155, p_1(3) + f_2^*(2) = 160, p_1(2) + f_2^*(3) = 165, p_1(1) + f_2^*(4) = 170, p_1(0) + f_2^*(5) = 160\} = 170$, $x_1^* = 1$
+			\end{itemize}
+			Thus our optimal policy is to allocate $1$ team to Country $1$, $3$ teams to Country $2$, and $1$ team to Country $3$, with a total payoff of $170, 000$ person-years of life. Since order is not important, rearranging the states would yield the same outcomes. 
+		\end{xmp}
 		
 		
 		
@@ -250,16 +351,6 @@
 	
 	
 	{\tiny\textbf{\underline{Intro}}}
-		
-		
-		\begin{rem}[Intro Remarks]{rem:ipintroremarks}{ }
-			\begin{itemize}
-				\item We study \textbf{Mixed Integer Programming} - problems where some variables are integers and some are continuous
-				\item We only create models a solver could use, we don't actually solve MIPPs.
-				\item Rounding SUCKS! Often makes you infeasible or far from optimal
-			\end{itemize}
-			
-		\end{rem}
 		
 		
 		\begin{dfn}[Ingredients of an IPP]{dfn:mipingredients}{ }
@@ -441,7 +532,7 @@
 		
 		
 		
-\newpage
+\newcolumn
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% GAME THEORY %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -577,10 +668,10 @@
 		
 		
 		
-		\begin{thm}[Representing Max Of A Min/Min Of A Max Linearly]{thm:maxofminorminofman}{ }
+		\begin{thm-s}[Representing Max Of A Min/Min Of A Max Linearly]{thm:maxofminorminofman}{ }
 			When maximising the minimum of some functions they can be modelled in LP by introducing an auxiliary variable corresponding to the expected win which becomes the objective function. This best expected win is bounded by the expected win of each pure strategies, so can add constraints $EV(x_1 =1) - x_{m+1} \ge 0$ etc to the LPP. This is exactly what we have done above. 
 			
-		\end{thm}
+		\end{thm-s}
 		
 		
 		
