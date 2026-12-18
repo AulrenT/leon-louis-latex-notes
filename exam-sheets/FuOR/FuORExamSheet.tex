@@ -459,12 +459,35 @@
 		\end{dfn}
 		
 		
+		\begin{xmp}[Arran Gasoline Production]{xmp:arrangas}{ }
+			Arran Gas produces two types of gasoline from two types of oil. Each litre of gas 1 must be at least 50\% oil 1, and each litre of gas 2 must be at least 60\% oil 1. Each litre of gas 1 sells for 12p, and each litre of gas 2 for 14p. Currently 500 litres of oil 1 and 1000 litres of oil 2 are available. As many as 1500 more litres of oil 1 can be purchased at the following prices: 25p/litre for the first 500 litres, 20p/litre for the next 500 litres, and 15p/litre for the last 500 litre. Write a model to maximise the profit.\\
+			\textbf{Decision Variables:} Define $x$ as the number of litres of oil 1 purchased, and $x_{ij}$ as the amount in litres of oil $i$ used to produce gas $j$. We produce $x_{11} + x_{21}$ litres of gas 1, and $x_{12} + x_{22}$ litres of gas 2. 
+			\textbf{Objective Function:} We seek to maximise $12(x_{11} + x_{21}) + 14(x_{12} + x_{22}) - c(x)$, where purchasing cost $c(x) := 25x, 0 \le x \le 500; 20x+2500, 500\le x\le 1000; 15x+7500, 1000\le x\le1500$\\
+			\textbf{Constraints:}
+			\begin{itemize}
+				\item Usage of oil 1: $x_{11} + x_{12} \le 500 + x$
+				\item Usage of oil 2: $x_{21} + x_{22} \le 1000$
+				\item Mix for gas 1: $x_{11}/(x_{11} + x_{21}) \ge 0.5 \iff x_{11} \ge x_{21}$
+				\item Mix for gas 2: $x_{12}/(x_{12} + x_{22}) \ge 0.6 \iff 0.4x_{12} \ge 0.6x_{22}$
+				\item Non-negativity, bound on $x$: $x_{11}, x_{12}, x_{21}, x_{22} \ge 0; \; \; 0 \le x \le 1500$ 
+				\item Linearising $c(x)$, $b_1 = 0, b_2 = 500, b_3 = 1000, b_4 = 1500$: 
+				\begin{itemize}
+					\item Replace $c(x)$ by $c(0) \cdot \lambda_1 + c(500) \cdot \lambda_2 + c(1000)\cdot \lambda_3 + c(1500)\cdot \lambda_4$
+					\item Add the constraints given in the box above
+				\end{itemize}
+			\end{itemize}
+			
+			
+		\end{xmp}
+		
+		
 		\begin{rem}[Graphical Solution Method]{rem:graphicalsolution}{ }
 			Only works in 1D and 2D really, if Sergio asks us to draw in 3D there will be tears. Just draw the feasible region and improving direction (normally $-\mathbf{c}$) then go as far in that direction as possible while staying feasible. Remember that an optimal solution will always occur at some vertex if one exists! Can also draw the contour lines of the objective function, the improving direction will be perpendicular to these lines.
 			
 		\end{rem}
 		
 		
+		\newcolumn
 		{\tiny\textbf{\underline{Branching Out}}}
 		
 		
@@ -514,14 +537,19 @@
 		
 		
 		\begin{dfn}[Gomory Cuts]{dfn:gomorycuts}{ }
-			There is always an optimal solution $\mathbf{\tilde{x}}$ to a linear relaxation which lies on the intersection of at least two constraints. Add slack variables (which must be $\in \mathbb{Z}$!) to make these $=$ constraints, then use that an $=$ constraint is equivalent to simultaneous $\le$ and $\ge$ constraints to apply coefficient splitting and form new cuts. Best seen with an example:\\
-			Given the IPP $\max -x_1 + 2x_2$ s.t.: $\Circled{1}$: $2x_1 + 2x_2 \ge 3$; $\Circled{2}$: $-x_1 + x_2 \le 1$; $\Circled{3}$: $2x_1 + x_2 \le 9$; $x_1, x_2\in \mathbb{Z}^+$, the optimal solution to the linear relaxation is $\mathbf{\tilde{x}} = (8/3, 11/3)$, which lies on the intersection of $\Circled{2}$ and $\Circled{3}$. Introduce slack variables $s_3, s_4$ so $-x_1 + x_2 + s_3 = 1$ and $2x_1 + x_2 + s_4 = 9$, then solve for $x_1 = 8/3 + s_3/3 - s_4/3$ and $x_2 = 11/3 - 2s_3/3 - s_4/3$.\\
-			We can now apply coefficient splitting to both inequalities in both cases to derive new cuts. For example take $x_1 - s_3/3 + s_4/4 \le 8/3$ to get $x_1 - s_3 \le \left\lfloor 8/3\right\rfloor = 2$, substitute $s_3$ to get $x_1 - 1 - x_1 + x-2 \le 2$ ie $x_2 \le 3$, which cuts off $\mathbf{\tilde{x}}$!
+			There is always an optimal solution $\mathbf{\tilde{x}}$ to a linear relaxation which lies on the intersection of at least two constraints. Add slack variables (which must be $\in \mathbb{Z}$!) to make these $=$ constraints, then use that an $=$ constraint is equivalent to simultaneous $\le$ and $\ge$ constraints to apply coefficient splitting and form new cuts. 
 			\begin{itemize}
 				\item Gomory cuts will not always reduce the feasible region (ie the new constraint may be redundant)
 			\end{itemize}
 			
 		\end{dfn}
+		
+		
+		\begin{xmp}[Gomory Cuts]{xmp:gomorycuts}{ }
+			Given the IPP $\max -x_1 + 2x_2$ s.t.: $\Circled{1}$: $2x_1 + 2x_2 \ge 3$; $\Circled{2}$: $-x_1 + x_2 \le 1$; $\Circled{3}$: $2x_1 + x_2 \le 9$; $x_1, x_2\in \mathbb{Z}^+$, the optimal solution to the linear relaxation is $\mathbf{\tilde{x}} = (8/3, 11/3)$, which lies on the intersection of $\Circled{2}$ and $\Circled{3}$. Introduce slack variables $s_3, s_4$ so $-x_1 + x_2 + s_3 = 1$ and $2x_1 + x_2 + s_4 = 9$, then solve for $x_1 = 8/3 + s_3/3 - s_4/3$ and $x_2 = 11/3 - 2s_3/3 - s_4/3$.\\
+			Now apply coefficient splitting to both inequalities in both cases to get new cuts. For example take $x_1 - s_3/3 + s_4/4 \le 8/3$ to get $x_1 - s_3 \le \left\lfloor 8/3\right\rfloor = 2$, substitute $s_3$ to get $x_1 - 1 - x_1 + x_2 \le 2$ ie $x_2 \le 3$, which cuts off $\mathbf{\tilde{x}}$!
+			
+		\end{xmp}
 		
 		
 		\begin{dfn}[Branch-And-Cut]{dfn:branchandcut}{ }
@@ -611,24 +639,29 @@
 		
 		
 		\begin{xmp}[Graphical Solution]{xmp:gamegraphicalsoln}{ }
-%			\sbsadaptr{
-%			We have the reduced payoff table
-%			}
-%			{
-%			\begin{tabular}{|c|c|ccc|}
-%					\hline
-%					\multicolumn{2}{|c|}{\multirow{2}{*}{Strategy}} & \multicolumn{3}{|c|}{Player 2} \\ \cline{3-5}
-%					\multicolumn{2}{|c|}{} & $1$ & $2$ & $3$ \\ \hline
-%					{\multirow{2}{*}{Player 1} & 1
-%					
-%					
-%					
-%					
-%					Text A                        &  Text B                       & Test C \\\hline
-%					\multicolumn{2}{|c|}{\multirow{2}{*}{Longer Text, etc. etc.}} & Test F \\\cline{3-3}
-%					\multicolumn{2}{|c|}{}                                        & Test G
-%				\end{tabular}
-%			}
+			\sbsadaptr{
+			We have the reduced payoff table and the expected payoff for Player 1 given each of the pure strategies of Player 2. We want to plot those expected payoffs onto a graph. 
+			}
+			{
+			\begin{tabular}{|cc|c|c|c|}
+					\hline
+					\multicolumn{2}{|c|}{\multirow{2}{*}{Strategy}} & \multicolumn{3}{c|}{Player 2} \\ \cline{3-5}
+					&& $1$ & $2$ & $3$ \\ \hline
+					\multirow{2}{*}{Player 1} & \multicolumn{1}{|c|}{1} & 0 &-2&2\\\cline{2-5}
+					&\multicolumn{1}{|c|}{2}&5&4&-3\\\hline
+				\end{tabular}
+			}
+			\sbsadaptr{}{
+			\begin{tabular}{|c|c|}
+				\hline$(y_1, y_2, y_3)$&Expected P1 Payoff\\ \hline
+				$(1, 0, 0)$&$0x_1 + 5(1-x_1) = 5-5x_1$\\ \hline
+				$(0, 1, 0)$&$-2x_1 + 4(1-x_1) = 4-6x_1$\\ \hline
+				$(0, 0, 1)$&$2x_1 -3(1-x_1) = -3+5x_1$\\ \hline
+			\end{tabular}
+			}
+			For any given values of $x_1$ and $y_1, y_2, y_3$, the expected payoff for P1 will be the appropriate weighted average of the corresponding points on those lines. That is, the EP for P1 is $y_1(5-5x_1) + y_2(4-6x_1)+y_3(-3+5x_1)$. Since P2 wants to minimise this expected payoff they will choose the pure strategy which corresponds to the bottom line of the graph for that $x_1$. By the maximin criterion, P1 will choose the $x_1$ where the bottom line peaks.\\
+			Here that $x_1$ is where $-3+5x_1$ and $4-6x_1$ intersect, with expected payoff $\underline{v} = v = \max_{0 \le x_1 \le 1} \min\{-3 + 5x_1, 4-6x_1\}$, which is found by solving $-3+5x_1 = 4-6x_1$ for $x_1 = 7/11$, so $x_2 = 4/11$ and the value of the game is $v = -3 + 5\cdot (7/11) = 2/11$.\\
+			To compute optimal $y_1, y_2, y_3$ substitute $x_1$ into the system to get that $(20/11)y_1 + (2/11)y_2 + (2/11) y_3 = 2/11 \iff 10y_1 + y_2 + y_3 = 1$, combined with $y_1 + y_2 + y_3 = 1$ gives $y_1^* = 0$. Then we only need to consider strategies $2$ and $3$. We repeat the argument but for P2 this time - take $y_3 = 1-y_2$, compute the expected payoffs to get that $y_1$ is where $2-4y_2$ and $-3+7y_2$ intersect, which gives $y_2^* = 5/11$, so P2's optimal strategy is $(y_1^*, y_2^*, y_3^*) = (0, 5/11, 6/11)$.
 			
 		\end{xmp}
 		
@@ -673,7 +706,8 @@
 			
 		\end{thm-s}
 		
-		
+		\newcolumn
+		\includegraphics[scale=0.3]{gametheorygraph}
 		
 		
 		
