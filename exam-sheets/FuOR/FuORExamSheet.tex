@@ -340,9 +340,54 @@
 		\end{xmp}
 		
 		
+		\begin{xmp}[DP For Non-Linear Objective]{xmp:dpfornonlinearobj}{ }
+			\sbsadaptr{An agency is conducting 3 separate research projects and needs at least one to succeed. Team 1 fails with probability $p_1 = 0.4$, Team 2 with $p_2 = 0.6$, and Team 3 with $p_3=0.8$, so the probability all fail is $0.4\cdot 0.6\cdot 0.8 = 0.192$. 
+			}
+			{
+			\begin{tabular}{|c|ccc|}\cline{2-4}
+				\multicolumn{1}{c}{ } & \multicolumn{3}{|c|}{Team} \\\hline
+				Scientists&1&2&3 \\\hline
+				0&0.40&0.60&0.80 \\
+				1&0.20&0.40&0.50\\
+				2&0.15&0.20&0.30\\\hline
+			\end{tabular}
+			}
+			With the objective of minimising the probability of failure as much as possible, two new scientists join the agency. The table shows the new probabilities of failure for each assignment of scientists. Use dynamic programming to find the best allocation of the new scientists.\\
+			\textbf{Solution:} Define each team as a stage, $n=1, 2, 3$; state $s_n$ to be the number of new scientists still available at the start of stage $n$; and $x_n$ to be the number of scientists we assign to team $n$. If $p_i$ is the probability team $i$ fails when assigned $x_i$ new scientists, we seek to minimise $f(x) = p_1(x_1)p_2(x_2)p_3(x_3)$. Since there is no benefit to not assigning all scientists we require $x_1 +x_2+x_3=2$ and clearly $x_1, x_2, x_3\in\mathbb{Z}^+$.\\
+			Now define $f_n(s_n, x_n)$ as the probability of failure when we start stage $n$ with $s_n$ new scientists unassigned, assign $x_n$ to team $n$, and take optimal decisions thereafter. Mathematically:
+			\begin{gather*}
+				f_n(s_n, x_n) = p_n(x_n) \cdot \min\{\prod_{i=n+1}^{3}p_i(x_i) | x_n + \dots+ x_3 = s_n, x_k\in \mathbb{Z}^+\} \\
+				f_n^*(s_n) = \min\{f_n(s_n, x_n) | x_n\in \{0, 1, \dots, s_n\}\}
+			\end{gather*}
+			Using BDP, we need to compute $f_1^*(2)$. 
+			\begin{itemize}
+				\item $\mathbf{n=3:}$ Since we do not leave scientists unassigned, $f^*_3(s_3) = p_3(s_3)$. Then:
+				\begin{itemize}
+					\item $f_3^*(0) = p_3(0) = 0.80$
+					\item $f_3^*(1) = p_3(1) = 0.50$
+					\item $f_3^*(2) = p_3(2) = 0.30$
+				\end{itemize}
+				\item $\mathbf{n=2:}$
+				\begin{itemize}
+					\item $f_2^*(0) = p_2(0) \cdot p_3(0) = 0.6\cdot 0.8 = 0.48$, $x_2^* = 0$
+					\item $f_2^*(1) = \min\{p_2(0) \cdot p_3(1), p_2(1) \cdot p_3(0)\} = \min\{0.3, 0.32\} = 0.3$, $x_2^* = 0$
+					\item $f_2^*(2) = \min\{p_2(0) \cdot p_3(2), p_2(1) \cdot p_3(1), p_2(2) \cdot p_3(0)\}$ \\ 
+						$= \min\{0.18, 0.2, 0.16\} = 0.16, x^*_2 = 2$
+				\end{itemize}
+				\item $\mathbf{n=1:}$ We only consider $s_1 = 2$ - our starting number of scientists
+				\begin{itemize}
+					\item $f_1^*(2) = \min\{p_1(0) \cdot f_2^*(2), p_1(1) \cdot f_2^*(1), p_1(2) \cdot f_2^*(0)\}$ \\
+					$=\min\{0.064, 0.06, 0.072\} = 0.06, x_1^* = 1$
+				\end{itemize}
+				\item So an optimal policy is $x_1 = 1, x_2 = 0, x_3=1$ with prob. of failure $0.06$.
+			\end{itemize}
+			
+		\end{xmp}
 		
 		
 		
+		
+\newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% INTEGER PROGRAMMING %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -487,7 +532,6 @@
 		\end{rem}
 		
 		
-		\newcolumn
 		{\tiny\textbf{\underline{Branching Out}}}
 		
 		
@@ -560,11 +604,12 @@
 		
 		
 		
-\newcolumn
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% GAME THEORY %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+\hrule
+\vspace{3pt}
 {\footnotesize \textbf{\underline{Game Theory}}}
 	
 		\begin{rem}[Setup]{rem:gametheorysetup}{ }
@@ -578,13 +623,16 @@
 		
 		
 		\begin{dfn}[The Payoff Table]{dfn:payofftable}{ }
-			We use \textbf{payoff tables} to show the outcomes of each strategy. We only show Player 1's payoffs since the games are zero-sum (so P1's payoff + P2's payoff = 0).
+			\textbf{Payoff tables} to show the outcomes of each strategy. We only show Player 1's payoffs since the games are zero-sum (so P1's payoff + P2's payoff = 0).
 			
 		\end{dfn}
 		
 		
 		\begin{dfn}[Value and Fairness]{dfn:valuenfairness}{ }
-			The \textbf{value} of a game is P1's payoff when both players play optimally. A \textbf{fair game} has value 0. 
+			The \textbf{value} of a game is P1's payoff when both players play optimally. 
+			\begin{itemize}
+				\item A \textbf{fair game} has value 0
+			\end{itemize}
 			
 		\end{dfn}
 		
@@ -665,35 +713,37 @@
 			
 		\end{xmp}
 		
+		\includegraphics[scale=0.3]{gametheorygraph}
+		
 		
 		\begin{thm}[Connecting To Linear Programming]{thm:connectinggametheorytolinearprogramming}{ }
 			Recall that P1's expected payoff is $\sum_{i=1}^{m}\sum_{j=1}^{n}p_{ij}c_iy_j$. The optimal mixed strategies $(x_1, \dots, x_m)$ and $(y_1, \dots, y_n)$ can be found by solving
 			\sbsadapt
 			{
-			$$
-			\begin{array}{cc}
-				\max \quad x_{m+1}&  \\
-				s.t.: &\\
-				p_{11}x_1+ \dots + p_{m1}x_m - x_{m+1} &\ge 0\\
-				\vdots &\\
-				p_{1n}x_1 + \dots + p_{mn}x_m - x_{m+1} &\ge 0\\
-				x_1 + \dots + x_m &= 1\\
-				x_1, \dots, x_m &\ge 0
-			\end{array}
-			$$
+				$$
+				\begin{array}{cc}
+					\max \quad x_{m+1}&  \\
+					s.t.: &\\
+					p_{11}x_1+ \dots + p_{m1}x_m - x_{m+1} &\ge 0\\
+					\vdots &\\
+					p_{1n}x_1 + \dots + p_{mn}x_m - x_{m+1} &\ge 0\\
+					x_1 + \dots + x_m &= 1\\
+					x_1, \dots, x_m &\ge 0
+				\end{array}
+				$$
 			}
 			{
-			$$
-			\begin{array}{ccc}
-				\min \quad y_{m+1} & \\
-				s.t.: & \\
-				p_{11}y_1+ \dots + p_{1n}y_n - y_{n+1} &\ge 0\\
-				\vdots &\\
-				p_{m1}y_1 + \dots + p_{mn}y_n - y_{n+1} &\ge 0\\
-				y_1 + \dots + y_n &= 1\\
-				y_1, \dots, y_n &\ge 0
-			\end{array}
-			$$
+				$$
+				\begin{array}{ccc}
+					\min \quad y_{m+1} & \\
+					s.t.: & \\
+					p_{11}y_1+ \dots + p_{1n}y_n - y_{n+1} &\ge 0\\
+					\vdots &\\
+					p_{m1}y_1 + \dots + p_{mn}y_n - y_{n+1} &\ge 0\\
+					y_1 + \dots + y_n &= 1\\
+					y_1, \dots, y_n &\ge 0
+				\end{array}
+				$$
 			}
 			Although $x_{m+1}$ and $y_{n+1}$ are unrestricted, they are both positive at an optimal solution
 			
@@ -706,8 +756,6 @@
 			
 		\end{thm-s}
 		
-		\newcolumn
-		\includegraphics[scale=0.3]{gametheorygraph}
 		
 		
 		
